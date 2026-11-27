@@ -4,7 +4,8 @@ The public site at https://listing-studio.app/: home page, prices, and later the
 
 ## How it is built
 
-- `src/` holds the page templates (`*.html` with `{{key}}` placeholders), `style.css`, `site.js` and images.
+- `src/` holds the page templates (`*.html` with `{{key}}` placeholders, also in subfolders such as `account/`), `style.css`, `site.js` and images.
+  - `account/index.html` with `account.js` is the sign-in and the cabinet. It talks to Supabase with the public key from `build.ps1`, and its security policy allows scripts only from the site (hence `theme.js`).
 - `i18n/<lang>.json` holds the texts per language. `en.json` is the source, and a missing key falls back to English.
   - Languages: en, ru, de, cs, pl, nl, sk, fr, es.
 - `build.ps1` writes `docs/`. English goes to the root, and every other language to `docs/<lang>/`.
