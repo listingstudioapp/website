@@ -24,6 +24,8 @@ function Read-Texts([string]$lang) {
 }
 function ConvertTo-Html([string]$s) { $s.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace('"', "&quot;") }
 function Get-LangPath([string]$lang) { if ($lang -eq "en") { "" } else { "$lang/" } }
+# For the link previews (og:locale); the pictures src/og-<lang>.png are drawn by og.ps1.
+$locales = @{ en = "en_US"; ru = "ru_RU"; de = "de_DE"; cs = "cs_CZ"; pl = "pl_PL"; nl = "nl_NL"; sk = "sk_SK"; fr = "fr_FR"; es = "es_ES" }
 
 $english = Read-Texts "en"
 $all = @{}
@@ -65,7 +67,7 @@ foreach ($template in Get-ChildItem $srcRoot -Filter *.html -Recurse | Where-Obj
       '<a href="' + $prefix + (Get-LangPath $_) + $page + '" hreflang="' + $_ + '" lang="' + $_ + '"' + $current + '>' + (ConvertTo-Html $all[$_]["lang_name"]) + '</a>'
     }) -join ""
     $special = @{
-      lang = $lang; lang_code = $lang; root = $prefix; langpath = $langPath; path = $langPath + $page; page = $page
+      lang = $lang; lang_code = $lang; og_locale = $locales[$lang]; root = $prefix; langpath = $langPath; path = $langPath + $page; page = $page
       alternates = $alternates; langmenu = $menu; store_url = $storeUrl
       supabase_url = $supabaseUrl; supabase_key = $supabaseKey
     }
