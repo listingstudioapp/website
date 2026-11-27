@@ -1,5 +1,5 @@
-// Theme switch (remembered per visitor) and, on the very first visit to the English
-// home page, a move to the visitor's browser language if the site has it.
+// Theme switch (remembered per visitor) and, on the very first visit to an English page,
+// a move to the same page in the visitor's browser language if the site has it.
 (function () {
   var root = document.documentElement;
   var dark = window.matchMedia("(prefers-color-scheme: dark)");
@@ -26,7 +26,8 @@
       if (wanted[i] === "en") break;
       if (languages.indexOf(wanted[i]) > 0) {
         try { localStorage.setItem("lang", wanted[i]); } catch (e) {}
-        location.replace(document.body.dataset.root + wanted[i] + "/" + location.hash);
+        // The #fragment goes along: a sign-in link from the email carries the sign-in there.
+        location.replace(document.body.dataset.root + wanted[i] + "/" + (document.body.dataset.page || "") + location.hash);
         return;
       }
     }
