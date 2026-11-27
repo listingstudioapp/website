@@ -13,6 +13,7 @@ The public site at https://listing-studio.app/: home page, prices, and later the
   - Each page gets hreflang links and the language menu.
   - The build warns about missing texts.
 - GitHub Pages serves `docs/`. Commit `docs/` after every build.
+- Link previews: every page has Open Graph tags (`_parts/head.html`, plus `og:title` and `og:description` in each page). The pictures `src/og-<lang>.png` show `hero_title` and `hero_note`; after changing those texts, run `og.ps1` and then `build.ps1`.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
