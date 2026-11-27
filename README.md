@@ -1,0 +1,27 @@
+# Listing Studio website
+
+The public site at https://listing-studio.app/: home page, prices, and later the cabinet. The extension lives in its own private repository, `Balbesik65/ListingStudio`. Its `docs/WEBSITE.md` has the to-do, and its `CLAUDE.md` has the rules for working with the owner.
+
+## How it is built
+
+- `src/` holds the page templates (`*.html` with `{{key}}` placeholders), `style.css`, `site.js` and images.
+- `i18n/<lang>.json` holds the texts per language. `en.json` is the source, and a missing key falls back to English.
+  - Languages: en, ru, de, cs, pl, nl, sk, fr, es.
+- `build.ps1` writes `docs/`. English goes to the root, and every other language to `docs/<lang>/`.
+  - Each page gets hreflang links and the language menu.
+  - The build warns about missing texts.
+- GitHub Pages serves `docs/`. Commit `docs/` after every build.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File serve.ps1   # http://localhost:8790/
+```
+
+## Rules
+
+- Light and dark themes. They follow the system, and the switch is remembered in `localStorage`.
+- The accent is `#14656b` in light and `#3fb0a8` in dark.
+- No outside scripts, fonts or trackers.
+- The texts on the page are filled at build time. Page data never goes through `innerHTML`.
+- The site may talk to Supabase only with the public key, guarded by row-level security. It never holds secrets.
+- Prices on the home page follow the `plans` table in Supabase (`server/schema.sql` in the extension repo). Change both together.
