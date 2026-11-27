@@ -3,11 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Listing Studio: from your shop page to a classifieds ad</title>
-<meta name="description" content="A Chrome extension that reads a product from your online shop and fills the new-ad form on classifieds sites. You check the ad and publish it.">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Listing Studio: from your shop page to a classifieds ad">
-<meta property="og:description" content="A Chrome extension that reads a product from your online shop and fills the new-ad form on classifieds sites. You check the ad and publish it.">
 <link rel="canonical" href="https://listing-studio.app/">
 <link rel="alternate" hreflang="en" href="https://listing-studio.app/">
 <link rel="alternate" hreflang="ru" href="https://listing-studio.app/ru/">
@@ -21,8 +17,12 @@
 <link rel="alternate" hreflang="x-default" href="https://listing-studio.app/">
 <link rel="icon" href="icon-128.png">
 <link rel="stylesheet" href="style.css">
-<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="theme.js"></script>
 <script src="site.js" defer></script>
+<title>Listing Studio: from your shop page to a classifieds ad</title>
+<meta name="description" content="A Chrome extension that reads a product from your online shop and fills the new-ad form on classifieds sites. You check the ad and publish it.">
+<meta property="og:title" content="Listing Studio: from your shop page to a classifieds ad">
+<meta property="og:description" content="A Chrome extension that reads a product from your online shop and fills the new-ad form on classifieds sites. You check the ad and publish it.">
 </head>
 <body data-lang="en" data-root="" data-page="">
 <header class="top">
@@ -31,6 +31,7 @@
     <nav class="links">
       <a href="#how">How it works</a>
       <a href="#prices">Prices</a>
+      <a href="roadmap/">Roadmap</a>
     </nav>
     <details class="lang">
       <summary aria-label="Language">en</summary>
@@ -152,14 +153,12 @@
 <section id="prices" class="band">
   <div class="wrap">
     <h2 class="center">Prices</h2>
-    <p class="center muted">Every team starts with 14 days free. After that, one price per team per month.</p>
-    <div class="plans">
+    <p class="center muted">Every team starts with 14 days free.</p>
+    <div class="plans two">
       <div class="plan"><h3>Free trial</h3><div class="price">€ 0</div><p>14 days, every feature, up to 10 members.</p></div>
-      <div class="plan"><h3>Up to 5 members</h3><div class="price">€ 10<small>/ month</small></div><p>All sites, templates and team sync.</p></div>
-      <div class="plan"><h3>Up to 10 members</h3><div class="price">€ 15<small>/ month</small></div><p>All sites, templates and team sync.</p></div>
-      <div class="plan"><h3>More than 10 members</h3><div class="price">€ 20<small>/ month</small></div><p>All sites, templates and team sync.</p></div>
+      <div class="plan soon"><h3>Plans for teams</h3><div class="price">Coming soon</div><p>Prices and payment methods are in development.</p></div>
     </div>
-    <p class="center muted small">Prices in euro. Card payment opens soon.</p>
+    <p class="center muted small">Nothing is charged now. Prices will appear here before any paid plan starts.</p>
   </div>
 </section>
 </main>
@@ -167,7 +166,9 @@
 <footer>
   <div class="wrap foot">
     <span>© 2026 Listing Studio</span>
-    <a href="https://listingstudioapp.github.io/privacy.html">Privacy</a>
+    <a href="roadmap/">Roadmap</a>
+    <a href="privacy/">Privacy</a>
+    <a href="terms/">Terms</a>
     <a href="mailto:support@listing-studio.app">support@listing-studio.app</a>
   </div>
 </footer>

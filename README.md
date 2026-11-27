@@ -25,4 +25,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File serve.ps1   # http://localho
 - No outside scripts, fonts or trackers.
 - The texts on the page are filled at build time. Page data never goes through `innerHTML`.
 - The site may talk to Supabase only with the public key, guarded by row-level security. It never holds secrets.
-- Prices on the home page follow the `plans` table in Supabase (`server/schema.sql` in the extension repo). Change both together.
+- Prices are hidden for now: the home page shows the free trial and "coming soon". When prices return, they must follow the `plans` table in Supabase (`server/schema.sql` in the extension repo).
+- `src/_parts/` holds the shared head, header and footer, put into a page with `{{> name}}`. Pages are `src/index.html`, `account/`, `privacy/`, `terms/` and `roadmap/`.
+- The privacy page must say the same as `privacy.html` on the update site, which the Chrome Web Store links to.

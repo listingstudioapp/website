@@ -1,5 +1,6 @@
 # Builds the site into docs/ (served by GitHub Pages at https://listing-studio.app/).
 #   src/**/*.html  page templates with {{key}} placeholders (src/account/index.html → docs/account/)
+#   src/_parts/<name>.html  shared pieces, put into a page with {{> name}} (header, footer)
 #   i18n/<lang>.json  texts per language; en.json is the source, a missing key falls back to English
 #   src/*  every other top-level file is copied as is
 # English goes to docs/, every other language to docs/<lang>/.
@@ -38,8 +39,15 @@ foreach ($file in Get-ChildItem (Join-Path $root "src") -File) {
 
 $problems = @()
 $srcRoot = (Resolve-Path (Join-Path $root "src")).Path
-foreach ($template in Get-ChildItem $srcRoot -Filter *.html -Recurse) {
+$partsDir = Join-Path $srcRoot "_parts"
+foreach ($template in Get-ChildItem $srcRoot -Filter *.html -Recurse | Where-Object { $_.FullName -notlike "$partsDir*" }) {
   $html = [System.IO.File]::ReadAllText($template.FullName, $utf8)
+  $html = [regex]::Replace($html, "\{\{>\s*([a-z0-9_-]+)\s*\}\}", {
+    param($m)
+    $part = Join-Path $partsDir ($m.Groups[1].Value + ".html")
+    if (-not (Test-Path $part)) { throw "Missing part: " + $m.Groups[1].Value }
+    [System.IO.File]::ReadAllText($part, $utf8).TrimEnd()
+  })
   # The folder of the page under src/ ("" or "account/"), and its address under the language.
   $folder = $template.DirectoryName.Substring($srcRoot.Length).Trim("\", "/").Replace("\", "/")
   if ($folder) { $folder += "/" }

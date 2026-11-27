@@ -85,7 +85,7 @@ section { padding: 80px 0; }
 
 .card, .shop, .form { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
 .tag { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-.shot { display: flex; align-items: center; gap: 4px; }
+.shot { display: flex; align-items: center; gap: 4px; max-width: 100%; }
 .shop { width: 190px; padding: 14px; flex: none; }
 .pic { height: 130px; border-radius: 10px; background: var(--pic); display: grid; place-items: center; }
 .pic svg { width: 96px; }
@@ -94,7 +94,7 @@ section { padding: 80px 0; }
 .sizes { display: flex; gap: 5px; margin-top: 8px; }
 .sizes span { border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; font-size: 12px; }
 .arrow { font-size: 30px; color: var(--accent); padding: 0 6px; }
-.form { width: 330px; padding: 16px 18px; }
+.form { flex: 0 1 330px; min-width: 0; padding: 16px 18px; }
 .ftitle { font-weight: 700; margin-bottom: 6px; }
 .frow { display: grid; grid-template-columns: 78px minmax(0, 1fr) 18px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line-soft); font-size: 13px; }
 .frow b { font-weight: 400; color: var(--muted); font-size: 12px; }
@@ -175,10 +175,42 @@ button.btn:disabled { opacity: .6; cursor: default; }
 .people, .mini-plans { list-style: none; padding: 0; margin: 12px 0 0; border-top: 1px solid var(--line-soft); }
 .people li, .mini-plans li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
 .people span { overflow-wrap: anywhere; }
-.people small, .mini-plans small { color: var(--muted); font-size: 13px; }
-.mini-plans li.current { font-weight: 600; }
-.mini-plans small { flex-basis: 100%; color: var(--accent); font-weight: 600; }
+.people small { color: var(--muted); font-size: 13px; }
 .panel p.small { margin-top: 10px; }
+
+/* Prices: the free trial and "coming" side by side */
+.plans.two { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; }
+.plan.soon { border-style: dashed; background: transparent; }
+.plan.soon .price { font-size: 20px; color: var(--muted); padding: 6px 0; }
+
+/* Text pages: privacy, terms, roadmap */
+.doc { padding: 56px 0 88px; }
+.narrow-doc { max-width: 760px; }
+.doc h1 { margin-bottom: 8px; }
+.doc h2 { font-size: 21px; margin-top: 40px; }
+.doc p, .doc li { color: var(--text); }
+.doc ul { padding-left: 22px; margin: 12px 0 0; }
+.doc li { margin-bottom: 8px; }
+.doc table { width: 100%; margin-top: 16px; border-collapse: collapse; background: var(--card); font-size: 15px; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 10px 12px; border: 1px solid var(--line); }
+.doc th { background: var(--band); }
+.lead-doc { font-size: 18px; color: var(--muted) !important; max-width: 620px; }
+.rm-h { margin-top: 44px !important; }
+.pill { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+.pill-next { background: var(--tint); color: var(--tint-text); }
+.pill-later { background: var(--band); color: var(--muted); border: 1px solid var(--line); }
+.pill-done { background: var(--ok-bg); color: var(--ok); }
+.rm-list { display: grid; gap: 14px; margin-top: 16px; }
+.rm { padding: 20px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.rm p { color: var(--muted) !important; font-size: 15px; margin-top: 6px; }
+.rm time { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.promise-doc { margin-top: 44px !important; padding: 18px 22px; border-radius: 14px; background: var(--tint); }
+@media (max-width: 560px) {
+  .plans.two { grid-template-columns: minmax(0, 1fr); }
+  .doc { padding: 36px 0 56px; }
+  .doc table, .doc tbody, .doc tr, .doc th, .doc td { display: block; }
+  .doc tr { border-bottom: 2px solid var(--line); }
+}
 
 footer { border-top: 1px solid var(--line-soft); padding: 28px 0; font-size: 14px; color: var(--muted); }
 .foot { display: flex; flex-wrap: wrap; gap: 24px; }
@@ -201,7 +233,7 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 0; font-size: 14p
   .signin { padding: 7px 12px; font-size: 14px; }
   .shot { flex-direction: column; }
   .arrow { transform: rotate(90deg); }
-  .shop, .form { width: 100%; max-width: 330px; }
+  .shop, .form { width: 100%; max-width: 330px; flex: none; }
   .plans { grid-template-columns: minmax(0, 1fr); }
   .markets div { padding: 10px 12px; font-size: 14px; }
   .acc { padding: 32px 0 56px; }
