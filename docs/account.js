@@ -1,4 +1,5 @@
 /* The account page: sign-in with a code sent by email, then the team, its plan and its members.
+ * Prices are not shown while they are being worked out (the plans table is not read).
  *
  * It talks to the same Supabase project as the extension, with the public key only; row-level
  * security limits every answer to the person's own team. Only people who already have an
@@ -203,14 +204,13 @@
         get("rest/v1/members?select=user_id,role,email,joined_at&order=joined_at"),
         get("rest/v1/teams?select=id,name,invite_code,plan,paid_until"),
         call("rest/v1/rpc/team_access", { method: "POST", body: {}, token: access }),
-        get("rest/v1/plans?select=id,name,seats,monthly_eur&monthly_eur=not.is.null&order=sort").catch(function () { return []; }),
         call("auth/v1/user", { token: access })
       ]);
     }).then(function (answers) {
-      var members = answers[0] || [], team = (answers[1] || [])[0], access = answers[2], plans = answers[3] || [], user = answers[4] || {};
+      var members = answers[0] || [], team = (answers[1] || [])[0], access = answers[2], user = answers[3] || {};
       var me = members.filter(function (m) { return m.user_id === user.id; })[0];
       if (!team || !me) { show("step-noteam"); return; }
-      drawTeam(team, me, members, access || {}, plans);
+      drawTeam(team, me, members, access || {});
       show("step-team");
     }, function (error) {
       problem(error.message || t("err_server"));
@@ -220,7 +220,7 @@
       $("step-noteam").hidden = true;
     });
   }
-  function drawTeam(team, me, members, access, plans) {
+  function drawTeam(team, me, members, access) {
     $("team-name").textContent = team.name || "";
     $("team-role").textContent = t(me.role === "owner" ? "owner" : "member");
     $("team-plan").textContent = planName(team.plan, access.name);
@@ -252,27 +252,6 @@
       li.appendChild(role);
       list.appendChild(li);
     });
-
-    var box = $("plans");
-    box.textContent = "";
-    plans.forEach(function (p) {
-      if (typeof p.name !== "string" || !isFinite(Number(p.monthly_eur))) return;
-      var li = document.createElement("li");
-      if (p.id === team.plan) li.className = "current";
-      var name = document.createElement("span");
-      name.textContent = planName(p.id, p.name);
-      var price = document.createElement("b");
-      price.textContent = "€ " + Number(p.monthly_eur).toLocaleString(lang) + " " + t("per_month");
-      li.appendChild(name);
-      li.appendChild(price);
-      if (p.id === team.plan) {
-        var tag = document.createElement("small");
-        tag.textContent = t("current");
-        li.appendChild(tag);
-      }
-      box.appendChild(li);
-    });
-    $("plans-box").hidden = !box.children.length;
   }
 
   $("signout").addEventListener("click", function () {
