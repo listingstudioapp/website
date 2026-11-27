@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src {{supabase_url}}; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+{{> head}}
+<title>{{fb_title}} · Listing Studio</title>
+<meta name="description" content="{{fb_intro}}">
+<script src="{{root}}feedback.js" defer></script>
+</head>
+<body data-lang="{{lang}}" data-root="{{root}}" data-page="{{page}}">
+{{> header}}
+
+<main class="acc" id="feedback" data-url="{{supabase_url}}" data-key="{{supabase_key}}">
+  <div class="wrap narrow">
+    <p class="acc-error" id="error" role="alert" hidden></p>
+
+    <section class="panel" id="fb-form-box">
+      <h1>{{fb_title}}</h1>
+      <p class="muted">{{fb_intro}}</p>
+      <form id="fb-form" novalidate>
+        <fieldset class="kinds">
+          <legend>{{fb_kind}}</legend>
+          <label><input type="radio" name="kind" value="bug"><span>{{fb_kind_bug}}</span></label>
+          <label><input type="radio" name="kind" value="idea" checked><span>{{fb_kind_idea}}</span></label>
+          <label><input type="radio" name="kind" value="question"><span>{{fb_kind_question}}</span></label>
+          <label><input type="radio" name="kind" value="other"><span>{{fb_kind_other}}</span></label>
+        </fieldset>
+        <label class="field"><span>{{fb_message}}</span>
+          <textarea id="fb-message" rows="7" maxlength="4000" required></textarea></label>
+        <label class="field"><span>{{fb_email}} <small class="muted">{{fb_email_hint}}</small></span>
+          <input id="fb-email" type="email" autocomplete="email" maxlength="254"></label>
+        <!-- Left empty by people; filled by many spam robots. -->
+        <label class="trap" aria-hidden="true">Website <input id="fb-website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-solid btn-big" type="submit">{{fb_send}}</button>
+        <p class="muted small">{{fb_privacy_note}} <a href="{{root}}{{langpath}}privacy/">{{f_privacy}}</a></p>
+      </form>
+    </section>
+
+    <section class="panel" id="fb-done" hidden>
+      <h1>{{fb_thanks_title}}</h1>
+      <p class="muted">{{fb_thanks}}</p>
+      <p><button class="link" type="button" id="fb-again">{{fb_another}}</button></p>
+    </section>
+  </div>
+
+  <div id="texts" hidden>
+    <span data-k="short">{{fb_err_short}}</span>
+    <span data-k="email">{{acc_err_email}}</span>
+    <span data-k="many">{{fb_err_many}}</span>
+    <span data-k="net">{{acc_err_net}}</span>
+    <span data-k="server">{{acc_err_server}}</span>
+  </div>
+</main>
+
+{{> footer}}
+</body>
+</html>

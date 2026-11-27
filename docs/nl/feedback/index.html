@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://uxztcprkgroaruyinere.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://listing-studio.app/nl/feedback/">
+<link rel="alternate" hreflang="en" href="https://listing-studio.app/feedback/">
+<link rel="alternate" hreflang="ru" href="https://listing-studio.app/ru/feedback/">
+<link rel="alternate" hreflang="de" href="https://listing-studio.app/de/feedback/">
+<link rel="alternate" hreflang="cs" href="https://listing-studio.app/cs/feedback/">
+<link rel="alternate" hreflang="pl" href="https://listing-studio.app/pl/feedback/">
+<link rel="alternate" hreflang="nl" href="https://listing-studio.app/nl/feedback/">
+<link rel="alternate" hreflang="sk" href="https://listing-studio.app/sk/feedback/">
+<link rel="alternate" hreflang="fr" href="https://listing-studio.app/fr/feedback/">
+<link rel="alternate" hreflang="es" href="https://listing-studio.app/es/feedback/">
+<link rel="alternate" hreflang="x-default" href="https://listing-studio.app/feedback/">
+<link rel="icon" href="../../icon-128.png">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../theme.js"></script>
+<script src="../../site.js" defer></script>
+<title>Feedback · Listing Studio</title>
+<meta name="description" content="Een fout gevonden, een idee of een vraag? Schrijf ons. We lezen elk bericht.">
+<script src="../../feedback.js" defer></script>
+</head>
+<body data-lang="nl" data-root="../../" data-page="feedback/">
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="../../nl/"><img src="../../icon-128.png" alt="" width="28" height="28">Listing Studio</a>
+    <nav class="links">
+      <a href="../../nl/#how">Zo werkt het</a>
+      <a href="../../nl/#prices">Prijzen</a>
+      <a href="../../nl/roadmap/">Roadmap</a>
+    </nav>
+    <details class="lang">
+      <summary aria-label="Taal">nl</summary>
+      <div class="lang-menu"><a href="../../feedback/" hreflang="en" lang="en">English</a><a href="../../ru/feedback/" hreflang="ru" lang="ru">Русский</a><a href="../../de/feedback/" hreflang="de" lang="de">Deutsch</a><a href="../../cs/feedback/" hreflang="cs" lang="cs">Čeština</a><a href="../../pl/feedback/" hreflang="pl" lang="pl">Polski</a><a href="../../nl/feedback/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a><a href="../../sk/feedback/" hreflang="sk" lang="sk">Slovenčina</a><a href="../../fr/feedback/" hreflang="fr" lang="fr">Français</a><a href="../../es/feedback/" hreflang="es" lang="es">Español</a></div>
+    </details>
+    <button class="theme" type="button" aria-label="Licht of donker thema" title="Licht of donker thema">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="btn btn-solid signin" href="../../nl/account/">Inloggen</a>
+  </div>
+</header>
+
+<main class="acc" id="feedback" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt">
+  <div class="wrap narrow">
+    <p class="acc-error" id="error" role="alert" hidden></p>
+
+    <section class="panel" id="fb-form-box">
+      <h1>Feedback</h1>
+      <p class="muted">Een fout gevonden, een idee of een vraag? Schrijf ons. We lezen elk bericht.</p>
+      <form id="fb-form" novalidate>
+        <fieldset class="kinds">
+          <legend>Waar gaat het over?</legend>
+          <label><input type="radio" name="kind" value="bug"><span>Fout</span></label>
+          <label><input type="radio" name="kind" value="idea" checked><span>Idee</span></label>
+          <label><input type="radio" name="kind" value="question"><span>Vraag</span></label>
+          <label><input type="radio" name="kind" value="other"><span>Anders</span></label>
+        </fieldset>
+        <label class="field"><span>Je bericht</span>
+          <textarea id="fb-message" rows="7" maxlength="4000" required></textarea></label>
+        <label class="field"><span>Je e-mailadres <small class="muted">(optioneel, als je een antwoord wilt)</small></span>
+          <input id="fb-email" type="email" autocomplete="email" maxlength="254"></label>
+        <!-- Left empty by people; filled by many spam robots. -->
+        <label class="trap" aria-hidden="true">Website <input id="fb-website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-solid btn-big" type="submit">Versturen</button>
+        <p class="muted small">We gebruiken je bericht alleen om je te antwoorden en Listing Studio te verbeteren. <a href="../../nl/privacy/">Privacy</a></p>
+      </form>
+    </section>
+
+    <section class="panel" id="fb-done" hidden>
+      <h1>Bedankt!</h1>
+      <p class="muted">Je bericht is verstuurd. Als je je e-mailadres hebt opgegeven, antwoorden we daar.</p>
+      <p><button class="link" type="button" id="fb-again">Nog een bericht sturen</button></p>
+    </section>
+  </div>
+
+  <div id="texts" hidden>
+    <span data-k="short">Schrijf een paar woorden (minstens 5 tekens).</span>
+    <span data-k="email">Vul je e-mailadres in.</span>
+    <span data-k="many">Er zijn nu te veel berichten. Probeer het over een uur opnieuw of mail support@listing-studio.app.</span>
+    <span data-k="net">De server is niet bereikbaar. Controleer je internetverbinding.</span>
+    <span data-k="server">De server heeft nu een probleem. Probeer het over een paar minuten opnieuw.</span>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Listing Studio</span>
+    <a href="../../nl/roadmap/">Roadmap</a>
+    <a href="../../nl/feedback/">Feedback</a>
+    <a href="../../nl/privacy/">Privacy</a>
+    <a href="../../nl/terms/">Voorwaarden</a>
+    <a href="mailto:support@listing-studio.app">support@listing-studio.app</a>
+  </div>
+</footer>
+</body>
+</html>
