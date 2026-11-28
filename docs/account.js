@@ -35,6 +35,8 @@
   function read(name) { try { return JSON.parse(localStorage.getItem(name) || "null"); } catch (e) { return null; } }
   function write(name, value) {
     try { if (value === null) localStorage.removeItem(name); else localStorage.setItem(name, JSON.stringify(value)); } catch (e) {}
+    // The header button (site.js) shows whether someone is signed in.
+    if (name === SESSION_KEY) document.dispatchEvent(new Event("ls-account"));
   }
 
   // ---------- server ----------

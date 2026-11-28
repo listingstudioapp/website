@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://listing-studio.app/og-de.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Listing Studio: Anzeigen für 11 Portale in einer Minute">
+<meta property="og:image:alt" content="Listing Studio: Aus Ihren Shop-Produkten werden Kleinanzeigen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://listing-studio.app/">
 <link rel="alternate" hreflang="ru" href="https://listing-studio.app/ru/">
@@ -28,9 +28,9 @@
 <link rel="stylesheet" href="../style.css">
 <script src="../theme.js"></script>
 <script src="../site.js" defer></script>
-<title>Listing Studio: von der Produktseite zur Kleinanzeige</title>
+<title>Listing Studio: aus Ihren Shop-Produkten werden Kleinanzeigen</title>
 <meta name="description" content="Eine Chrome-Erweiterung, die ein Produkt aus Ihrem Onlineshop liest und das Formular für eine neue Anzeige auf Kleinanzeigen-Portalen ausfüllt. Sie prüfen die Anzeige und veröffentlichen sie.">
-<meta property="og:title" content="Listing Studio: von der Produktseite zur Kleinanzeige">
+<meta property="og:title" content="Listing Studio: aus Ihren Shop-Produkten werden Kleinanzeigen">
 <meta property="og:description" content="Eine Chrome-Erweiterung, die ein Produkt aus Ihrem Onlineshop liest und das Formular für eine neue Anzeige auf Kleinanzeigen-Portalen ausfüllt. Sie prüfen die Anzeige und veröffentlichen sie.">
 </head>
 <body data-lang="de" data-root="../" data-page="">
@@ -50,7 +50,7 @@
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
-    <a class="btn btn-solid signin" href="../de/account/">Anmelden</a>
+    <a class="btn btn-solid signin" href="../de/account/" data-signin="Anmelden" data-account="Konto">Anmelden</a>
   </div>
 </header>
 
@@ -58,11 +58,12 @@
 <section class="hero">
   <div class="wrap split">
     <div class="text">
-      <h1>Anzeigen für 11 Portale in einer Minute</h1>
-      <p class="lead">Listing Studio liest das Produkt aus Ihrem Shop und füllt das Anzeigenformular für Sie aus. Sie prüfen und veröffentlichen.</p>
+      <div class="kicker">Chrome-Erweiterung für Onlinehändler</div>
+      <h1>Aus Ihren Shop-Produkten werden Kleinanzeigen</h1>
+      <p class="lead">Öffnen Sie ein Produkt in Ihrem Onlineshop und wählen Sie ein Portal wie Kleinanzeigen oder Willhaben. Listing Studio füllt die Anzeige für Sie aus: Titel, Preis, Beschreibung und Fotos. Sie prüfen sie und klicken auf Veröffentlichen.</p>
       <div class="cta">
         <a class="btn btn-solid btn-big" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">14 Tage kostenlos testen</a>
-        <span class="muted">Chrome-Erweiterung · ohne Kreditkarte</span>
+        <span class="muted">Ohne Kreditkarte · läuft in Google Chrome</span>
       </div>
     </div>
     <div class="visual" aria-hidden="true">
@@ -97,12 +98,19 @@
       <h2>Ihre Worte in jeder Anzeige</h2>
       <p>Schreiben Sie den Anzeigentext einmal als Vorlage: in Ihrem Stil, mit Größen und Versandbedingungen. Listing Studio setzt die Daten jedes Produkts ein und hält die Grenzen des Portals ein.</p>
     </div>
-    <div class="visual" aria-hidden="true">
-      <div class="card tpl">
-        <div class="tag">Ihre Vorlage</div>
-        <div class="code"><i>{name}</i> · Größe <i>{sizes}</i><br>Neu, mit Etikett. Preis <i>{price}</i><br>Versand oder Abholung.</div>
-        <div class="down">↓</div>
-        <div class="result"><em></em><div><strong>Skijacke Summit · Größe S/M/L/XL</strong><small>Neu, mit Etikett. Preis € 149. Versand oder Abholung.</small></div></div>
+    <div class="visual">
+      <div class="card tpl" id="try-template" data-name="Skijacke Summit" data-sizes="S/M/L/XL" data-price="€ 149" data-condition="Neu">
+        <div class="tpl-head"><span class="tag">Ihre Vorlage</span><button class="tpl-reset" type="button" hidden>Zurücksetzen</button></div>
+        <div class="code-edit">
+          <pre class="code mirror" aria-hidden="true"></pre>
+          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="Vorlagentext">{name} · Größe {sizes}
+Neu, mit Etikett. Preis {price}
+Versand oder Abholung.</textarea>
+        </div>
+        <div class="chips"><span>Felder:</span><button type="button" data-field="name">{name}</button><button type="button" data-field="sizes">{sizes}</button><button type="button" data-field="price">{price}</button><button type="button" data-field="condition">{condition}</button></div>
+        <div class="down" aria-hidden="true">↓</div>
+        <div class="result" aria-live="polite"><em aria-hidden="true"></em><div><strong class="r-title">Skijacke Summit · Größe S/M/L/XL</strong><small class="r-body">Neu, mit Etikett. Preis € 149. Versand oder Abholung.</small></div></div>
+        <p class="tpl-try">Probieren Sie es aus: Text ändern oder ein Feld einfügen.</p>
       </div>
     </div>
   </div>
@@ -118,10 +126,10 @@
     <div class="visual" aria-hidden="true">
       <div class="markets">
         <div>Marktplaats<small>NL</small></div><div>2dehands<small>BE</small></div>
-        <div>Kleinanzeigen<small>DE</small></div><div>willhaben<small>AT</small></div>
-        <div>tutti.ch<small>CH</small></div><div>anibis.ch<small>CH</small></div>
+        <div>Kleinanzeigen<small>DE</small></div><div>Willhaben<small>AT</small></div>
+        <div>Tutti.ch<small>CH</small></div><div>Anibis.ch<small>CH</small></div>
         <div>Bazoš<small>CZ · SK</small></div><div>Sbazar<small>CZ</small></div>
-        <div>Wallapop<small>ES</small></div><div>leboncoin<small>FR</small></div>
+        <div>Wallapop<small>ES</small></div><div>Leboncoin<small>FR</small></div>
         <div>SS.lv<small>LV</small></div><div class="more">Jede andere Seite: Felder einmal zeigen</div>
       </div>
     </div>
@@ -140,7 +148,7 @@
         <div class="tag">Ihre Anzeigen</div>
         <div class="lrow"><em></em><div><strong>Skijacke Summit</strong><small>Marktplaats · veröffentlicht</small></div><span class="ok">€ 149</span></div>
         <div class="lrow"><em class="b"></em><div><strong>Trailrunning-Schuhe</strong><small>Kleinanzeigen · veröffentlicht</small></div><span class="warn">€ 89 → € 79</span></div>
-        <div class="lrow"><em class="g"></em><div><strong>Daunenweste Alpine</strong><small>willhaben · vorbereitet</small></div><span class="bad">Im Shop ausverkauft</span></div>
+        <div class="lrow"><em class="g"></em><div><strong>Daunenweste Alpine</strong><small>Willhaben · vorbereitet</small></div><span class="bad">Im Shop ausverkauft</span></div>
         <div class="checked">Shop vor 12 Minuten geprüft</div>
       </div>
     </div>
@@ -167,6 +175,7 @@
       <div class="plan"><h3>Kostenloser Test</h3><div class="price">€ 0</div><p>14 Tage, alle Funktionen, bis zu 10 Mitglieder.</p></div>
       <div class="plan soon"><h3>Tarife für Teams</h3><div class="price">Demnächst</div><p>Preise und Zahlungsarten sind in Arbeit.</p></div>
     </div>
+    <div class="center plans-cta"><a class="btn btn-solid btn-big" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">14 Tage kostenlos testen</a></div>
     <p class="center muted small">Derzeit wird nichts berechnet. Die Preise erscheinen hier, bevor ein kostenpflichtiger Tarif beginnt.</p>
   </div>
 </section>
