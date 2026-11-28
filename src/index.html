@@ -14,6 +14,7 @@
 <section class="hero">
   <div class="wrap split">
     <div class="text">
+      <div class="kicker">{{hero_kicker}}</div>
       <h1>{{hero_title}}</h1>
       <p class="lead">{{hero_text}}</p>
       <div class="cta">
@@ -53,12 +54,19 @@
       <h2>{{s1_title}}</h2>
       <p>{{s1_text}}</p>
     </div>
-    <div class="visual" aria-hidden="true">
-      <div class="card tpl">
-        <div class="tag">{{v_template}}</div>
-        <div class="code"><i>{name}</i> · {{v_size}} <i>{sizes}</i><br>{{v_tpl_line}} <i>{price}</i><br>{{v_tpl_ship}}</div>
-        <div class="down">↓</div>
-        <div class="result"><em></em><div><strong>{{v_product}} · {{v_size}} S/M/L/XL</strong><small>{{v_tpl_result}}</small></div></div>
+    <div class="visual">
+      <div class="card tpl" id="try-template" data-name="{{v_product}}" data-sizes="S/M/L/XL" data-price="{{v_price_short}}" data-condition="{{v_new}}">
+        <div class="tpl-head"><span class="tag">{{v_template}}</span><button class="tpl-reset" type="button" hidden>{{v_tpl_reset}}</button></div>
+        <div class="code-edit">
+          <pre class="code mirror" aria-hidden="true"></pre>
+          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="{{v_tpl_label}}">{name} · {{v_size}} {sizes}
+{{v_tpl_line}} {price}
+{{v_tpl_ship}}</textarea>
+        </div>
+        <div class="chips"><span>{{v_tpl_insert}}</span><button type="button" data-field="name">{name}</button><button type="button" data-field="sizes">{sizes}</button><button type="button" data-field="price">{price}</button><button type="button" data-field="condition">{condition}</button></div>
+        <div class="down" aria-hidden="true">↓</div>
+        <div class="result" aria-live="polite"><em aria-hidden="true"></em><div><strong class="r-title">{{v_product}} · {{v_size}} S/M/L/XL</strong><small class="r-body">{{v_tpl_result}}</small></div></div>
+        <p class="tpl-try">{{v_tpl_try}}</p>
       </div>
     </div>
   </div>
@@ -74,10 +82,10 @@
     <div class="visual" aria-hidden="true">
       <div class="markets">
         <div>Marktplaats<small>NL</small></div><div>2dehands<small>BE</small></div>
-        <div>Kleinanzeigen<small>DE</small></div><div>willhaben<small>AT</small></div>
-        <div>tutti.ch<small>CH</small></div><div>anibis.ch<small>CH</small></div>
+        <div>Kleinanzeigen<small>DE</small></div><div>Willhaben<small>AT</small></div>
+        <div>Tutti.ch<small>CH</small></div><div>Anibis.ch<small>CH</small></div>
         <div>Bazoš<small>CZ · SK</small></div><div>Sbazar<small>CZ</small></div>
-        <div>Wallapop<small>ES</small></div><div>leboncoin<small>FR</small></div>
+        <div>Wallapop<small>ES</small></div><div>Leboncoin<small>FR</small></div>
         <div>SS.lv<small>LV</small></div><div class="more">{{v_more}}</div>
       </div>
     </div>
@@ -96,7 +104,7 @@
         <div class="tag">{{v_listings}}</div>
         <div class="lrow"><em></em><div><strong>{{v_product}}</strong><small>Marktplaats · {{v_published}}</small></div><span class="ok">€ 149</span></div>
         <div class="lrow"><em class="b"></em><div><strong>{{v_product2}}</strong><small>Kleinanzeigen · {{v_published}}</small></div><span class="warn">€ 89 → € 79</span></div>
-        <div class="lrow"><em class="g"></em><div><strong>{{v_product3}}</strong><small>willhaben · {{v_prepared}}</small></div><span class="bad">{{v_soldout}}</span></div>
+        <div class="lrow"><em class="g"></em><div><strong>{{v_product3}}</strong><small>Willhaben · {{v_prepared}}</small></div><span class="bad">{{v_soldout}}</span></div>
         <div class="checked">{{v_checked}}</div>
       </div>
     </div>
@@ -123,6 +131,7 @@
       <div class="plan"><h3>{{p_trial}}</h3><div class="price">€ 0</div><p>{{p_trial_d}}</p></div>
       <div class="plan soon"><h3>{{p_soon}}</h3><div class="price">{{p_soon_price}}</div><p>{{p_soon_d}}</p></div>
     </div>
+    <div class="center plans-cta"><a class="btn btn-solid btn-big" href="{{store_url}}">{{hero_cta}}</a></div>
     <p class="center muted small">{{prices_note}}</p>
   </div>
 </section>

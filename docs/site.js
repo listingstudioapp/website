@@ -11,6 +11,84 @@
     try { localStorage.setItem("theme", next); } catch (e) {}
   });
 
+  // The header button: "Sign in", or the account (first letter of the email and "Account") when
+  // this browser is signed in on the site (account.js keeps that in localStorage).
+  var signin = document.querySelector(".signin");
+  function showAccount() {
+    if (!signin) return;
+    var session = null;
+    try { session = JSON.parse(localStorage.getItem("ls.account.v1") || "null"); } catch (e) {}
+    var on = !!(session && session.refresh);
+    signin.classList.toggle("signed", on);
+    signin.textContent = "";
+    if (on) {
+      var email = String(session.email || "");
+      var avatar = document.createElement("span");
+      avatar.className = "avatar";
+      avatar.setAttribute("aria-hidden", "true");
+      avatar.textContent = (email.trim().charAt(0) || "?").toUpperCase();
+      var label = document.createElement("span");
+      label.className = "label";
+      label.textContent = signin.dataset.account || "";
+      signin.append(avatar, label);
+      signin.title = email;
+    } else {
+      signin.textContent = signin.dataset.signin || "";
+      signin.removeAttribute("title");
+    }
+  }
+  showAccount();
+  document.addEventListener("ls-account", showAccount);
+  window.addEventListener("storage", function (event) { if (!event.key || event.key === "ls.account.v1") showAccount(); });
+
+  // The template on the home page: the visitor edits it and sees the ad text at once. Nothing is
+  // saved; the text is shown with textContent only.
+  var tpl = document.getElementById("try-template");
+  if (tpl) {
+    var area = tpl.querySelector("textarea");
+    var mirror = tpl.querySelector(".mirror");
+    var title = tpl.querySelector(".r-title");
+    var body = tpl.querySelector(".r-body");
+    var reset = tpl.querySelector(".tpl-reset");
+    var initial = area.value;
+    var values = { name: tpl.dataset.name, sizes: tpl.dataset.sizes, price: tpl.dataset.price, condition: tpl.dataset.condition };
+    var field = /\{([a-z]+)\}/g;
+    var known = function (name) { return Object.prototype.hasOwnProperty.call(values, name); };
+    var draw = function () {
+      mirror.textContent = "";
+      var text = area.value, last = 0, match;
+      field.lastIndex = 0;
+      while ((match = field.exec(text))) {
+        mirror.appendChild(document.createTextNode(text.slice(last, match.index)));
+        var mark = document.createElement(known(match[1]) ? "i" : "span");
+        mark.textContent = match[0];
+        mirror.appendChild(mark);
+        last = match.index + match[0].length;
+      }
+      // A last empty line needs something to have height, as in the textarea.
+      mirror.appendChild(document.createTextNode(text.slice(last) + "​"));
+      var filled = text.replace(field, function (all, name) { return known(name) ? values[name] : all; });
+      var lines = filled.split("\n");
+      title.textContent = lines[0].trim() || "…";
+      body.textContent = lines.slice(1).join("\n").trim();
+      reset.hidden = text === initial;
+      area.style.height = "auto";
+      area.style.height = area.scrollHeight + "px";
+    };
+    tpl.querySelector(".code-edit").classList.add("live");
+    area.addEventListener("input", draw);
+    tpl.querySelectorAll(".chips button").forEach(function (button) {
+      button.addEventListener("click", function () {
+        area.focus();
+        area.setRangeText("{" + button.dataset.field + "}", area.selectionStart, area.selectionEnd, "end");
+        draw();
+      });
+    });
+    reset.addEventListener("click", function () { area.value = initial; draw(); area.focus(); });
+    window.addEventListener("resize", draw);
+    draw();
+  }
+
   var languages = ["en", "ru", "de", "cs", "pl", "nl", "sk", "fr", "es"];
   var page = document.body.dataset.lang;
   var chosen = null;

@@ -99,8 +99,8 @@ section { padding: 80px 0; }
 .frow { display: grid; grid-template-columns: 78px minmax(0, 1fr) 18px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line-soft); font-size: 13px; }
 .frow b { font-weight: 400; color: var(--muted); font-size: 12px; }
 .frow span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.frow i { width: 16px; height: 16px; border-radius: 50%; background: var(--ok); position: relative; }
-.frow i::after { content: ""; position: absolute; left: 5px; top: 2px; width: 4px; height: 8px; border: solid var(--card); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.frow i { width: 18px; height: 18px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; }
+.frow i::after { content: ""; width: 5px; height: 9px; margin-top: -2px; border: solid var(--card); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .thumbs { display: flex; gap: 4px; }
 .thumbs em, .result em, .lrow em { display: block; width: 24px; height: 24px; border-radius: 4px; background: #b5562b; }
 .thumbs em.b, .lrow em.b { background: #2f4f7a; }
@@ -111,7 +111,24 @@ section { padding: 80px 0; }
 
 .tpl { width: 100%; max-width: 460px; padding: 20px; }
 .code { padding: 12px 14px; border-radius: 8px; background: var(--code); font: 14px/1.7 Consolas, Menlo, monospace; }
-.code i { font-style: normal; background: var(--tint); color: var(--tint-text); border-radius: 4px; padding: 1px 4px; }
+.code i { font-style: normal; background: var(--tint); color: var(--tint-text); border-radius: 3px; box-shadow: 0 0 0 2px var(--tint); }
+.tpl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.tpl-reset { border: 0; background: none; padding: 0; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.code-edit { position: relative; border-radius: 8px; background: var(--code); }
+.code-edit .code { display: block; width: 100%; margin: 0; border: 1px solid transparent; background: transparent; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.code-edit textarea { resize: none; overflow: hidden; min-height: 3.4em; }
+.code-edit textarea:focus { outline: none; border-color: var(--accent); }
+.code-edit .mirror { display: none; position: absolute; inset: 0; pointer-events: none; }
+.code-edit.live .mirror { display: block; }
+.code-edit.live textarea { position: relative; color: transparent; caret-color: var(--text); }
+.code-edit.live textarea::selection { color: transparent; background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.chips button { border: 0; border-radius: 4px; padding: 2px 6px; background: var(--tint); color: var(--tint-text); font: 13px/1.5 Consolas, Menlo, monospace; cursor: pointer; }
+.chips button:hover { background: color-mix(in srgb, var(--accent) 22%, var(--tint)); }
+.tpl-try { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.result .r-body { display: block; white-space: pre-line; overflow-wrap: anywhere; }
+.result .r-title { overflow-wrap: anywhere; }
+.result { transition: background .2s; }
 .down { text-align: center; font-size: 24px; color: var(--accent); margin: 8px 0; }
 .result { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: 10px; }
 .result em { width: 40px; height: 40px; border-radius: 8px; }
@@ -249,4 +266,13 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 0; font-size: 14p
   .markets div { padding: 10px 12px; font-size: 14px; }
   .acc { padding: 32px 0 56px; }
   .panel { padding: 22px 18px; }
+}
+
+.signin.signed { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; background: transparent; color: var(--text); border: 1px solid var(--line); }
+.signin.signed:hover { background: var(--tint); }
+.signin .avatar { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 700; }
+.plans-cta { margin: 0 0 18px; }
+@media (max-width: 420px) {
+  .signin.signed { padding: 3px; border-radius: 50%; }
+  .signin.signed .label { display: none; }
 }
