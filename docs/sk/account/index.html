@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="sk">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://uxztcprkgroaruyinere.supabase.co; base-uri 'none'; form-action 'none'">
+<!-- Paddle's checkout (payments): its script from cdn.paddle.com, the checkout in a frame of buy.paddle.com / sandbox-buy.paddle.com. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.paddle.com https://sandbox-cdn.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; img-src 'self' data: https://*.paddle.com; connect-src https://uxztcprkgroaruyinere.supabase.co https://*.paddle.com; frame-src https://*.paddle.com; worker-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
@@ -58,7 +59,8 @@
   </div>
 </header>
 
-<main class="acc" id="account" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt" data-store="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">
+<main class="acc" id="account" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt" data-store="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk"
+  data-paddle-token="" data-paddle-env="sandbox" data-paddle-portal="">
   <div class="wrap narrow">
     <p class="acc-error" id="error" role="alert" hidden></p>
 
@@ -107,8 +109,22 @@
         <dt>Členovia</dt><dd id="team-count"></dd>
       </dl>
       <p class="acc-warn" id="team-over" hidden>Tím má viac členov, než tarif dovoľuje. Vypĺňanie formulárov počká, kým vlastník niekoho neodstráni alebo tím neprejde na väčší tarif.</p>
-      <p class="muted small">Ceny a spôsoby platby pripravujeme. Ak váš tím potrebuje viac času, napíšte na support@listing-studio.app.</p>
+      <p class="muted small" id="pay-note">Ceny a spôsoby platby pripravujeme. Ak váš tím potrebuje viac času, napíšte na support@listing-studio.app.</p>
       <p><a class="btn btn-solid" href="../../sk/products/">Karty produktov</a></p>
+      <div id="pay" hidden>
+        <h2>Platba</h2>
+        <p class="acc-warn" id="pay-test" hidden>Testovací režim: plaťte kartou 4242 4242 4242 4242, ľubovoľným budúcim dátumom a ľubovoľným CVC. Žiadne peniaze sa nestrhnú.</p>
+        <p class="ok-text" id="pay-done" role="status" hidden></p>
+        <div id="pay-current" hidden>
+          <p id="pay-state"></p>
+          <p class="acc-links"><a class="btn" id="pay-card" href="#" target="_blank" rel="noopener" hidden>Zmeniť kartu</a><a class="btn" id="pay-cancel" href="#" target="_blank" rel="noopener" hidden>Zrušiť predplatné</a><a class="btn" id="pay-portal" href="#" target="_blank" rel="noopener" hidden>Doklady a platba</a></p>
+        </div>
+        <div id="pay-choose" hidden>
+          <p class="muted">Vyberte tarif pre celý tím. Platíte na zabezpečenej stránke Paddle, nášho predajcu: stará sa o DPH a posiela doklady. Zrušiť môžete kedykoľvek.</p>
+          <ul class="pay-plans" id="pay-plans"></ul>
+        </div>
+        <p class="muted" id="pay-member" hidden>Platí len vlastník tímu. Tarif platí pre celý tím.</p>
+      </div>
       <div id="invite" hidden>
         <h2>Kód pozvánky</h2>
         <p class="invite-code" id="invite-code"></p>
@@ -149,6 +165,16 @@
     <span data-k="err_noaccount">S týmto e-mailom zatiaľ neexistuje účet Listing Studio. Účty vznikajú v rozšírení: nainštalujte ho a prihláste sa na stránke Account.</span>
     <span data-k="err_signedout">Boli ste odhlásení. Prihláste sa znova.</span>
     <span data-k="err_link">Tento prihlasovací odkaz nebol vyžiadaný v tomto prehliadači alebo vypršal. Vyžiadajte si tu nový kód.</span>
+    <span data-k="pay_month">{price} € mesačne</span>
+    <span data-k="pay_btn">Zaplatiť</span>
+    <span data-k="pay_small">Členov v tíme: {n}, tento tarif dovoľuje najviac {max}.</span>
+    <span data-k="pay_next">Predplatné beží. Ďalšia platba {date}.</span>
+    <span data-k="pay_cancels">Predplatné je zrušené. Tarif platí do {date}.</span>
+    <span data-k="pay_failed">Posledná platba neprešla. Zmeňte kartu, aby ste si tarif zachovali.</span>
+    <span data-k="pay_ended">Predplatné skončilo. Vyberte tarif, aby ste mohli pokračovať.</span>
+    <span data-k="pay_done">Platba prijatá. Aktualizujeme váš tarif…</span>
+    <span data-k="pay_slow">Platba prešla. Tarif sa aktualizuje počas niekoľkých minút: načítajte stránku neskôr znova.</span>
+    <span data-k="pay_err">Stránka platby sa neotvorila. Skúste to znova alebo napíšte na support@listing-studio.app.</span>
   </div>
 </main>
 

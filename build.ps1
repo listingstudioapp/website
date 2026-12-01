@@ -7,7 +7,9 @@
 # Run:  powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
 # A local look with the stand-in server (mock-supabase.ps1): add -ApiUrl http://localhost:8791.
 # Never commit docs/ built that way: build again without -ApiUrl first.
-param([string]$ApiUrl = "")
+# -PaddleToken: a made-up token for a local look at the payment section (the checkout itself
+# then refuses to open).
+param([string]$ApiUrl = "", [string]$PaddleToken = "")
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -19,6 +21,16 @@ $storeUrl = "https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfh
 $supabaseUrl = "https://uxztcprkgroaruyinere.supabase.co"
 if ($ApiUrl) { $supabaseUrl = $ApiUrl.TrimEnd("/") }
 $supabaseKey = "sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt"
+# Payments on the Account page (Paddle). The client-side token is public by design (Paddle ->
+# Developer tools -> Authentication -> Client-side tokens); "test_..." tokens belong to the
+# sandbox, where only test cards work. Empty token = no payment section, the old note instead.
+# The customer portal link (Paddle -> Customer portal) lets a customer change the card or cancel.
+$clientToken = ""
+$paddlePortal = ""
+if ($PaddleToken) { $clientToken = $PaddleToken }
+if ($clientToken -and $clientToken -notmatch "^(test|live)_[A-Za-z0-9]{10,80}$") { throw "The Paddle token looks wrong." }
+if ($paddlePortal -and $paddlePortal -notmatch "^https://[a-z0-9.-]*paddle\.com/[A-Za-z0-9_/-]{1,120}$") { throw "The Paddle portal link looks wrong." }
+$paddleEnv = if ($clientToken -like "live_*") { "production" } else { "sandbox" }
 
 function Read-Texts([string]$lang) {
   $data = [System.IO.File]::ReadAllText((Join-Path $root "i18n/$lang.json"), $utf8) | ConvertFrom-Json
@@ -74,6 +86,7 @@ foreach ($template in Get-ChildItem $srcRoot -Filter *.html -Recurse | Where-Obj
       lang = $lang; lang_code = $lang; og_locale = $locales[$lang]; root = $prefix; langpath = $langPath; path = $langPath + $page; page = $page
       alternates = $alternates; langmenu = $menu; store_url = $storeUrl
       supabase_url = $supabaseUrl; supabase_key = $supabaseKey
+      paddle_env = $paddleEnv; paddle_token = $clientToken; paddle_portal = $paddlePortal
     }
     $result = [regex]::Replace($html, "\{\{([a-z0-9_]+)\}\}", {
       param($m)

@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://uxztcprkgroaruyinere.supabase.co; base-uri 'none'; form-action 'none'">
+<!-- Paddle's checkout (payments): its script from cdn.paddle.com, the checkout in a frame of buy.paddle.com / sandbox-buy.paddle.com. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.paddle.com https://sandbox-cdn.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; img-src 'self' data: https://*.paddle.com; connect-src https://uxztcprkgroaruyinere.supabase.co https://*.paddle.com; frame-src https://*.paddle.com; worker-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
@@ -58,7 +59,8 @@
   </div>
 </header>
 
-<main class="acc" id="account" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt" data-store="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">
+<main class="acc" id="account" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt" data-store="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk"
+  data-paddle-token="" data-paddle-env="sandbox" data-paddle-portal="">
   <div class="wrap narrow">
     <p class="acc-error" id="error" role="alert" hidden></p>
 
@@ -107,8 +109,22 @@
         <dt>Members</dt><dd id="team-count"></dd>
       </dl>
       <p class="acc-warn" id="team-over" hidden>The team has more members than its plan allows. Filling forms waits until the owner removes someone or the team moves to a bigger plan.</p>
-      <p class="muted small">Prices and payment methods are in development. If your team needs more time, write to support@listing-studio.app.</p>
+      <p class="muted small" id="pay-note">Prices and payment methods are in development. If your team needs more time, write to support@listing-studio.app.</p>
       <p><a class="btn btn-solid" href="../products/">Product cards</a></p>
+      <div id="pay" hidden>
+        <h2>Payment</h2>
+        <p class="acc-warn" id="pay-test" hidden>Test mode: pay with the card 4242 4242 4242 4242, any future date and any CVC. No money is taken.</p>
+        <p class="ok-text" id="pay-done" role="status" hidden></p>
+        <div id="pay-current" hidden>
+          <p id="pay-state"></p>
+          <p class="acc-links"><a class="btn" id="pay-card" href="#" target="_blank" rel="noopener" hidden>Change card</a><a class="btn" id="pay-cancel" href="#" target="_blank" rel="noopener" hidden>Cancel subscription</a><a class="btn" id="pay-portal" href="#" target="_blank" rel="noopener" hidden>Receipts and payment</a></p>
+        </div>
+        <div id="pay-choose" hidden>
+          <p class="muted">Choose a plan for the whole team. You pay on the secure page of Paddle, our reseller: it handles VAT and sends the receipts. Cancel any time.</p>
+          <ul class="pay-plans" id="pay-plans"></ul>
+        </div>
+        <p class="muted" id="pay-member" hidden>Only the team owner pays. The plan applies to the whole team.</p>
+      </div>
       <div id="invite" hidden>
         <h2>Invite code</h2>
         <p class="invite-code" id="invite-code"></p>
@@ -149,6 +165,16 @@
     <span data-k="err_noaccount">There is no Listing Studio account with this email yet. Accounts are made in the extension: install it and sign in on its Account page.</span>
     <span data-k="err_signedout">You were signed out. Sign in again.</span>
     <span data-k="err_link">This sign-in link was not asked for in this browser or has expired. Ask for a new code here.</span>
+    <span data-k="pay_month">{price} € a month</span>
+    <span data-k="pay_btn">Pay</span>
+    <span data-k="pay_small">Your team has {n} members, this plan allows {max}.</span>
+    <span data-k="pay_next">The subscription is on. Next payment on {date}.</span>
+    <span data-k="pay_cancels">The subscription is cancelled. The plan stays until {date}.</span>
+    <span data-k="pay_failed">The last payment did not go through. Change the card to keep the plan.</span>
+    <span data-k="pay_ended">The subscription has ended. Choose a plan to continue.</span>
+    <span data-k="pay_done">Payment received. Updating your plan…</span>
+    <span data-k="pay_slow">The payment went through. The plan updates within a few minutes: reload this page later.</span>
+    <span data-k="pay_err">The payment page did not open. Try again or write to support@listing-studio.app.</span>
   </div>
 </main>
 

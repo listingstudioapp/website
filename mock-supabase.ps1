@@ -7,7 +7,11 @@
 #   localStorage.setItem("ls.account.v1", JSON.stringify({access: "x", refresh: "x", email: "test@example.com", expiresAt: 4e12}))
 # Never commit docs/ built for this: build again without -ApiUrl first.
 # -MaxProducts / -MaxPhotos: the team's plan limits (small numbers show the "full" messages).
-param([int]$Port = 8791, [int]$MaxProducts = 30, [int]$MaxPhotos = 6)
+# The account page too (build with -PaddleToken test_0000000000 to see payment):
+#   -Role owner|member, -Members <n>, -Billing none|active|cancels|past_due|canceled.
+#   POST /mock/paid turns the subscription on, as Paddle's webhook would.
+param([int]$Port = 8791, [int]$MaxProducts = 30, [int]$MaxPhotos = 6,
+  [string]$Role = "owner", [int]$Members = 2, [string]$Billing = "none")
 $ErrorActionPreference = "Stop"
 $team = "11111111-2222-4333-8444-555555555555"
 $products = [System.Collections.ArrayList]::new()
@@ -54,6 +58,45 @@ while ($listener.IsListening) {
 
     if ($path -eq "/auth/v1/token") {
       Send $context 200 (Json @{ access_token = "x"; refresh_token = "x"; expires_in = 3600 })
+    } elseif ($path -eq "/auth/v1/user") {
+      Send $context 200 (Json @{ id = "00000000-0000-4000-8000-000000000001"; email = "test@example.com" })
+    } elseif ($path -eq "/rest/v1/members") {
+      $list = @(1..[Math]::Max(1, $Members) | ForEach-Object {
+        @{ user_id = ("00000000-0000-4000-8000-{0:D12}" -f $_); email = "person$_@example.com"; joined_at = (Get-Date).AddDays(-$_).ToString("o")
+           role = $(if ($_ -eq 1) { $Role } elseif ($Role -eq "member") { "owner" } else { "member" }) }
+      })
+      Send $context 200 (Json $list)
+    } elseif ($path -eq "/rest/v1/teams") {
+      $plan = if ($Billing -in @("active", "cancels", "past_due")) { "team5" } else { "trial" }
+      Send $context 200 (Json @(@{ id = $team; name = "Test team"; invite_code = "ABCD-EFGH-IJKL"; plan = $plan; paid_until = (Get-Date).AddDays(20).ToString("o") }))
+    } elseif ($path -eq "/rest/v1/rpc/team_access") {
+      $paid = $Billing -in @("active", "cancels", "past_due")
+      Send $context 200 (Json @{ plan = $(if ($paid) { "team5" } else { "trial" }); name = $(if ($paid) { "Up to 5 members" } else { "Free trial" })
+        seats = $(if ($paid) { 5 } else { 10 }); members = $Members; until = (Get-Date).AddDays(20).ToString("o"); now = (Get-Date).ToString("o"); active = $true })
+    } elseif ($path -eq "/rest/v1/rpc/team_billing") {
+      $sub = $null
+      if ($Billing -ne "none") {
+        $status = switch ($Billing) { "cancels" { "active" } default { $Billing } }
+        $sub = @{ status = $status; plan = "team5"; period_end = (Get-Date).AddDays(18).ToString("o")
+          cancel_at = $(if ($Billing -eq "cancels") { (Get-Date).AddDays(18).ToString("o") } else { $null })
+          card_url = "https://sandbox-buy.paddle.com/subscription/sub_01test/update-payment-method"
+          cancel_url = "https://sandbox-buy.paddle.com/subscription/sub_01test/cancel" }
+      }
+      Send $context 200 (Json @{ owner = ($Role -eq "owner"); subscription = $sub })
+    } elseif ($path -eq "/rest/v1/plans") {
+      Send $context 200 (Json @(
+        @{ id = "team5"; name = "Up to 5 members"; seats = 5; monthly_eur = 10; paddle_price = "pri_01test0000000000000005" },
+        @{ id = "team10"; name = "Up to 10 members"; seats = 10; monthly_eur = 15; paddle_price = "pri_01test0000000000000010" },
+        @{ id = "team_unlimited"; name = "More than 10 members"; seats = $null; monthly_eur = 20; paddle_price = "pri_01test0000000000000099" }))
+    } elseif ($path -eq "/mock/paid") {
+      $Billing = "active"
+      Send $context 200 (Json @{ billing = $Billing })
+    } elseif ($path -eq "/mock/state") {
+      # e.g. /mock/state?billing=cancels&role=member&members=7
+      if ($query -match "billing=(none|active|cancels|past_due|canceled)") { $Billing = $Matches[1] }
+      if ($query -match "role=(owner|member)") { $Role = $Matches[1] }
+      if ($query -match "members=(\d{1,2})") { $Members = [int]$Matches[1] }
+      Send $context 200 (Json @{ billing = $Billing; role = $Role; members = $Members })
     } elseif ($path -eq "/rest/v1/rpc/product_room") {
       Send $context 200 (Json @{ team = $team; products = $MaxProducts; photos = $MaxPhotos; cards = $products.Count })
     } elseif ($path -eq "/rest/v1/products") {

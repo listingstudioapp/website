@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="uk">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://uxztcprkgroaruyinere.supabase.co; base-uri 'none'; form-action 'none'">
+<!-- Paddle's checkout (payments): its script from cdn.paddle.com, the checkout in a frame of buy.paddle.com / sandbox-buy.paddle.com. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.paddle.com https://sandbox-cdn.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; img-src 'self' data: https://*.paddle.com; connect-src https://uxztcprkgroaruyinere.supabase.co https://*.paddle.com; frame-src https://*.paddle.com; worker-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
@@ -58,7 +59,8 @@
   </div>
 </header>
 
-<main class="acc" id="account" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt" data-store="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">
+<main class="acc" id="account" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt" data-store="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk"
+  data-paddle-token="" data-paddle-env="sandbox" data-paddle-portal="">
   <div class="wrap narrow">
     <p class="acc-error" id="error" role="alert" hidden></p>
 
@@ -107,8 +109,22 @@
         <dt>Учасники</dt><dd id="team-count"></dd>
       </dl>
       <p class="acc-warn" id="team-over" hidden>У команді більше учасників, ніж дозволяє тариф. Заповнення форм чекає, поки власник не видалить зайвих або команда не перейде на більший тариф.</p>
-      <p class="muted small">Ціни та способи оплати зараз у розробці. Якщо вашій команді потрібно більше часу, напишіть на support@listing-studio.app.</p>
+      <p class="muted small" id="pay-note">Ціни та способи оплати зараз у розробці. Якщо вашій команді потрібно більше часу, напишіть на support@listing-studio.app.</p>
       <p><a class="btn btn-solid" href="../../uk/products/">Картки товарів</a></p>
+      <div id="pay" hidden>
+        <h2>Оплата</h2>
+        <p class="acc-warn" id="pay-test" hidden>Тестовий режим: платіть карткою 4242 4242 4242 4242, будь-якою майбутньою датою і будь-яким CVC. Гроші не списуються.</p>
+        <p class="ok-text" id="pay-done" role="status" hidden></p>
+        <div id="pay-current" hidden>
+          <p id="pay-state"></p>
+          <p class="acc-links"><a class="btn" id="pay-card" href="#" target="_blank" rel="noopener" hidden>Змінити картку</a><a class="btn" id="pay-cancel" href="#" target="_blank" rel="noopener" hidden>Скасувати підписку</a><a class="btn" id="pay-portal" href="#" target="_blank" rel="noopener" hidden>Чеки та оплата</a></p>
+        </div>
+        <div id="pay-choose" hidden>
+          <p class="muted">Оберіть тариф для всієї команди. Оплата проходить на захищеній сторінці Paddle, нашого продавця-посередника: він рахує ПДВ і надсилає чеки. Скасувати можна будь-коли.</p>
+          <ul class="pay-plans" id="pay-plans"></ul>
+        </div>
+        <p class="muted" id="pay-member" hidden>Платить лише власник команди. Тариф діє для всієї команди.</p>
+      </div>
       <div id="invite" hidden>
         <h2>Код запрошення</h2>
         <p class="invite-code" id="invite-code"></p>
@@ -149,6 +165,16 @@
     <span data-k="err_noaccount">З цією поштою ще немає акаунта Listing Studio. Акаунт створюється в розширенні: установіть його й увійдіть на сторінці Account.</span>
     <span data-k="err_signedout">Вхід закінчився. Увійдіть знову.</span>
     <span data-k="err_link">Це посилання для входу запитано не в цьому браузері або воно застаріло. Запросіть новий код тут.</span>
+    <span data-k="pay_month">{price} € на місяць</span>
+    <span data-k="pay_btn">Оплатити</span>
+    <span data-k="pay_small">Учасників у команді: {n}, а цей тариф дозволяє до {max}.</span>
+    <span data-k="pay_next">Підписка діє. Наступний платіж {date}.</span>
+    <span data-k="pay_cancels">Підписку скасовано. Тариф діє до {date}.</span>
+    <span data-k="pay_failed">Останній платіж не пройшов. Змініть картку, щоб зберегти тариф.</span>
+    <span data-k="pay_ended">Підписка закінчилася. Оберіть тариф, щоб продовжити.</span>
+    <span data-k="pay_done">Оплату отримано. Оновлюємо тариф…</span>
+    <span data-k="pay_slow">Оплата пройшла. Тариф оновиться протягом кількох хвилин: оновіть сторінку трохи пізніше.</span>
+    <span data-k="pay_err">Сторінка оплати не відкрилася. Спробуйте ще раз або напишіть на support@listing-studio.app.</span>
   </div>
 </main>
 

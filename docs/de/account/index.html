@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://uxztcprkgroaruyinere.supabase.co; base-uri 'none'; form-action 'none'">
+<!-- Paddle's checkout (payments): its script from cdn.paddle.com, the checkout in a frame of buy.paddle.com / sandbox-buy.paddle.com. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.paddle.com https://sandbox-cdn.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; img-src 'self' data: https://*.paddle.com; connect-src https://uxztcprkgroaruyinere.supabase.co https://*.paddle.com; frame-src https://*.paddle.com; worker-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
@@ -58,7 +59,8 @@
   </div>
 </header>
 
-<main class="acc" id="account" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt" data-store="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">
+<main class="acc" id="account" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt" data-store="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk"
+  data-paddle-token="" data-paddle-env="sandbox" data-paddle-portal="">
   <div class="wrap narrow">
     <p class="acc-error" id="error" role="alert" hidden></p>
 
@@ -107,8 +109,22 @@
         <dt>Mitglieder</dt><dd id="team-count"></dd>
       </dl>
       <p class="acc-warn" id="team-over" hidden>Das Team hat mehr Mitglieder, als der Tarif erlaubt. Das Ausfüllen von Formularen pausiert, bis der Inhaber jemanden entfernt oder das Team einen größeren Tarif wählt.</p>
-      <p class="muted small">Preise und Zahlungsarten sind in Arbeit. Wenn Ihr Team mehr Zeit braucht, schreiben Sie an support@listing-studio.app.</p>
+      <p class="muted small" id="pay-note">Preise und Zahlungsarten sind in Arbeit. Wenn Ihr Team mehr Zeit braucht, schreiben Sie an support@listing-studio.app.</p>
       <p><a class="btn btn-solid" href="../../de/products/">Produktkarten</a></p>
+      <div id="pay" hidden>
+        <h2>Zahlung</h2>
+        <p class="acc-warn" id="pay-test" hidden>Testmodus: Zahlen Sie mit der Karte 4242 4242 4242 4242, einem beliebigen künftigen Datum und beliebiger CVC. Es wird kein Geld abgebucht.</p>
+        <p class="ok-text" id="pay-done" role="status" hidden></p>
+        <div id="pay-current" hidden>
+          <p id="pay-state"></p>
+          <p class="acc-links"><a class="btn" id="pay-card" href="#" target="_blank" rel="noopener" hidden>Karte ändern</a><a class="btn" id="pay-cancel" href="#" target="_blank" rel="noopener" hidden>Abo kündigen</a><a class="btn" id="pay-portal" href="#" target="_blank" rel="noopener" hidden>Belege und Zahlung</a></p>
+        </div>
+        <div id="pay-choose" hidden>
+          <p class="muted">Wählen Sie einen Tarif für das ganze Team. Sie zahlen auf der sicheren Seite von Paddle, unserem Wiederverkäufer: Paddle kümmert sich um die Mehrwertsteuer und schickt die Belege. Jederzeit kündbar.</p>
+          <ul class="pay-plans" id="pay-plans"></ul>
+        </div>
+        <p class="muted" id="pay-member" hidden>Nur der Teaminhaber zahlt. Der Tarif gilt für das ganze Team.</p>
+      </div>
       <div id="invite" hidden>
         <h2>Einladungscode</h2>
         <p class="invite-code" id="invite-code"></p>
@@ -149,6 +165,16 @@
     <span data-k="err_noaccount">Zu dieser E-Mail gibt es noch kein Listing Studio Konto. Konten entstehen in der Erweiterung: Installieren Sie sie und melden Sie sich auf der Seite Account an.</span>
     <span data-k="err_signedout">Sie wurden abgemeldet. Melden Sie sich erneut an.</span>
     <span data-k="err_link">Dieser Anmeldelink wurde nicht in diesem Browser angefordert oder ist abgelaufen. Fordern Sie hier einen neuen Code an.</span>
+    <span data-k="pay_month">{price} € im Monat</span>
+    <span data-k="pay_btn">Bezahlen</span>
+    <span data-k="pay_small">Ihr Team hat {n} Mitglieder, dieser Tarif erlaubt {max}.</span>
+    <span data-k="pay_next">Das Abo läuft. Nächste Zahlung am {date}.</span>
+    <span data-k="pay_cancels">Das Abo ist gekündigt. Der Tarif gilt bis {date}.</span>
+    <span data-k="pay_failed">Die letzte Zahlung ist fehlgeschlagen. Ändern Sie die Karte, um den Tarif zu behalten.</span>
+    <span data-k="pay_ended">Das Abo ist beendet. Wählen Sie einen Tarif, um weiterzumachen.</span>
+    <span data-k="pay_done">Zahlung erhalten. Ihr Tarif wird aktualisiert…</span>
+    <span data-k="pay_slow">Die Zahlung ist durch. Der Tarif wird in wenigen Minuten aktualisiert: Laden Sie die Seite später neu.</span>
+    <span data-k="pay_err">Die Zahlungsseite hat sich nicht geöffnet. Versuchen Sie es noch einmal oder schreiben Sie an support@listing-studio.app.</span>
   </div>
 </main>
 
