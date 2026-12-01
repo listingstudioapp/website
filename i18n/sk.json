@@ -277,7 +277,7 @@
   "pr_f_desc": "Popis",
   "pr_f_photos": "Fotky",
   "pr_add_photos": "Pridať fotky",
-  "pr_photos_hint": "Až 24 fotiek (JPEG, PNG alebo WebP). Prvá je hlavná. Pred nahraním sa zmenšia.",
+  "pr_photos_hint": "Až {max} fotiek (JPEG, PNG alebo WebP). Prvá je hlavná. Pred nahraním sa zmenšia.",
   "pr_save": "Uložiť",
   "pr_saving": "Ukladám…",
   "pr_cancel": "Zrušiť",
@@ -295,8 +295,11 @@
   "pr_err_title": "Napíšte názov.",
   "pr_err_price": "Napíšte cenu ako číslo, napr. 249 alebo 249,50.",
   "pr_err_photo": "{name} sa nedá použiť: vyberte obrázok JPEG, PNG alebo WebP.",
-  "pr_err_many": "Najviac 24 fotiek na produkt.",
+  "pr_err_many": "Najviac {max} fotiek na produkt.",
   "pr_err_notfound": "Produkt sa nenašiel. Možno bol zmazaný.",
   "pr_err_upload": "{name} sa nenahral. Produkt je uložený: stlačte Uložiť ešte raz.",
+  "pr_count": "Karty produktov: {cards} z {max}",
+  "pr_full": "Váš tím už má najvyšší počet kariet produktov: {max}. Zmažte jednu, aby ste mohli pridať ďalšiu.",
+  "pr_err_room": "Teraz nie je miesto na ďalšie fotky. Napíšte prosím na support@listing-studio.app.",
   "acc_products": "Karty produktov"
 }

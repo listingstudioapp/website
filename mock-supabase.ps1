@@ -6,7 +6,8 @@
 # In the page's browser console, sign in with a made-up session:
 #   localStorage.setItem("ls.account.v1", JSON.stringify({access: "x", refresh: "x", email: "test@example.com", expiresAt: 4e12}))
 # Never commit docs/ built for this: build again without -ApiUrl first.
-param([int]$Port = 8791)
+# -MaxProducts / -MaxPhotos: the team's plan limits (small numbers show the "full" messages).
+param([int]$Port = 8791, [int]$MaxProducts = 30, [int]$MaxPhotos = 6)
 $ErrorActionPreference = "Stop"
 $team = "11111111-2222-4333-8444-555555555555"
 $products = [System.Collections.ArrayList]::new()
@@ -53,8 +54,8 @@ while ($listener.IsListening) {
 
     if ($path -eq "/auth/v1/token") {
       Send $context 200 (Json @{ access_token = "x"; refresh_token = "x"; expires_in = 3600 })
-    } elseif ($path -eq "/rest/v1/members") {
-      Send $context 200 (Json @(@{ team_id = $team }))
+    } elseif ($path -eq "/rest/v1/rpc/product_room") {
+      Send $context 200 (Json @{ team = $team; products = $MaxProducts; photos = $MaxPhotos; cards = $products.Count })
     } elseif ($path -eq "/rest/v1/products") {
       $id = IdOf $query
       switch ($request.HttpMethod) {
@@ -64,6 +65,7 @@ while ($listener.IsListening) {
         }
         "POST" {
           if (-not $body.title) { Send $context 400 (Json @{ message = "title is required" }); break }
+          if ($products.Count -ge $MaxProducts) { Send $context 400 (Json @{ message = "Your team has $MaxProducts product cards, the most its plan allows for now. Delete one to add another." }); break }
           $row = [ordered]@{ id = [guid]::NewGuid().ToString(); team_id = $team; title = $body.title; description = [string]$body.description
             price = $body.price; currency = $body.currency; brand = [string]$body.brand; condition = [string]$body.condition
             sizes = @($body.sizes); photos = @(); updated_at = (Get-Date).ToString("o") }

@@ -40,6 +40,8 @@
         <button class="btn btn-solid btn-big" type="button" id="new">{{pr_new}}</button>
       </div>
       <p class="acc-warn" id="noteam" hidden>{{pr_noteam}}</p>
+      <p class="muted pr-count" id="count" hidden></p>
+      <p class="acc-warn" id="full" hidden></p>
       <p class="muted" id="empty" hidden>{{pr_empty}}</p>
       <ul class="pr-cards" id="cards"></ul>
     </section>
@@ -74,7 +76,7 @@
           <span>{{pr_f_photos}}</span>
           <ul class="pr-photos" id="photos"></ul>
           <label class="btn pr-add"><input id="f-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>{{pr_add_photos}}</label>
-          <small class="muted">{{pr_photos_hint}}</small>
+          <small class="muted" id="photos-hint"></small>
         </div>
         <div class="pr-actions">
           <button class="btn btn-solid btn-big" type="submit" id="save">{{pr_save}}</button>
@@ -131,6 +133,10 @@
     <span data-k="err_many">{{pr_err_many}}</span>
     <span data-k="err_notfound">{{pr_err_notfound}}</span>
     <span data-k="err_upload">{{pr_err_upload}}</span>
+    <span data-k="err_room">{{pr_err_room}}</span>
+    <span data-k="photos_hint">{{pr_photos_hint}}</span>
+    <span data-k="count">{{pr_count}}</span>
+    <span data-k="full">{{pr_full}}</span>
     <span data-k="err_net">{{acc_err_net}}</span>
     <span data-k="err_server">{{acc_err_server}}</span>
     <span data-k="err_signedout">{{acc_err_signedout}}</span>

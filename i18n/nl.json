@@ -277,7 +277,7 @@
   "pr_f_desc": "Beschrijving",
   "pr_f_photos": "Foto's",
   "pr_add_photos": "Foto's toevoegen",
-  "pr_photos_hint": "Tot 24 foto's (JPEG, PNG of WebP). De eerste is de hoofdfoto. Ze worden voor het uploaden verkleind.",
+  "pr_photos_hint": "Tot {max} foto's (JPEG, PNG of WebP). De eerste is de hoofdfoto. Ze worden voor het uploaden verkleind.",
   "pr_save": "Opslaan",
   "pr_saving": "Opslaan…",
   "pr_cancel": "Annuleren",
@@ -295,8 +295,11 @@
   "pr_err_title": "Vul een titel in.",
   "pr_err_price": "Vul de prijs in als getal, bijv. 249 of 249,50.",
   "pr_err_photo": "{name} kan niet: kies een JPEG-, PNG- of WebP-afbeelding.",
-  "pr_err_many": "Hoogstens 24 foto's per product.",
+  "pr_err_many": "Hoogstens {max} foto's per product.",
   "pr_err_notfound": "Dit product is niet gevonden. Misschien is het verwijderd.",
   "pr_err_upload": "{name} is niet geüpload. Het product is opgeslagen: druk nog een keer op Opslaan.",
+  "pr_count": "{cards} van {max} productkaarten",
+  "pr_full": "Je team heeft {max} productkaarten, voorlopig het maximum. Verwijder er een om een nieuwe toe te voegen.",
+  "pr_err_room": "Er is nu geen ruimte voor meer foto's. Schrijf ons op support@listing-studio.app.",
   "acc_products": "Productkaarten"
 }

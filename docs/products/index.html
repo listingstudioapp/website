@@ -84,6 +84,8 @@
         <button class="btn btn-solid btn-big" type="button" id="new">New product</button>
       </div>
       <p class="acc-warn" id="noteam" hidden>Your account has no team yet. Make one or join one in the extension, on its Account page.</p>
+      <p class="muted pr-count" id="count" hidden></p>
+      <p class="acc-warn" id="full" hidden></p>
       <p class="muted" id="empty" hidden>No products yet. Add the first one with “New product”.</p>
       <ul class="pr-cards" id="cards"></ul>
     </section>
@@ -118,7 +120,7 @@
           <span>Photos</span>
           <ul class="pr-photos" id="photos"></ul>
           <label class="btn pr-add"><input id="f-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>Add photos</label>
-          <small class="muted">Up to 24 photos (JPEG, PNG or WebP). The first one is the main photo. They are made smaller before upload.</small>
+          <small class="muted" id="photos-hint"></small>
         </div>
         <div class="pr-actions">
           <button class="btn btn-solid btn-big" type="submit" id="save">Save</button>
@@ -172,9 +174,13 @@
     <span data-k="err_title">Write a title.</span>
     <span data-k="err_price">Write the price as a number, e.g. 249 or 249.50.</span>
     <span data-k="err_photo">{name} cannot be used: choose a JPEG, PNG or WebP picture.</span>
-    <span data-k="err_many">At most 24 photos per product.</span>
+    <span data-k="err_many">At most {max} photos per product.</span>
     <span data-k="err_notfound">This product was not found. It may have been deleted.</span>
     <span data-k="err_upload">{name} was not uploaded. The product is saved: press Save again to try once more.</span>
+    <span data-k="err_room">There is no room for more photos right now. Please write to support@listing-studio.app.</span>
+    <span data-k="photos_hint">Up to {max} photos (JPEG, PNG or WebP). The first one is the main photo. They are made smaller before upload.</span>
+    <span data-k="count">{cards} of {max} product cards</span>
+    <span data-k="full">Your team has {max} product cards, the most for now. Delete one to add another.</span>
     <span data-k="err_net">Could not reach the server. Check the internet connection.</span>
     <span data-k="err_server">The server has a problem right now. Try again in a few minutes.</span>
     <span data-k="err_signedout">You were signed out. Sign in again.</span>

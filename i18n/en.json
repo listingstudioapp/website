@@ -277,7 +277,7 @@
   "pr_f_desc": "Description",
   "pr_f_photos": "Photos",
   "pr_add_photos": "Add photos",
-  "pr_photos_hint": "Up to 24 photos (JPEG, PNG or WebP). The first one is the main photo. They are made smaller before upload.",
+  "pr_photos_hint": "Up to {max} photos (JPEG, PNG or WebP). The first one is the main photo. They are made smaller before upload.",
   "pr_save": "Save",
   "pr_saving": "Saving…",
   "pr_cancel": "Cancel",
@@ -295,8 +295,11 @@
   "pr_err_title": "Write a title.",
   "pr_err_price": "Write the price as a number, e.g. 249 or 249.50.",
   "pr_err_photo": "{name} cannot be used: choose a JPEG, PNG or WebP picture.",
-  "pr_err_many": "At most 24 photos per product.",
+  "pr_err_many": "At most {max} photos per product.",
   "pr_err_notfound": "This product was not found. It may have been deleted.",
   "pr_err_upload": "{name} was not uploaded. The product is saved: press Save again to try once more.",
+  "pr_count": "{cards} of {max} product cards",
+  "pr_full": "Your team has {max} product cards, the most for now. Delete one to add another.",
+  "pr_err_room": "There is no room for more photos right now. Please write to support@listing-studio.app.",
   "acc_products": "Product cards"
 }

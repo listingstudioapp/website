@@ -84,6 +84,8 @@
         <button class="btn btn-solid btn-big" type="button" id="new">Nowy produkt</button>
       </div>
       <p class="acc-warn" id="noteam" hidden>Twoje konto nie ma jeszcze zespołu. Utwórz go lub dołącz do niego w rozszerzeniu, na stronie Account.</p>
+      <p class="muted pr-count" id="count" hidden></p>
+      <p class="acc-warn" id="full" hidden></p>
       <p class="muted" id="empty" hidden>Nie ma jeszcze produktów. Dodaj pierwszy przyciskiem „Nowy produkt”.</p>
       <ul class="pr-cards" id="cards"></ul>
     </section>
@@ -118,7 +120,7 @@
           <span>Zdjęcia</span>
           <ul class="pr-photos" id="photos"></ul>
           <label class="btn pr-add"><input id="f-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>Dodaj zdjęcia</label>
-          <small class="muted">Do 24 zdjęć (JPEG, PNG lub WebP). Pierwsze jest główne. Przed wysłaniem są zmniejszane.</small>
+          <small class="muted" id="photos-hint"></small>
         </div>
         <div class="pr-actions">
           <button class="btn btn-solid btn-big" type="submit" id="save">Zapisz</button>
@@ -172,9 +174,13 @@
     <span data-k="err_title">Wpisz tytuł.</span>
     <span data-k="err_price">Wpisz cenę jako liczbę, np. 249 lub 249,50.</span>
     <span data-k="err_photo">{name} nie nadaje się: wybierz obraz JPEG, PNG lub WebP.</span>
-    <span data-k="err_many">Najwyżej 24 zdjęcia na produkt.</span>
+    <span data-k="err_many">Najwyżej {max} zdjęć na produkt.</span>
     <span data-k="err_notfound">Nie znaleziono produktu. Być może został usunięty.</span>
     <span data-k="err_upload">{name} nie zostało wysłane. Produkt jest zapisany: naciśnij Zapisz jeszcze raz.</span>
+    <span data-k="err_room">Teraz nie ma miejsca na kolejne zdjęcia. Napisz, proszę, na support@listing-studio.app.</span>
+    <span data-k="photos_hint">Do {max} zdjęć (JPEG, PNG lub WebP). Pierwsze jest główne. Przed wysłaniem są zmniejszane.</span>
+    <span data-k="count">Karty produktów: {cards} z {max}</span>
+    <span data-k="full">Twój zespół ma już maksymalną liczbę kart produktów: {max}. Usuń jedną, aby dodać nową.</span>
     <span data-k="err_net">Brak połączenia z serwerem. Sprawdź internet.</span>
     <span data-k="err_server">Serwer ma teraz problem. Spróbuj za kilka minut.</span>
     <span data-k="err_signedout">Sesja wygasła. Zaloguj się ponownie.</span>

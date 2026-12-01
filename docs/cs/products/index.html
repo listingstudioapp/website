@@ -84,6 +84,8 @@
         <button class="btn btn-solid btn-big" type="button" id="new">Nový produkt</button>
       </div>
       <p class="acc-warn" id="noteam" hidden>Váš účet zatím nemá tým. Vytvořte ho nebo se k němu připojte v rozšíření, na stránce Account.</p>
+      <p class="muted pr-count" id="count" hidden></p>
+      <p class="acc-warn" id="full" hidden></p>
       <p class="muted" id="empty" hidden>Zatím žádné produkty. Přidejte první tlačítkem „Nový produkt“.</p>
       <ul class="pr-cards" id="cards"></ul>
     </section>
@@ -118,7 +120,7 @@
           <span>Fotky</span>
           <ul class="pr-photos" id="photos"></ul>
           <label class="btn pr-add"><input id="f-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>Přidat fotky</label>
-          <small class="muted">Až 24 fotek (JPEG, PNG nebo WebP). První je hlavní. Před nahráním se zmenší.</small>
+          <small class="muted" id="photos-hint"></small>
         </div>
         <div class="pr-actions">
           <button class="btn btn-solid btn-big" type="submit" id="save">Uložit</button>
@@ -172,9 +174,13 @@
     <span data-k="err_title">Napište název.</span>
     <span data-k="err_price">Napište cenu jako číslo, např. 249 nebo 249,50.</span>
     <span data-k="err_photo">{name} nelze použít: vyberte obrázek JPEG, PNG nebo WebP.</span>
-    <span data-k="err_many">Nejvýše 24 fotek na produkt.</span>
+    <span data-k="err_many">Nejvýše {max} fotek na produkt.</span>
     <span data-k="err_notfound">Produkt nebyl nalezen. Možná byl smazán.</span>
     <span data-k="err_upload">{name} se nenahrál. Produkt je uložen: stiskněte Uložit znovu.</span>
+    <span data-k="err_room">Teď není místo pro další fotky. Napište prosím na support@listing-studio.app.</span>
+    <span data-k="photos_hint">Až {max} fotek (JPEG, PNG nebo WebP). První je hlavní. Před nahráním se zmenší.</span>
+    <span data-k="count">Karty produktů: {cards} z {max}</span>
+    <span data-k="full">Váš tým už má nejvyšší počet karet produktů: {max}. Smažte jednu, abyste mohli přidat další.</span>
     <span data-k="err_net">Server není dostupný. Zkontrolujte připojení k internetu.</span>
     <span data-k="err_server">Server má právě problém. Zkuste to za pár minut.</span>
     <span data-k="err_signedout">Byli jste odhlášeni. Přihlaste se znovu.</span>

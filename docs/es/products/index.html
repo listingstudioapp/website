@@ -84,6 +84,8 @@
         <button class="btn btn-solid btn-big" type="button" id="new">Nuevo producto</button>
       </div>
       <p class="acc-warn" id="noteam" hidden>Tu cuenta aún no tiene equipo. Crea uno o únete a uno en la extensión, en su página Account.</p>
+      <p class="muted pr-count" id="count" hidden></p>
+      <p class="acc-warn" id="full" hidden></p>
       <p class="muted" id="empty" hidden>Aún no hay productos. Añade el primero con «Nuevo producto».</p>
       <ul class="pr-cards" id="cards"></ul>
     </section>
@@ -118,7 +120,7 @@
           <span>Fotos</span>
           <ul class="pr-photos" id="photos"></ul>
           <label class="btn pr-add"><input id="f-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>Añadir fotos</label>
-          <small class="muted">Hasta 24 fotos (JPEG, PNG o WebP). La primera es la principal. Se reducen antes de subirlas.</small>
+          <small class="muted" id="photos-hint"></small>
         </div>
         <div class="pr-actions">
           <button class="btn btn-solid btn-big" type="submit" id="save">Guardar</button>
@@ -172,9 +174,13 @@
     <span data-k="err_title">Escribe un título.</span>
     <span data-k="err_price">Escribe el precio como número, p. ej. 249 o 249,50.</span>
     <span data-k="err_photo">{name} no sirve: elige una imagen JPEG, PNG o WebP.</span>
-    <span data-k="err_many">Como mucho 24 fotos por producto.</span>
+    <span data-k="err_many">Como mucho {max} fotos por producto.</span>
     <span data-k="err_notfound">No se encontró el producto. Quizá se eliminó.</span>
     <span data-k="err_upload">{name} no se subió. El producto está guardado: pulsa Guardar otra vez.</span>
+    <span data-k="err_room">Ahora no hay sitio para más fotos. Escríbenos a support@listing-studio.app.</span>
+    <span data-k="photos_hint">Hasta {max} fotos (JPEG, PNG o WebP). La primera es la principal. Se reducen antes de subirlas.</span>
+    <span data-k="count">{cards} de {max} fichas de producto</span>
+    <span data-k="full">Tu equipo tiene {max} fichas de producto, el máximo por ahora. Borra una para añadir otra.</span>
     <span data-k="err_net">No se puede conectar con el servidor. Comprueba la conexión a Internet.</span>
     <span data-k="err_server">El servidor tiene un problema ahora mismo. Inténtalo de nuevo en unos minutos.</span>
     <span data-k="err_signedout">Se ha cerrado tu sesión. Vuelve a iniciar sesión.</span>

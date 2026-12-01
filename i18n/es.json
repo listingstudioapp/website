@@ -277,7 +277,7 @@
   "pr_f_desc": "Descripción",
   "pr_f_photos": "Fotos",
   "pr_add_photos": "Añadir fotos",
-  "pr_photos_hint": "Hasta 24 fotos (JPEG, PNG o WebP). La primera es la principal. Se reducen antes de subirlas.",
+  "pr_photos_hint": "Hasta {max} fotos (JPEG, PNG o WebP). La primera es la principal. Se reducen antes de subirlas.",
   "pr_save": "Guardar",
   "pr_saving": "Guardando…",
   "pr_cancel": "Cancelar",
@@ -295,8 +295,11 @@
   "pr_err_title": "Escribe un título.",
   "pr_err_price": "Escribe el precio como número, p. ej. 249 o 249,50.",
   "pr_err_photo": "{name} no sirve: elige una imagen JPEG, PNG o WebP.",
-  "pr_err_many": "Como mucho 24 fotos por producto.",
+  "pr_err_many": "Como mucho {max} fotos por producto.",
   "pr_err_notfound": "No se encontró el producto. Quizá se eliminó.",
   "pr_err_upload": "{name} no se subió. El producto está guardado: pulsa Guardar otra vez.",
+  "pr_count": "{cards} de {max} fichas de producto",
+  "pr_full": "Tu equipo tiene {max} fichas de producto, el máximo por ahora. Borra una para añadir otra.",
+  "pr_err_room": "Ahora no hay sitio para más fotos. Escríbenos a support@listing-studio.app.",
   "acc_products": "Fichas de producto"
 }

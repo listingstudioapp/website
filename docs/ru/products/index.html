@@ -84,6 +84,8 @@
         <button class="btn btn-solid btn-big" type="button" id="new">Новый товар</button>
       </div>
       <p class="acc-warn" id="noteam" hidden>У вашего аккаунта ещё нет команды. Создайте её или вступите в команду в расширении, на странице Account.</p>
+      <p class="muted pr-count" id="count" hidden></p>
+      <p class="acc-warn" id="full" hidden></p>
       <p class="muted" id="empty" hidden>Товаров пока нет. Добавьте первый кнопкой «Новый товар».</p>
       <ul class="pr-cards" id="cards"></ul>
     </section>
@@ -118,7 +120,7 @@
           <span>Фото</span>
           <ul class="pr-photos" id="photos"></ul>
           <label class="btn pr-add"><input id="f-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>Добавить фото</label>
-          <small class="muted">До 24 фото (JPEG, PNG или WebP). Первое — главное. Перед загрузкой они уменьшаются.</small>
+          <small class="muted" id="photos-hint"></small>
         </div>
         <div class="pr-actions">
           <button class="btn btn-solid btn-big" type="submit" id="save">Сохранить</button>
@@ -172,9 +174,13 @@
     <span data-k="err_title">Напишите название.</span>
     <span data-k="err_price">Напишите цену числом, например 249 или 249,50.</span>
     <span data-k="err_photo">{name} не подходит: выберите картинку JPEG, PNG или WebP.</span>
-    <span data-k="err_many">Не больше 24 фото на товар.</span>
+    <span data-k="err_many">Фото на товар — не больше {max}.</span>
     <span data-k="err_notfound">Товар не найден. Возможно, его удалили.</span>
     <span data-k="err_upload">{name} не загрузилось. Товар сохранён: нажмите «Сохранить» ещё раз, чтобы повторить.</span>
+    <span data-k="err_room">Сейчас нет места для новых фото. Напишите, пожалуйста, на support@listing-studio.app.</span>
+    <span data-k="photos_hint">Фото — до {max} (JPEG, PNG или WebP). Первое — главное. Перед загрузкой они уменьшаются.</span>
+    <span data-k="count">Карточек: {cards} из {max}</span>
+    <span data-k="full">У вашей команды уже максимум карточек: {max}. Удалите одну, чтобы добавить новую.</span>
     <span data-k="err_net">Нет связи с сервером. Проверьте интернет.</span>
     <span data-k="err_server">На сервере сейчас проблема. Попробуйте через несколько минут.</span>
     <span data-k="err_signedout">Вход истёк. Войдите снова.</span>

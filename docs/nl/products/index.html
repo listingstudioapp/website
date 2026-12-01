@@ -84,6 +84,8 @@
         <button class="btn btn-solid btn-big" type="button" id="new">Nieuw product</button>
       </div>
       <p class="acc-warn" id="noteam" hidden>Je account heeft nog geen team. Maak er een of word lid in de extensie, op de pagina Account.</p>
+      <p class="muted pr-count" id="count" hidden></p>
+      <p class="acc-warn" id="full" hidden></p>
       <p class="muted" id="empty" hidden>Nog geen producten. Voeg het eerste toe met „Nieuw product”.</p>
       <ul class="pr-cards" id="cards"></ul>
     </section>
@@ -118,7 +120,7 @@
           <span>Foto's</span>
           <ul class="pr-photos" id="photos"></ul>
           <label class="btn pr-add"><input id="f-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>Foto's toevoegen</label>
-          <small class="muted">Tot 24 foto's (JPEG, PNG of WebP). De eerste is de hoofdfoto. Ze worden voor het uploaden verkleind.</small>
+          <small class="muted" id="photos-hint"></small>
         </div>
         <div class="pr-actions">
           <button class="btn btn-solid btn-big" type="submit" id="save">Opslaan</button>
@@ -172,9 +174,13 @@
     <span data-k="err_title">Vul een titel in.</span>
     <span data-k="err_price">Vul de prijs in als getal, bijv. 249 of 249,50.</span>
     <span data-k="err_photo">{name} kan niet: kies een JPEG-, PNG- of WebP-afbeelding.</span>
-    <span data-k="err_many">Hoogstens 24 foto's per product.</span>
+    <span data-k="err_many">Hoogstens {max} foto's per product.</span>
     <span data-k="err_notfound">Dit product is niet gevonden. Misschien is het verwijderd.</span>
     <span data-k="err_upload">{name} is niet geüpload. Het product is opgeslagen: druk nog een keer op Opslaan.</span>
+    <span data-k="err_room">Er is nu geen ruimte voor meer foto's. Schrijf ons op support@listing-studio.app.</span>
+    <span data-k="photos_hint">Tot {max} foto's (JPEG, PNG of WebP). De eerste is de hoofdfoto. Ze worden voor het uploaden verkleind.</span>
+    <span data-k="count">{cards} van {max} productkaarten</span>
+    <span data-k="full">Je team heeft {max} productkaarten, voorlopig het maximum. Verwijder er een om een nieuwe toe te voegen.</span>
     <span data-k="err_net">De server is niet bereikbaar. Controleer je internetverbinding.</span>
     <span data-k="err_server">De server heeft nu een probleem. Probeer het over een paar minuten opnieuw.</span>
     <span data-k="err_signedout">Je bent uitgelogd. Log opnieuw in.</span>

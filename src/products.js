@@ -7,8 +7,9 @@
  *
  * It uses the sign-in of the account page (the same localStorage entry) and the same Supabase
  * project with the public key only: row-level security limits every answer to the person's own
- * team. Photos are made at most 1600 px and JPEG in the browser, then kept in the private Storage
- * bucket "product-photos" and shown through signed links that work for 6 hours.
+ * team. Photos are made at most 1200 px and JPEG (under 1 MB) in the browser, then kept in the
+ * private Storage bucket "product-photos" and shown through signed links that work for 6 hours.
+ * Limits (cards per team, photos per card) come from the team's plan; the server enforces them.
  * Page and server data never go through innerHTML.
  */
 (function () {
@@ -21,8 +22,11 @@
   var lang = document.body.dataset.lang || "en";
   var SESSION_KEY = "ls.account.v1";
   var BUCKET = "product-photos";
-  var MAX_PHOTOS = 24;
-  var MAX_SIDE = 1600;
+  // The team's room, from the server (product_room): its plan's limits and how many cards it has.
+  // Until it is known, the Free plan limits; the server refuses more in any case.
+  var room = { team: null, products: 30, photos: 6, cards: 0 };
+  var MAX_SIDE = 1200;
+  var MAX_BYTES = 1024 * 1024;
   var LINK_SECONDS = 21600;
   var ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
   var CURRENCIES = ["EUR", "CZK", "CHF", "PLN", "GBP", "USD", "SEK", "DKK", "NOK", "HUF"];
@@ -194,12 +198,16 @@
     if (!read(SESSION_KEY)) { show("pr-signin"); return; }
     var id = query.get("id"), edit = query.get("edit");
     var work;
-    if (query.has("new")) work = Promise.resolve(function () { openEditor(null); });
-    else if (edit && ID.test(edit)) work = loadOne(edit).then(function (product) { return function () { openEditor(product); }; });
+    if (query.has("new")) work = loadRoom().then(function () {
+      if (room.team && room.cards < room.products) return function () { openEditor(null); };
+      history.replaceState(null, "", location.pathname);
+      return loadList().then(function (list) { return function () { drawList(list.products, list.map); }; });
+    });
+    else if (edit && ID.test(edit)) work = Promise.all([loadOne(edit), loadRoom()]).then(function (answers) { return function () { openEditor(answers[0]); }; });
     else if (id && ID.test(id)) work = loadOne(id).then(function (product) {
       return links(product.photos || []).then(function (map) { return function () { openView(product, map); }; });
     });
-    else work = loadList().then(function (list) { return function () { drawList(list.products, list.map, list.team); }; });
+    else work = loadList().then(function (list) { return function () { drawList(list.products, list.map); }; });
     if (!screens.some(function (name) { return !$(name).hidden && name !== "pr-loading"; })) show("pr-loading");
     work.then(function (draw) { if (mine === seq) draw(); }, function (error) {
       if (mine !== seq) return;
@@ -216,21 +224,43 @@
     });
   }
 
+  function count(value, fallback) {
+    var n = Number(value);
+    return isFinite(n) && n >= 0 ? Math.floor(n) : fallback;
+  }
+  function loadRoom() {
+    return api("rest/v1/rpc/product_room", { method: "POST", body: {} }).then(function (data) {
+      room = {
+        team: data && typeof data.team === "string" ? data.team : null,
+        products: count(data && data.products, 30), photos: Math.max(1, count(data && data.photos, 6)),
+        cards: count(data && data.cards, 0)
+      };
+      return room;
+    });
+  }
+
   // ---------- the list ----------
   function loadList() {
     return Promise.all([
       api("rest/v1/products?select=" + FIELDS + "&order=updated_at.desc&limit=2000"),
-      api("rest/v1/members?select=team_id&limit=1")
+      loadRoom()
     ]).then(function (answers) {
       var products = (Array.isArray(answers[0]) ? answers[0] : []).filter(function (p) { return p && typeof p.id === "string"; });
-      var team = Array.isArray(answers[1]) && answers[1][0] ? answers[1][0].team_id : null;
+      room.cards = products.length;
       var firsts = products.map(function (p) { return (p.photos || [])[0]; }).filter(Boolean);
-      return links(firsts).then(function (map) { return { products: products, map: map, team: team }; });
+      return links(firsts).then(function (map) { return { products: products, map: map }; });
     });
   }
-  function drawList(products, map, team) {
+  function drawList(products, map) {
+    var team = room.team;
+    var full = !!team && products.length >= room.products;
     $("noteam").hidden = !!team;
     $("new").hidden = !team;
+    $("new").disabled = full;
+    $("count").textContent = t("count", { cards: products.length, max: room.products });
+    $("count").hidden = !team || !products.length;
+    $("full").textContent = t("full", { max: room.products });
+    $("full").hidden = !full;
     $("empty").hidden = !team || products.length > 0;
     var list = $("cards");
     list.textContent = "";
@@ -366,6 +396,7 @@
     form.querySelectorAll('input[name="condition"]').forEach(function (r) { r.checked = r.value === condition; });
     $("f-sizes").value = product ? (product.sizes || []).join(", ") : "";
     $("f-desc").value = product ? product.description || "" : "";
+    $("photos-hint").textContent = t("photos_hint", { max: room.photos });
     $("delete").hidden = !product;
     $("cancel").dataset.go = product ? "id=" + product.id : "";
     show("pr-edit");
@@ -427,14 +458,15 @@
     problem("");
     for (var i = 0; i < files.length; i++) {
       var file = files[i];
-      if (photos.length >= MAX_PHOTOS) { problem(t("err_many")); break; }
+      if (photos.length >= room.photos) { problem(t("err_many", { max: room.photos })); break; }
       if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 40 * 1024 * 1024) { problem(t("err_photo", { name: file.name })); continue; }
       photos.push({ file: file, url: URL.createObjectURL(file) });
     }
     drawPhotos(null);
   });
 
-  // A photo as a JPEG of at most 1600 px on the longer side (white behind transparent parts).
+  // A photo as a JPEG of at most 1200 px on the longer side and under 1 MB (white behind transparent
+  // parts; a busy picture is saved again at a lower quality).
   function shrink(file) {
     return new Promise(function (resolve, reject) {
       var url = URL.createObjectURL(file);
@@ -452,11 +484,33 @@
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         URL.revokeObjectURL(url);
-        canvas.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error(t("err_photo", { name: file.name }))); }, "image/jpeg", 0.86);
+        var qualities = [0.82, 0.7, 0.55, 0.4];
+        var attempt = function (i) {
+          canvas.toBlob(function (blob) {
+            if (!blob) reject(new Error(t("err_photo", { name: file.name })));
+            else if (blob.size <= MAX_BYTES) resolve(blob);
+            else if (i + 1 < qualities.length) attempt(i + 1);
+            else reject(new Error(t("err_photo", { name: file.name })));
+          }, "image/jpeg", qualities[i]);
+        };
+        attempt(0);
       };
       img.onerror = bad;
       img.src = url;
     });
+  }
+  // The files in a product's folder (paths); an empty list when the listing fails.
+  function folderFiles(product) {
+    var folder = product.team_id + "/" + product.id + "/";
+    return api("storage/v1/object/list/" + BUCKET, { method: "POST", body: { prefix: folder, limit: 100 } })
+      .then(function (list) {
+        return (Array.isArray(list) ? list : [])
+          .filter(function (f) { return f && typeof f.name === "string" && /^[A-Za-z0-9_.-]{1,80}$/.test(f.name) && f.id; })
+          .map(function (f) { return folder + f.name; });
+      }, function () { return []; });
+  }
+  function removeFiles(paths) {
+    return paths.length ? api("storage/v1/object/" + BUCKET, { method: "DELETE", body: { prefixes: paths } }).catch(function () {}) : Promise.resolve();
   }
   function randomName() {
     var bytes = new Uint8Array(12);
@@ -520,6 +574,8 @@
               p.path = path; delete p.file; delete p.url;
             }, function (error) {
               if (error.signedOut) throw error;
+              // The server says no when the product's folder or the whole photo store is full.
+              if (/row-level security|row level security/i.test(error.message || "")) throw new Error(t("err_room"));
               throw new Error(t("err_upload", { name: p.file.name }) + (error.message ? " (" + error.message + ")" : ""));
             });
           });
@@ -532,9 +588,13 @@
         .then(function (rows) { return (rows && rows[0]) || saved; });
     }).then(function (product) {
       editing = product;
-      // Photos taken out of the product: their files go too (after the product no longer lists them).
-      var gone = before.filter(function (path) { return (product.photos || []).indexOf(path) < 0; });
-      var cleanup = gone.length ? api("storage/v1/object/" + BUCKET, { method: "DELETE", body: { prefixes: gone } }).catch(function () {}) : Promise.resolve();
+      // Files the product no longer lists go (after the save): photos taken out, and any left by an
+      // upload whose save did not finish, which would otherwise use up the folder's room.
+      var keep = product.photos || [];
+      var cleanup = folderFiles(product).then(function (list) {
+        before.forEach(function (path) { if (list.indexOf(path) < 0) list.push(path); });
+        return removeFiles(list.filter(function (path) { return keep.indexOf(path) < 0; }));
+      });
       return cleanup.then(function () {
         busy(false);
         go("id=" + product.id + "&saved=1");
@@ -551,9 +611,14 @@
     if (!window.confirm(t("delete_confirm", { title: editing.title }))) return;
     problem("");
     var product = editing;
-    api("rest/v1/products?id=eq." + product.id, { method: "DELETE" }).then(function () {
-      var files = product.photos || [];
-      return files.length ? api("storage/v1/object/" + BUCKET, { method: "DELETE", body: { prefixes: files } }).catch(function () {}) : null;
+    // Every file in the product's folder goes, also one left by an upload whose save did not finish.
+    var files;
+    folderFiles(product).then(function (list) {
+      files = list;
+      return api("rest/v1/products?id=eq." + product.id, { method: "DELETE" });
+    }).then(function () {
+      (product.photos || []).forEach(function (path) { if (files.indexOf(path) < 0) files.push(path); });
+      return removeFiles(files);
     }).then(function () {
       editing = null;
       go("deleted=1");

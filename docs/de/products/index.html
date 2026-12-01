@@ -84,6 +84,8 @@
         <button class="btn btn-solid btn-big" type="button" id="new">Neues Produkt</button>
       </div>
       <p class="acc-warn" id="noteam" hidden>Ihr Konto hat noch kein Team. Erstellen Sie eines oder treten Sie einem bei, in der Erweiterung auf der Seite Account.</p>
+      <p class="muted pr-count" id="count" hidden></p>
+      <p class="acc-warn" id="full" hidden></p>
       <p class="muted" id="empty" hidden>Noch keine Produkte. Legen Sie das erste mit „Neues Produkt“ an.</p>
       <ul class="pr-cards" id="cards"></ul>
     </section>
@@ -118,7 +120,7 @@
           <span>Fotos</span>
           <ul class="pr-photos" id="photos"></ul>
           <label class="btn pr-add"><input id="f-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>Fotos hinzufügen</label>
-          <small class="muted">Bis zu 24 Fotos (JPEG, PNG oder WebP). Das erste ist das Hauptfoto. Sie werden vor dem Hochladen verkleinert.</small>
+          <small class="muted" id="photos-hint"></small>
         </div>
         <div class="pr-actions">
           <button class="btn btn-solid btn-big" type="submit" id="save">Speichern</button>
@@ -172,9 +174,13 @@
     <span data-k="err_title">Geben Sie einen Titel ein.</span>
     <span data-k="err_price">Geben Sie den Preis als Zahl ein, z. B. 249 oder 249,50.</span>
     <span data-k="err_photo">{name} geht nicht: Wählen Sie ein JPEG-, PNG- oder WebP-Bild.</span>
-    <span data-k="err_many">Höchstens 24 Fotos pro Produkt.</span>
+    <span data-k="err_many">Höchstens {max} Fotos pro Produkt.</span>
     <span data-k="err_notfound">Dieses Produkt wurde nicht gefunden. Vielleicht wurde es gelöscht.</span>
     <span data-k="err_upload">{name} wurde nicht hochgeladen. Das Produkt ist gespeichert: Drücken Sie noch einmal auf Speichern.</span>
+    <span data-k="err_room">Gerade ist kein Platz für weitere Fotos. Bitte schreiben Sie an support@listing-studio.app.</span>
+    <span data-k="photos_hint">Bis zu {max} Fotos (JPEG, PNG oder WebP). Das erste ist das Hauptfoto. Sie werden vor dem Hochladen verkleinert.</span>
+    <span data-k="count">{cards} von {max} Produktkarten</span>
+    <span data-k="full">Ihr Team hat {max} Produktkarten, das ist vorerst das Maximum. Löschen Sie eine, um eine neue anzulegen.</span>
     <span data-k="err_net">Der Server ist nicht erreichbar. Prüfen Sie die Internetverbindung.</span>
     <span data-k="err_server">Der Server hat gerade ein Problem. Versuchen Sie es in ein paar Minuten erneut.</span>
     <span data-k="err_signedout">Sie wurden abgemeldet. Melden Sie sich erneut an.</span>

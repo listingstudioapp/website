@@ -84,6 +84,8 @@
         <button class="btn btn-solid btn-big" type="button" id="new">Nouveau produit</button>
       </div>
       <p class="acc-warn" id="noteam" hidden>Votre compte n'a pas encore d'équipe. Créez-en une ou rejoignez-en une dans l'extension, sur sa page Account.</p>
+      <p class="muted pr-count" id="count" hidden></p>
+      <p class="acc-warn" id="full" hidden></p>
       <p class="muted" id="empty" hidden>Aucun produit pour l'instant. Ajoutez le premier avec « Nouveau produit ».</p>
       <ul class="pr-cards" id="cards"></ul>
     </section>
@@ -118,7 +120,7 @@
           <span>Photos</span>
           <ul class="pr-photos" id="photos"></ul>
           <label class="btn pr-add"><input id="f-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>Ajouter des photos</label>
-          <small class="muted">Jusqu'à 24 photos (JPEG, PNG ou WebP). La première est la photo principale. Elles sont réduites avant l'envoi.</small>
+          <small class="muted" id="photos-hint"></small>
         </div>
         <div class="pr-actions">
           <button class="btn btn-solid btn-big" type="submit" id="save">Enregistrer</button>
@@ -172,9 +174,13 @@
     <span data-k="err_title">Écrivez un titre.</span>
     <span data-k="err_price">Écrivez le prix en chiffres, p. ex. 249 ou 249,50.</span>
     <span data-k="err_photo">{name} ne convient pas : choisissez une image JPEG, PNG ou WebP.</span>
-    <span data-k="err_many">24 photos au plus par produit.</span>
+    <span data-k="err_many">{max} photos au plus par produit.</span>
     <span data-k="err_notfound">Ce produit est introuvable. Il a peut-être été supprimé.</span>
     <span data-k="err_upload">{name} n'a pas été envoyée. Le produit est enregistré : appuyez encore sur Enregistrer.</span>
+    <span data-k="err_room">Il n'y a plus de place pour d'autres photos pour le moment. Écrivez-nous à support@listing-studio.app.</span>
+    <span data-k="photos_hint">Jusqu'à {max} photos (JPEG, PNG ou WebP). La première est la photo principale. Elles sont réduites avant l'envoi.</span>
+    <span data-k="count">{cards} fiches produit sur {max}</span>
+    <span data-k="full">Votre équipe a {max} fiches produit, le maximum pour l'instant. Supprimez-en une pour en ajouter une autre.</span>
     <span data-k="err_net">Impossible de joindre le serveur. Vérifiez la connexion Internet.</span>
     <span data-k="err_server">Le serveur rencontre un problème. Réessayez dans quelques minutes.</span>
     <span data-k="err_signedout">Vous avez été déconnecté. Reconnectez-vous.</span>

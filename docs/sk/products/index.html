@@ -84,6 +84,8 @@
         <button class="btn btn-solid btn-big" type="button" id="new">Nový produkt</button>
       </div>
       <p class="acc-warn" id="noteam" hidden>Váš účet zatiaľ nemá tím. Vytvorte ho alebo sa k nemu pripojte v rozšírení, na stránke Account.</p>
+      <p class="muted pr-count" id="count" hidden></p>
+      <p class="acc-warn" id="full" hidden></p>
       <p class="muted" id="empty" hidden>Zatiaľ žiadne produkty. Pridajte prvý tlačidlom „Nový produkt“.</p>
       <ul class="pr-cards" id="cards"></ul>
     </section>
@@ -118,7 +120,7 @@
           <span>Fotky</span>
           <ul class="pr-photos" id="photos"></ul>
           <label class="btn pr-add"><input id="f-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>Pridať fotky</label>
-          <small class="muted">Až 24 fotiek (JPEG, PNG alebo WebP). Prvá je hlavná. Pred nahraním sa zmenšia.</small>
+          <small class="muted" id="photos-hint"></small>
         </div>
         <div class="pr-actions">
           <button class="btn btn-solid btn-big" type="submit" id="save">Uložiť</button>
@@ -172,9 +174,13 @@
     <span data-k="err_title">Napíšte názov.</span>
     <span data-k="err_price">Napíšte cenu ako číslo, napr. 249 alebo 249,50.</span>
     <span data-k="err_photo">{name} sa nedá použiť: vyberte obrázok JPEG, PNG alebo WebP.</span>
-    <span data-k="err_many">Najviac 24 fotiek na produkt.</span>
+    <span data-k="err_many">Najviac {max} fotiek na produkt.</span>
     <span data-k="err_notfound">Produkt sa nenašiel. Možno bol zmazaný.</span>
     <span data-k="err_upload">{name} sa nenahral. Produkt je uložený: stlačte Uložiť ešte raz.</span>
+    <span data-k="err_room">Teraz nie je miesto na ďalšie fotky. Napíšte prosím na support@listing-studio.app.</span>
+    <span data-k="photos_hint">Až {max} fotiek (JPEG, PNG alebo WebP). Prvá je hlavná. Pred nahraním sa zmenšia.</span>
+    <span data-k="count">Karty produktov: {cards} z {max}</span>
+    <span data-k="full">Váš tím už má najvyšší počet kariet produktov: {max}. Zmažte jednu, aby ste mohli pridať ďalšiu.</span>
     <span data-k="err_net">Server nie je dostupný. Skontrolujte pripojenie na internet.</span>
     <span data-k="err_server">Server má práve problém. Skúste to o pár minút.</span>
     <span data-k="err_signedout">Boli ste odhlásení. Prihláste sa znova.</span>
