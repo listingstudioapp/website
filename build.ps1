@@ -5,6 +5,9 @@
 #   src/*  every other top-level file is copied as is
 # English goes to docs/, every other language to docs/<lang>/.
 # Run:  powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
+# A local look with the stand-in server (mock-supabase.ps1): add -ApiUrl http://localhost:8791.
+# Never commit docs/ built that way: build again without -ApiUrl first.
+param([string]$ApiUrl = "")
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -14,6 +17,7 @@ $storeUrl = "https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfh
 # The Listing Studio server, the same public values as config.js in the extension. Row-level
 # security decides what a signed-in person may read; there is no secret here.
 $supabaseUrl = "https://uxztcprkgroaruyinere.supabase.co"
+if ($ApiUrl) { $supabaseUrl = $ApiUrl.TrimEnd("/") }
 $supabaseKey = "sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt"
 
 function Read-Texts([string]$lang) {

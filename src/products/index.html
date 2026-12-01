@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: {{supabase_url}}; connect-src {{supabase_url}}; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+{{> head}}
+<title>{{pr_meta_title}}</title>
+<meta property="og:title" content="{{pr_meta_title}}">
+<meta property="og:description" content="{{meta_desc}}">
+<script src="{{root}}products.js" defer></script>
+</head>
+<body data-lang="{{lang}}" data-root="{{root}}" data-page="{{page}}">
+{{> header}}
+
+<main class="acc prod" id="products" data-url="{{supabase_url}}" data-key="{{supabase_key}}" data-account="{{root}}{{langpath}}account/">
+  <div class="wrap">
+    <p class="acc-error" id="error" role="alert" hidden></p>
+    <p class="pr-note" id="note" role="status" hidden></p>
+
+    <section class="panel narrow-panel" id="pr-loading">
+      <p class="muted">{{acc_loading}}</p>
+    </section>
+
+    <!-- Not signed in on the site -->
+    <section class="panel narrow-panel" id="pr-signin" hidden>
+      <h1>{{pr_title}}</h1>
+      <p class="muted">{{pr_intro}}</p>
+      <p class="muted">{{pr_signin}}</p>
+      <p><a class="btn btn-solid btn-big" href="{{root}}{{langpath}}account/">{{nav_signin}}</a></p>
+    </section>
+
+    <!-- The team's products -->
+    <section id="pr-list" hidden>
+      <div class="pr-head">
+        <div>
+          <h1>{{pr_title}}</h1>
+          <p class="muted pr-intro">{{pr_intro}}</p>
+        </div>
+        <button class="btn btn-solid btn-big" type="button" id="new">{{pr_new}}</button>
+      </div>
+      <p class="acc-warn" id="noteam" hidden>{{pr_noteam}}</p>
+      <p class="muted" id="empty" hidden>{{pr_empty}}</p>
+      <ul class="pr-cards" id="cards"></ul>
+    </section>
+
+    <!-- New product or edit -->
+    <section class="panel narrow-panel" id="pr-edit" hidden>
+      <p class="pr-back"><a class="link" href="./" data-go="">{{pr_back}}</a></p>
+      <h1 id="edit-title"></h1>
+      <form id="form" novalidate>
+        <label class="field"><span>{{pr_f_title}}</span>
+          <input id="f-title" type="text" maxlength="200" autocomplete="off" required></label>
+        <div class="pr-row">
+          <label class="field"><span>{{pr_f_price}}</span>
+            <input id="f-price" type="text" inputmode="decimal" maxlength="14" autocomplete="off"></label>
+          <label class="field"><span>{{pr_f_currency}}</span>
+            <select id="f-currency"></select></label>
+        </div>
+        <label class="field"><span>{{pr_f_brand}}</span>
+          <input id="f-brand" type="text" maxlength="100" autocomplete="off"></label>
+        <fieldset class="kinds">
+          <legend>{{pr_f_condition}}</legend>
+          <label><input type="radio" name="condition" value=""><span>{{pr_cond_none}}</span></label>
+          <label><input type="radio" name="condition" value="new"><span>{{pr_cond_new}}</span></label>
+          <label><input type="radio" name="condition" value="used"><span>{{pr_cond_used}}</span></label>
+        </fieldset>
+        <label class="field"><span>{{pr_f_sizes}}</span>
+          <input id="f-sizes" type="text" maxlength="1000" autocomplete="off">
+          <small class="muted">{{pr_sizes_hint}}</small></label>
+        <label class="field"><span>{{pr_f_desc}}</span>
+          <textarea id="f-desc" maxlength="10000" rows="8"></textarea></label>
+        <div class="field">
+          <span>{{pr_f_photos}}</span>
+          <ul class="pr-photos" id="photos"></ul>
+          <label class="btn pr-add"><input id="f-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>{{pr_add_photos}}</label>
+          <small class="muted">{{pr_photos_hint}}</small>
+        </div>
+        <div class="pr-actions">
+          <button class="btn btn-solid btn-big" type="submit" id="save">{{pr_save}}</button>
+          <a class="link" href="./" data-go="" id="cancel">{{pr_cancel}}</a>
+          <button class="link pr-delete" type="button" id="delete" hidden>{{pr_delete}}</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- One product: the page Listing Studio reads -->
+    <article id="pr-view" hidden>
+      <p class="pr-back"><a class="link" href="./" data-go="">{{pr_back}}</a></p>
+      <div class="pr-card">
+        <div class="pr-gallery">
+          <div class="pr-main" id="v-main"></div>
+          <div class="pr-thumbs" id="v-thumbs"></div>
+        </div>
+        <div class="pr-info">
+          <h1 id="v-title"></h1>
+          <p class="pr-price" id="v-price"></p>
+          <dl class="facts" id="v-facts"></dl>
+          <p class="pr-desc" id="v-desc"></p>
+          <p class="pr-how">{{pr_how}}</p>
+          <p class="pr-view-actions"><a class="btn btn-solid" href="./" id="v-edit">{{pr_edit}}</a></p>
+        </div>
+      </div>
+    </article>
+
+    <p class="acc-who" id="who" hidden><span id="who-email"></span></p>
+  </div>
+
+  <!-- Texts for products.js (filled at build time in the page's language). -->
+  <div id="texts" hidden>
+    <span data-k="signed_as">{{acc_signed_as}}</span>
+    <span data-k="new_title">{{pr_new}}</span>
+    <span data-k="edit_title">{{pr_edit_title}}</span>
+    <span data-k="brand">{{pr_f_brand}}</span>
+    <span data-k="condition">{{pr_f_condition}}</span>
+    <span data-k="sizes">{{pr_f_sizes}}</span>
+    <span data-k="cond_new">{{pr_cond_new}}</span>
+    <span data-k="cond_used">{{pr_cond_used}}</span>
+    <span data-k="no_price">{{pr_no_price}}</span>
+    <span data-k="no_photo">{{pr_no_photo}}</span>
+    <span data-k="left">{{pr_photo_left}}</span>
+    <span data-k="right">{{pr_photo_right}}</span>
+    <span data-k="remove">{{pr_photo_remove}}</span>
+    <span data-k="saving">{{pr_saving}}</span>
+    <span data-k="saved">{{pr_saved}}</span>
+    <span data-k="deleted">{{pr_deleted}}</span>
+    <span data-k="delete_confirm">{{pr_delete_confirm}}</span>
+    <span data-k="err_title">{{pr_err_title}}</span>
+    <span data-k="err_price">{{pr_err_price}}</span>
+    <span data-k="err_photo">{{pr_err_photo}}</span>
+    <span data-k="err_many">{{pr_err_many}}</span>
+    <span data-k="err_notfound">{{pr_err_notfound}}</span>
+    <span data-k="err_upload">{{pr_err_upload}}</span>
+    <span data-k="err_net">{{acc_err_net}}</span>
+    <span data-k="err_server">{{acc_err_server}}</span>
+    <span data-k="err_signedout">{{acc_err_signedout}}</span>
+    <span data-k="err_busy">{{acc_err_many}}</span>
+  </div>
+</main>
+
+{{> footer}}
+</body>
+</html>
