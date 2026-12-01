@@ -89,7 +89,7 @@
     draw();
   }
 
-  var languages = ["en", "ru", "de", "cs", "pl", "nl", "sk", "fr", "es"];
+  var languages = ["en", "ru", "uk", "de", "cs", "pl", "nl", "sk", "fr", "es"];
   var page = document.body.dataset.lang;
   var chosen = null;
   try { chosen = localStorage.getItem("lang"); } catch (e) {}

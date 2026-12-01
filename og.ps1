@@ -4,11 +4,13 @@
 # changing those texts, then build.ps1:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File og.ps1
 # The tag is the same drawing as tools/make-icons.ps1 in the extension repo.
+# -Only ru,uk: draw just these languages.
+param([string[]]$Only = @())
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
 $root = $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$languages = @("en", "ru", "de", "cs", "pl", "nl", "sk", "fr", "es")
+$languages = @("en", "ru", "uk", "de", "cs", "pl", "nl", "sk", "fr", "es")
 $W = 1200; $H = 630
 $teal = [System.Drawing.Color]::FromArgb(255, 20, 101, 107)
 $tealDark = [System.Drawing.Color]::FromArgb(255, 12, 64, 69)
@@ -45,6 +47,7 @@ function Draw-Tag($g, [single]$x, [single]$y, [single]$s, $body, $hole, $lines) 
 }
 
 foreach ($lang in $languages) {
+  if ($Only.Count -and $Only -notcontains $lang) { continue }
   $texts = [System.IO.File]::ReadAllText((Join-Path $root "i18n/$lang.json"), $utf8) | ConvertFrom-Json
   $bitmap = New-Object System.Drawing.Bitmap $W, $H
   $g = [System.Drawing.Graphics]::FromImage($bitmap)

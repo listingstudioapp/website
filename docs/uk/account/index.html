@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://uxztcprkgroaruyinere.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://listing-studio.app/uk/account/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Listing Studio">
+<meta property="og:url" content="https://listing-studio.app/uk/account/">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:image" content="https://listing-studio.app/og-uk.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Listing Studio: Готові оголошення з товарів вашого магазину">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://listing-studio.app/account/">
+<link rel="alternate" hreflang="ru" href="https://listing-studio.app/ru/account/">
+<link rel="alternate" hreflang="uk" href="https://listing-studio.app/uk/account/">
+<link rel="alternate" hreflang="de" href="https://listing-studio.app/de/account/">
+<link rel="alternate" hreflang="cs" href="https://listing-studio.app/cs/account/">
+<link rel="alternate" hreflang="pl" href="https://listing-studio.app/pl/account/">
+<link rel="alternate" hreflang="nl" href="https://listing-studio.app/nl/account/">
+<link rel="alternate" hreflang="sk" href="https://listing-studio.app/sk/account/">
+<link rel="alternate" hreflang="fr" href="https://listing-studio.app/fr/account/">
+<link rel="alternate" hreflang="es" href="https://listing-studio.app/es/account/">
+<link rel="alternate" hreflang="x-default" href="https://listing-studio.app/account/">
+<link rel="icon" href="../../icon-128.png">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../theme.js"></script>
+<script src="../../site.js" defer></script>
+<title>Вхід · Listing Studio</title>
+<meta property="og:title" content="Вхід · Listing Studio">
+<meta property="og:description" content="Розширення для Chrome: бере товар із вашого інтернет-магазину та заповнює форму нового оголошення на сайтах оголошень. Ви перевіряєте й публікуєте.">
+<script src="../../account.js" defer></script>
+</head>
+<body data-lang="uk" data-root="../../" data-page="account/">
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="../../uk/"><img src="../../icon-128.png" alt="" width="28" height="28">Listing Studio</a>
+    <nav class="links">
+      <a href="../../uk/#how">Як це працює</a>
+      <a href="../../uk/#prices">Ціни</a>
+      <a href="../../uk/roadmap/">Плани</a>
+    </nav>
+    <details class="lang">
+      <summary aria-label="Мова">uk</summary>
+      <div class="lang-menu"><a href="../../account/" hreflang="en" lang="en">English</a><a href="../../ru/account/" hreflang="ru" lang="ru">Русский</a><a href="../../uk/account/" hreflang="uk" lang="uk" aria-current="page">Українська</a><a href="../../de/account/" hreflang="de" lang="de">Deutsch</a><a href="../../cs/account/" hreflang="cs" lang="cs">Čeština</a><a href="../../pl/account/" hreflang="pl" lang="pl">Polski</a><a href="../../nl/account/" hreflang="nl" lang="nl">Nederlands</a><a href="../../sk/account/" hreflang="sk" lang="sk">Slovenčina</a><a href="../../fr/account/" hreflang="fr" lang="fr">Français</a><a href="../../es/account/" hreflang="es" lang="es">Español</a></div>
+    </details>
+    <button class="theme" type="button" aria-label="Світла або темна тема" title="Світла або темна тема">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="btn btn-solid signin" href="../../uk/account/" data-signin="Увійти" data-account="Кабінет">Увійти</a>
+  </div>
+</header>
+
+<main class="acc" id="account" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt" data-store="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">
+  <div class="wrap narrow">
+    <p class="acc-error" id="error" role="alert" hidden></p>
+
+    <section class="panel" id="step-loading">
+      <p class="muted">Завантаження…</p>
+    </section>
+
+    <!-- 1. Email -->
+    <section class="panel" id="step-email" hidden>
+      <h1>Вхід</h1>
+      <p class="muted">Вкажіть пошту, з якою ви входите в розширення Listing Studio. Ми надішлемо одноразовий код.</p>
+      <form id="form-email" novalidate>
+        <label class="field"><span>Пошта</span>
+          <input id="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <button class="btn btn-solid btn-big" type="submit">Надіслати код</button>
+      </form>
+    </section>
+
+    <!-- 2. Code from the email -->
+    <section class="panel" id="step-code" hidden>
+      <h1>Вхід</h1>
+      <p class="muted" id="sent-to"></p>
+      <form id="form-code" novalidate>
+        <label class="field"><span>Код із листа</span>
+          <input id="code" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required></label>
+        <button class="btn btn-solid btn-big" type="submit">Увійти</button>
+      </form>
+      <p class="acc-links"><button class="link" type="button" id="resend">Надіслати новий код</button><button class="link" type="button" id="other-email">Інша пошта</button></p>
+    </section>
+
+    <!-- 3. Signed in, no team -->
+    <section class="panel" id="step-noteam" hidden>
+      <h1>Ви поки не в команді</h1>
+      <p class="muted">Установіть розширення Listing Studio, відкрийте в ньому сторінку Account і створіть команду (14 днів безкоштовно) або вступіть до команди за кодом запрошення.</p>
+      <p><a class="btn btn-solid btn-big" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Установити розширення</a></p>
+    </section>
+
+    <!-- 3. Signed in, the cabinet -->
+    <section class="panel" id="step-team" hidden>
+      <div class="kicker">Ваша команда</div>
+      <h1 id="team-name"></h1>
+      <dl class="facts">
+        <dt>Ваша роль</dt><dd id="team-role"></dd>
+        <dt>Тариф</dt><dd id="team-plan"></dd>
+        <dt>Доступ</dt><dd id="team-status"></dd>
+        <dt>Учасники</dt><dd id="team-count"></dd>
+      </dl>
+      <p class="acc-warn" id="team-over" hidden>У команді більше учасників, ніж дозволяє тариф. Заповнення форм чекає, поки власник не видалить зайвих або команда не перейде на більший тариф.</p>
+      <p class="muted small">Ціни та способи оплати зараз у розробці. Якщо вашій команді потрібно більше часу, напишіть на support@listing-studio.app.</p>
+      <p><a class="btn btn-solid" href="../../uk/products/">Картки товарів</a></p>
+      <div id="invite" hidden>
+        <h2>Код запрошення</h2>
+        <p class="invite-code" id="invite-code"></p>
+        <p class="muted small">Колеги встановлюють розширення, відкривають у ньому сторінку Account і вступають до команди за цим кодом.</p>
+      </div>
+      <h2>Учасники</h2>
+      <ul class="people" id="people"></ul>
+      <p class="muted small">Додавати й видаляти учасників можна в розширенні, на сторінці Account.</p>
+    </section>
+
+    <p class="acc-who" id="who" hidden><span id="who-email"></span><button class="link" type="button" id="signout">Вийти</button></p>
+  </div>
+
+  <!-- Texts for account.js (filled at build time in the page's language). -->
+  <div id="texts" hidden>
+    <span data-k="sent">Ми надіслали код на {email}. Лист може йти близько хвилини; перевірте й папку «Спам».</span>
+    <span data-k="signed_as">Ви ввійшли як {email}</span>
+    <span data-k="owner">Власник</span>
+    <span data-k="member">Учасник</span>
+    <span data-k="you">ви</span>
+    <span data-k="trial_until">Пробний період до {date}</span>
+    <span data-k="active_until">Оплачено до {date}</span>
+    <span data-k="ended">Закінчився {date}</span>
+    <span data-k="no_end">Без терміну</span>
+    <span data-k="seats">{n} з {max}</span>
+    <span data-k="seats_open">{n}, без обмеження</span>
+    <span data-k="plan_trial">Пробний період</span>
+    <span data-k="plan_team5">До 5 учасників</span>
+    <span data-k="plan_team10">До 10 учасників</span>
+    <span data-k="plan_team_unlimited">Понад 10 учасників</span>
+    <span data-k="plan_partner">Партнер</span>
+    <span data-k="err_email">Введіть адресу пошти.</span>
+    <span data-k="err_code">Введіть код із листа (лише цифри).</span>
+    <span data-k="err_wrong">Код неправильний або застарів. Запросіть новий.</span>
+    <span data-k="err_many">Забагато спроб. Зачекайте кілька хвилин і спробуйте знову.</span>
+    <span data-k="err_net">Немає зв'язку з сервером. Перевірте інтернет.</span>
+    <span data-k="err_server">На сервері зараз проблема. Спробуйте за кілька хвилин.</span>
+    <span data-k="err_noaccount">З цією поштою ще немає акаунта Listing Studio. Акаунт створюється в розширенні: установіть його й увійдіть на сторінці Account.</span>
+    <span data-k="err_signedout">Вхід закінчився. Увійдіть знову.</span>
+    <span data-k="err_link">Це посилання для входу запитано не в цьому браузері або воно застаріло. Запросіть новий код тут.</span>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Listing Studio</span>
+    <a href="../../uk/roadmap/">Плани</a>
+    <a href="../../uk/feedback/">Зворотний зв'язок</a>
+    <a href="../../uk/privacy/">Конфіденційність</a>
+    <a href="../../uk/terms/">Умови</a>
+    <a href="mailto:support@listing-studio.app">support@listing-studio.app</a>
+  </div>
+</footer>
+</body>
+</html>
