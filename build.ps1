@@ -11,7 +11,7 @@ param([string]$ApiUrl = "")
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$languages = @("en", "ru", "de", "cs", "pl", "nl", "sk", "fr", "es")
+$languages = @("en", "ru", "uk", "de", "cs", "pl", "nl", "sk", "fr", "es")
 $site = "https://listing-studio.app/"
 $storeUrl = "https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk"
 # The Listing Studio server, the same public values as config.js in the extension. Row-level
@@ -29,7 +29,7 @@ function Read-Texts([string]$lang) {
 function ConvertTo-Html([string]$s) { $s.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace('"', "&quot;") }
 function Get-LangPath([string]$lang) { if ($lang -eq "en") { "" } else { "$lang/" } }
 # For the link previews (og:locale); the pictures src/og-<lang>.png are drawn by og.ps1.
-$locales = @{ en = "en_US"; ru = "ru_RU"; de = "de_DE"; cs = "cs_CZ"; pl = "pl_PL"; nl = "nl_NL"; sk = "sk_SK"; fr = "fr_FR"; es = "es_ES" }
+$locales = @{ en = "en_US"; ru = "ru_RU"; uk = "uk_UA"; de = "de_DE"; cs = "cs_CZ"; pl = "pl_PL"; nl = "nl_NL"; sk = "sk_SK"; fr = "fr_FR"; es = "es_ES" }
 
 $english = Read-Texts "en"
 $all = @{}

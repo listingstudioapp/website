@@ -29,7 +29,7 @@
   var MAX_BYTES = 1024 * 1024;
   var LINK_SECONDS = 21600;
   var ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-  var CURRENCIES = ["EUR", "CZK", "CHF", "PLN", "GBP", "USD", "SEK", "DKK", "NOK", "HUF"];
+  var CURRENCIES = ["EUR", "CZK", "CHF", "PLN", "UAH", "GBP", "USD", "SEK", "DKK", "NOK", "HUF"];
   var FIELDS = "id,team_id,title,description,price,currency,brand,condition,sizes,photos,updated_at";
 
   var texts = {};
@@ -406,7 +406,7 @@
   function guessCurrency() {
     var last = read("ls.products.currency");
     if (CURRENCIES.indexOf(last) >= 0) return last;
-    return { cs: "CZK", pl: "PLN" }[lang] || "EUR";
+    return { cs: "CZK", pl: "PLN", uk: "UAH" }[lang] || "EUR";
   }
   function clearChosen() {
     photos.forEach(function (p) { if (p.url) URL.revokeObjectURL(p.url); });
