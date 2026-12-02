@@ -19,6 +19,9 @@ $storeUrl = "https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfh
 $supabaseUrl = "https://uxztcprkgroaruyinere.supabase.co"
 if ($ApiUrl) { $supabaseUrl = $ApiUrl.TrimEnd("/") }
 $supabaseKey = "sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt"
+# Cloudflare Web Analytics (visit counts on listing-studio.app, no cookies). The token is public: it
+# only lets a page report a visit. Empty means no counting. site.js loads the counter.
+$statsToken = "42e2f99a7d22424eaf8072f43cd9884c"
 
 function Read-Texts([string]$lang) {
   $data = [System.IO.File]::ReadAllText((Join-Path $root "i18n/$lang.json"), $utf8) | ConvertFrom-Json
@@ -73,7 +76,7 @@ foreach ($template in Get-ChildItem $srcRoot -Filter *.html -Recurse | Where-Obj
     $special = @{
       lang = $lang; lang_code = $lang; og_locale = $locales[$lang]; root = $prefix; langpath = $langPath; path = $langPath + $page; page = $page
       alternates = $alternates; langmenu = $menu; store_url = $storeUrl
-      supabase_url = $supabaseUrl; supabase_key = $supabaseKey
+      supabase_url = $supabaseUrl; supabase_key = $supabaseKey; stats_token = $statsToken
     }
     $result = [regex]::Replace($html, "\{\{([a-z0-9_]+)\}\}", {
       param($m)
