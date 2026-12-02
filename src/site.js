@@ -116,3 +116,19 @@
     if (open && !open.contains(event.target)) open.removeAttribute("open");
   });
 })();
+
+// Visit counts: Cloudflare Web Analytics (no cookies, nothing stored in the browser). Only on the
+// live site, and never on a page whose address carries a sign-in token or code (the sign-in link
+// opens the Account page with tokens after "#"), so those never leave the browser.
+(function () {
+  var meta = document.querySelector('meta[name="ls-stats"]');
+  var token = meta && meta.getAttribute("content");
+  if (!token || !/^[0-9a-f]{32}$/.test(token)) return;
+  if (location.hostname !== "listing-studio.app") return;
+  if (/token|code|error/i.test(location.search + location.hash)) return;
+  var script = document.createElement("script");
+  script.defer = true;
+  script.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  script.setAttribute("data-cf-beacon", JSON.stringify({ token: token, spa: false }));
+  document.head.appendChild(script);
+})();
