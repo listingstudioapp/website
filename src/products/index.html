@@ -99,6 +99,12 @@
           <p class="pr-price" id="v-price"></p>
           <dl class="facts" id="v-facts"></dl>
           <p class="pr-desc" id="v-desc"></p>
+          <div class="pr-fill" id="v-fill" hidden>
+            <h2>{{pr_fill_title}}</h2>
+            <p class="muted small" id="v-fill-note"></p>
+            <div class="pr-fill-buttons" id="v-fill-buttons"></div>
+            <p class="small" id="v-fill-store" hidden><a href="{{store_url}}">{{pr_fill_install}}</a></p>
+          </div>
           <p class="pr-how">{{pr_how}}</p>
           <p class="pr-view-actions"><a class="btn btn-solid" href="./" id="v-edit">{{pr_edit}}</a></p>
         </div>
@@ -134,6 +140,13 @@
     <span data-k="err_notfound">{{pr_err_notfound}}</span>
     <span data-k="err_upload">{{pr_err_upload}}</span>
     <span data-k="err_room">{{pr_err_room}}</span>
+    <span data-k="fill_intro">{{pr_fill_intro}}</span>
+    <span data-k="fill_none">{{pr_fill_none}}</span>
+    <span data-k="fill_noext">{{pr_fill_noext}}</span>
+    <span data-k="fill_opening">{{pr_fill_opening}}</span>
+    <span data-k="fill_access">{{pr_fill_access}}</span>
+    <span data-k="fill_gone">{{pr_fill_gone}}</span>
+    <span data-k="fill_err">{{pr_fill_err}}</span>
     <span data-k="photos_hint">{{pr_photos_hint}}</span>
     <span data-k="count">{{pr_count}}</span>
     <span data-k="full">{{pr_full}}</span>

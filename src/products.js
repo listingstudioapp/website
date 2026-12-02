@@ -296,6 +296,7 @@
   // ---------- one product: the page the extension reads ----------
   var pageTitle = document.title;
   function forget() {
+    fillSeq++;
     var old = $("pr-ld");
     if (old) old.remove();
     document.title = pageTitle;
@@ -340,6 +341,71 @@
     document.title = product.title + " · Listing Studio";
     show("pr-view");
     publish(product, urls);
+    drawFill();
+  }
+
+  // ---------- buttons that hand this card to the extension ----------
+  // Listing Studio lets only this website talk to it (its manifest's externally_connectable):
+  // "hello" lists the templates that can fill an ad from a card, "card" starts one (the panel opens
+  // here, reads this card, opens the marketplace form and fills it; the person publishes there).
+  // The store copy's id; a developer copy's id can be put in this browser's localStorage
+  // "ls.extension" (as a JSON string).
+  var STORE_EXTENSION = "fepbplahmbmpnibjffdmapmmfhcnbipk";
+  var fillSeq = 0;
+  function extensionId() {
+    var own = read("ls.extension");
+    return typeof own === "string" && /^[a-p]{32}$/.test(own) ? own : STORE_EXTENSION;
+  }
+  // → the extension's answer, or null without it (not installed, older than 0.33, other browser).
+  function ask(message) {
+    return new Promise(function (resolve) {
+      var runtime = window.chrome && window.chrome.runtime;
+      if (!runtime || typeof runtime.sendMessage !== "function") { resolve(null); return; }
+      try {
+        runtime.sendMessage(extensionId(), message, function (reply) {
+          if (runtime.lastError) { resolve(null); return; }
+          resolve(reply && typeof reply === "object" ? reply : null);
+        });
+      } catch (e) { resolve(null); }
+    });
+  }
+  function drawFill() {
+    var mine = ++fillSeq;
+    var box = $("v-fill"), buttons = $("v-fill-buttons"), says = $("v-fill-note");
+    box.hidden = true;
+    buttons.textContent = "";
+    says.textContent = "";
+    $("v-fill-store").hidden = true;
+    ask({ studio: "hello" }).then(function (reply) {
+      if (mine !== fillSeq) return;
+      box.hidden = false;
+      if (!reply || !reply.ok) { says.textContent = t("fill_noext"); $("v-fill-store").hidden = false; return; }
+      var list = (Array.isArray(reply.templates) ? reply.templates : []).filter(function (item) {
+        return item && typeof item.id === "string" && typeof item.name === "string" && item.name;
+      });
+      if (!list.length) { says.textContent = t("fill_none"); return; }
+      says.textContent = t("fill_intro");
+      list.slice(0, 40).forEach(function (item) {
+        var button = el("button", "btn", item.name.slice(0, 80));
+        button.type = "button";
+        button.addEventListener("click", function () { startFill(item, button, mine); });
+        buttons.appendChild(button);
+      });
+    });
+  }
+  function startFill(item, button, mine) {
+    var says = $("v-fill-note");
+    button.disabled = true;
+    says.textContent = t("fill_opening");
+    ask({ studio: "card", templateId: item.id }).then(function (reply) {
+      if (mine !== fillSeq) return;
+      button.disabled = false;
+      if (reply && reply.ok) return;
+      if (reply && reply.error === "template") { drawFill(); return; }
+      says.textContent = !reply ? t("fill_noext")
+        : reply.error === "access" ? t("fill_access")
+        : t("fill_err", { error: String(reply.error || "").slice(0, 200) });
+    });
   }
   // schema.org data for Listing Studio (and nothing else: the page is not public). With sizes, a
   // ProductGroup with one variant per size, as shops publish them; without, a plain Product.
