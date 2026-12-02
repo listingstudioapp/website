@@ -144,6 +144,12 @@
           <p class="pr-price" id="v-price"></p>
           <dl class="facts" id="v-facts"></dl>
           <p class="pr-desc" id="v-desc"></p>
+          <div class="pr-fill" id="v-fill" hidden>
+            <h2>Crear un anuncio</h2>
+            <p class="muted small" id="v-fill-note"></p>
+            <div class="pr-fill-buttons" id="v-fill-buttons"></div>
+            <p class="small" id="v-fill-store" hidden><a href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Listing Studio en Chrome Web Store</a></p>
+          </div>
           <p class="pr-how">Para hacer un anuncio: en esta página, haz clic en el icono de Listing Studio en la barra de Chrome, elige una plantilla y abre el formulario del sitio. Allí pulsa Fill form.</p>
           <p class="pr-view-actions"><a class="btn btn-solid" href="./" id="v-edit">Editar</a></p>
         </div>
@@ -179,6 +185,13 @@
     <span data-k="err_notfound">No se encontró el producto. Quizá se eliminó.</span>
     <span data-k="err_upload">{name} no se subió. El producto está guardado: pulsa Guardar otra vez.</span>
     <span data-k="err_room">Ahora no hay sitio para más fotos. Escríbenos a support@listing-studio.app.</span>
+    <span data-k="fill_intro">Elige una plantilla. Listing Studio lee esta ficha, abre el formulario del portal y lo rellena. Tú revisas el formulario y publicas.</span>
+    <span data-k="fill_none">Todavía no hay una plantilla adecuada. En Listing Studio abre Templates, luego Ready-made templates, y añade una para tu portal.</span>
+    <span data-k="fill_noext">Para crear anuncios desde esta ficha con un clic, instala Listing Studio en Chrome (versión 0.33 o posterior).</span>
+    <span data-k="fill_opening">Listing Studio está leyendo la ficha y abriendo el formulario…</span>
+    <span data-k="fill_access">Permite a Listing Studio usar este sitio en la ventana pequeña que se abrió y vuelve a pulsar el botón.</span>
+    <span data-k="fill_gone">Esta plantilla ya no está en Listing Studio.</span>
+    <span data-k="fill_err">Listing Studio no pudo empezar: {error}</span>
     <span data-k="photos_hint">Hasta {max} fotos (JPEG, PNG o WebP). La primera es la principal. Se reducen antes de subirlas.</span>
     <span data-k="count">{cards} de {max} fichas de producto</span>
     <span data-k="full">Tu equipo tiene {max} fichas de producto, el máximo por ahora. Borra una para añadir otra.</span>

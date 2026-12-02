@@ -144,6 +144,12 @@
           <p class="pr-price" id="v-price"></p>
           <dl class="facts" id="v-facts"></dl>
           <p class="pr-desc" id="v-desc"></p>
+          <div class="pr-fill" id="v-fill" hidden>
+            <h2>Make an ad</h2>
+            <p class="muted small" id="v-fill-note"></p>
+            <div class="pr-fill-buttons" id="v-fill-buttons"></div>
+            <p class="small" id="v-fill-store" hidden><a href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Listing Studio in the Chrome Web Store</a></p>
+          </div>
           <p class="pr-how">To make an ad: on this page, click the Listing Studio icon in the Chrome toolbar, choose a template and open the marketplace form. Then press Fill form there.</p>
           <p class="pr-view-actions"><a class="btn btn-solid" href="./" id="v-edit">Edit</a></p>
         </div>
@@ -179,6 +185,13 @@
     <span data-k="err_notfound">This product was not found. It may have been deleted.</span>
     <span data-k="err_upload">{name} was not uploaded. The product is saved: press Save again to try once more.</span>
     <span data-k="err_room">There is no room for more photos right now. Please write to support@listing-studio.app.</span>
+    <span data-k="fill_intro">Choose a template. Listing Studio reads this card, opens the marketplace form and fills it. You check the form and publish.</span>
+    <span data-k="fill_none">No template fits yet. In Listing Studio open Templates, then Ready-made templates, and add one for your marketplace.</span>
+    <span data-k="fill_noext">To make ads from this card in one click, install Listing Studio in Chrome (version 0.33 or newer).</span>
+    <span data-k="fill_opening">Listing Studio is reading this card and opening the form…</span>
+    <span data-k="fill_access">Allow Listing Studio on this website in the small window that opened, then press the button again.</span>
+    <span data-k="fill_gone">This template is no longer in Listing Studio.</span>
+    <span data-k="fill_err">Listing Studio could not start: {error}</span>
     <span data-k="photos_hint">Up to {max} photos (JPEG, PNG or WebP). The first one is the main photo. They are made smaller before upload.</span>
     <span data-k="count">{cards} of {max} product cards</span>
     <span data-k="full">Your team has {max} product cards, the most for now. Delete one to add another.</span>

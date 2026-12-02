@@ -326,6 +326,11 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 0; font-size: 14p
 .pr-desc { white-space: pre-line; overflow-wrap: anywhere; margin-top: 20px; }
 .pr-how { margin-top: 24px; padding: 14px 16px; border-radius: 10px; background: var(--tint); color: var(--tint-text); font-size: 14px; }
 .pr-view-actions { margin-top: 18px; }
+.pr-fill { margin-top: 24px; }
+.pr-fill h2 { margin: 0; font-size: 18px; }
+.pr-fill p { margin-top: 6px; }
+.pr-fill-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pr-fill-buttons:empty { display: none; }
 .prod .acc-who { max-width: 1072px; margin-left: auto; margin-right: auto; }
 @media (max-width: 760px) {
   .pr-card { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 18px; }

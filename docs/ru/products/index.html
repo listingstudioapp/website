@@ -144,6 +144,12 @@
           <p class="pr-price" id="v-price"></p>
           <dl class="facts" id="v-facts"></dl>
           <p class="pr-desc" id="v-desc"></p>
+          <div class="pr-fill" id="v-fill" hidden>
+            <h2>Сделать объявление</h2>
+            <p class="muted small" id="v-fill-note"></p>
+            <div class="pr-fill-buttons" id="v-fill-buttons"></div>
+            <p class="small" id="v-fill-store" hidden><a href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Listing Studio в Chrome Web Store</a></p>
+          </div>
           <p class="pr-how">Как сделать объявление: на этой странице нажмите значок Listing Studio на панели Chrome, выберите шаблон и откройте форму площадки. Там нажмите Fill form.</p>
           <p class="pr-view-actions"><a class="btn btn-solid" href="./" id="v-edit">Изменить</a></p>
         </div>
@@ -179,6 +185,13 @@
     <span data-k="err_notfound">Товар не найден. Возможно, его удалили.</span>
     <span data-k="err_upload">{name} не загрузилось. Товар сохранён: нажмите «Сохранить» ещё раз, чтобы повторить.</span>
     <span data-k="err_room">Сейчас нет места для новых фото. Напишите, пожалуйста, на support@listing-studio.app.</span>
+    <span data-k="fill_intro">Выберите шаблон. Listing Studio прочитает эту карточку, откроет форму площадки и заполнит её. Вы проверяете форму и публикуете.</span>
+    <span data-k="fill_none">Подходящего шаблона пока нет. В Listing Studio откройте Templates, затем Ready-made templates, и добавьте шаблон для своей площадки.</span>
+    <span data-k="fill_noext">Чтобы делать объявления из этой карточки одной кнопкой, установите Listing Studio в Chrome (версия 0.33 или новее).</span>
+    <span data-k="fill_opening">Listing Studio читает карточку и открывает форму…</span>
+    <span data-k="fill_access">Разрешите Listing Studio работать на этом сайте в маленьком окне, которое открылось, и нажмите кнопку ещё раз.</span>
+    <span data-k="fill_gone">Этого шаблона больше нет в Listing Studio.</span>
+    <span data-k="fill_err">Listing Studio не смог начать: {error}</span>
     <span data-k="photos_hint">До {max} фото (JPEG, PNG или WebP). Первое фото главное. Перед загрузкой они уменьшаются.</span>
     <span data-k="count">Карточек: {cards} из {max}</span>
     <span data-k="full">У вашей команды уже максимум карточек: {max}. Удалите одну, чтобы добавить новую.</span>
