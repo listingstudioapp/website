@@ -440,6 +440,9 @@
     var old = $("pr-ld");
     if (old) old.remove();
     document.head.appendChild(script);
+    // The site's link-preview picture is not the product's: without this, a card with no photos
+    // gave it to Listing Studio as the product photo. Link previews never run this script.
+    document.querySelectorAll('meta[property^="og:image"]').forEach(function (meta) { meta.remove(); });
   }
 
   // ---------- new product / edit ----------
