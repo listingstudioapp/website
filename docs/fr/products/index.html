@@ -151,6 +151,11 @@
             <div class="pr-fill-buttons" id="v-fill-buttons"></div>
             <p class="small" id="v-fill-store" hidden><a href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Listing Studio sur le Chrome Web Store</a></p>
           </div>
+          <div class="pr-ads" id="v-ads" hidden>
+            <h2>Annonces de ce produit</h2>
+            <ul class="pr-ads-list" id="v-ads-list"></ul>
+            <p class="muted small" id="v-ads-note"></p>
+          </div>
           <p class="pr-how">Pour faire une annonce : sur cette page, cliquez sur l'icône Listing Studio dans la barre de Chrome, choisissez un modèle et ouvrez le formulaire du site. Appuyez-y sur Fill form.</p>
           <p class="pr-view-actions"><a class="btn btn-solid" href="./" id="v-edit">Modifier</a></p>
         </div>
@@ -193,6 +198,15 @@
     <span data-k="fill_access">Autorisez Listing Studio sur ce site dans la petite fenêtre qui s’est ouverte, puis appuyez de nouveau sur le bouton.</span>
     <span data-k="fill_gone">Ce modèle n’est plus dans Listing Studio.</span>
     <span data-k="fill_err">Listing Studio n’a pas pu démarrer : {error}</span>
+    <span data-k="ads_none">Pas encore d’annonce. Les annonces faites avec les boutons ci-dessus apparaissent ici (Listing Studio 0.34 ou plus récent, connecté à votre équipe).</span>
+    <span data-k="ads_filled">Préparée</span>
+    <span data-k="ads_published">Publiée</span>
+    <span data-k="ads_removed">Retirée</span>
+    <span data-k="ads_open">Ouvrir l’annonce</span>
+    <span data-k="ads_price">Cette fiche coûte maintenant {card}, l’annonce indique {ad}. Changez le prix dans l’annonce.</span>
+    <span data-k="ads_in_ad">Prix dans l’annonce : {price}</span>
+    <span data-k="ads_how">Listing Studio note ici quand une annonce est préparée, publiée ou retirée. Pour modifier ou retirer une annonce, ouvrez-la sur le site d’annonces.</span>
+    <span data-k="tile_ads">Publiées : {n}</span>
     <span data-k="photos_hint">Jusqu'à {max} photos (JPEG, PNG ou WebP). La première est la photo principale. Elles sont réduites avant l'envoi.</span>
     <span data-k="count">{cards} fiches produit sur {max}</span>
     <span data-k="full">Votre équipe a {max} fiches produit, le maximum pour l'instant. Supprimez-en une pour en ajouter une autre.</span>
