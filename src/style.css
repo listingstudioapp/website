@@ -331,6 +331,19 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 0; font-size: 14p
 .pr-fill p { margin-top: 6px; }
 .pr-fill-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .pr-fill-buttons:empty { display: none; }
+.pr-ads { margin-top: 24px; }
+.pr-ads h2 { margin: 0; font-size: 18px; }
+.pr-ads-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.pr-ads-list:empty { display: none; }
+.pr-ad { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow-wrap: anywhere; }
+.pr-ad-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; justify-content: space-between; }
+.pr-ad-state { font-size: 13px; color: var(--muted); }
+.pr-ad-published .pr-ad-state { color: var(--accent); font-weight: 600; }
+.pr-ad-removed { opacity: .7; }
+.pr-ad p { margin: 4px 0 0; }
+.pr-ad-title { font-size: 14px; }
+.pr-ad-warn { padding: 6px 10px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); }
+.pr-tile small.pr-tile-ads { color: var(--accent); font-size: 13px; font-weight: 600; }
 .prod .acc-who { max-width: 1072px; margin-left: auto; margin-right: auto; }
 @media (max-width: 760px) {
   .pr-card { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 18px; }

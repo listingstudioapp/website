@@ -240,12 +240,22 @@
   }
 
   // ---------- the list ----------
+  // Published ads per card (stage C), for the list; none when the server has no ads table yet.
+  var published = {};
   function loadList() {
     return Promise.all([
       api("rest/v1/products?select=" + FIELDS + "&order=updated_at.desc&limit=2000"),
-      loadRoom()
+      loadRoom(),
+      api("rest/v1/product_ads?select=product_id&status=eq.published&limit=5000").catch(function (error) {
+        if (error && error.signedOut) throw error;
+        return [];
+      })
     ]).then(function (answers) {
       var products = (Array.isArray(answers[0]) ? answers[0] : []).filter(function (p) { return p && typeof p.id === "string"; });
+      published = {};
+      (Array.isArray(answers[2]) ? answers[2] : []).forEach(function (row) {
+        if (row && typeof row.product_id === "string") published[row.product_id] = (published[row.product_id] || 0) + 1;
+      });
       room.cards = products.length;
       var firsts = products.map(function (p) { return (p.photos || [])[0]; }).filter(Boolean);
       return links(firsts).then(function (map) { return { products: products, map: map }; });
@@ -272,6 +282,8 @@
       a.appendChild(picture(map[(p.photos || [])[0]], "pr-tile-pic"));
       a.appendChild(el("strong", "", p.title));
       a.appendChild(el("small", "", money(p.price, p.currency)));
+      var online = published[p.id] || 0;
+      if (online) a.appendChild(el("small", "pr-tile-ads", t("tile_ads", { n: online })));
       li.appendChild(a);
       list.appendChild(li);
     });
@@ -342,6 +354,69 @@
     show("pr-view");
     publish(product, urls);
     drawFill();
+    drawAds(product);
+  }
+
+  // ---------- the ads made from this card (stage C) ----------
+  // Listing Studio (0.34 or newer) keeps here the ads it filled from this card: the site, the ad's
+  // title, prepared / published / removed, the price in the ad and the ad's link. The person updates
+  // or removes an ad on the marketplace itself. Without the server table (older server) the block stays hidden.
+  var ADS = "id,marketplace,template,title,status,ad_url,price,filled_at,published_at,removed_at,updated_at";
+  var STATES = { published: 0, filled: 1, removed: 2 };
+  var adsSeq = 0;
+  function priceNumber(value) {
+    var s = String(value === null || value === undefined ? "" : value).replace(/[^\d.,-]/g, "");
+    if (!/\d/.test(s)) return NaN;
+    var comma = s.lastIndexOf(","), dot = s.lastIndexOf(".");
+    if (comma >= 0 && dot >= 0) s = comma > dot ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, "");
+    else if (comma >= 0) s = /,\d{3}$/.test(s) && s.indexOf(",") === comma ? s.replace(",", "") : s.replace(/,/g, ".");
+    else if (dot >= 0 && /\.\d{3}$/.test(s) && s.indexOf(".") === dot && s.length > 4) s = s.replace(".", "");
+    return Number(s);
+  }
+  function day(value) {
+    var date = value ? new Date(value) : null;
+    if (!date || isNaN(date.getTime())) return "";
+    try { return new Intl.DateTimeFormat(lang, { dateStyle: "medium" }).format(date); } catch (e) { return date.toISOString().slice(0, 10); }
+  }
+  function drawAds(product) {
+    var mine = ++adsSeq;
+    var box = $("v-ads"), list = $("v-ads-list"), says = $("v-ads-note");
+    box.hidden = true;
+    list.textContent = "";
+    api("rest/v1/product_ads?product_id=eq." + product.id + "&select=" + ADS + "&order=updated_at.desc&limit=200").then(function (rows) {
+      if (mine !== adsSeq) return;
+      rows = (Array.isArray(rows) ? rows : []).filter(function (row) {
+        return row && typeof row.id === "string" && Object.prototype.hasOwnProperty.call(STATES, row.status);
+      });
+      rows.sort(function (a, b) { return STATES[a.status] - STATES[b.status]; });
+      var cardPrice = product.price === null || product.price === undefined ? NaN : Number(product.price);
+      rows.forEach(function (row) {
+        var li = el("li", "pr-ad pr-ad-" + row.status);
+        var head = el("div", "pr-ad-head");
+        head.appendChild(el("strong", "", row.marketplace || row.template || "—"));
+        var when = day(row.status === "published" ? row.published_at : row.status === "removed" ? row.removed_at : row.filled_at);
+        head.appendChild(el("span", "pr-ad-state", t("ads_" + row.status) + (when ? " · " + when : "")));
+        li.appendChild(head);
+        if (row.title) li.appendChild(el("p", "pr-ad-title", row.title));
+        var line = el("p", "small muted");
+        if (row.price) line.appendChild(document.createTextNode(t("ads_in_ad", { price: row.price })));
+        if (/^https?:\/\//.test(row.ad_url || "")) {
+          if (line.firstChild) line.appendChild(document.createTextNode(" · "));
+          var a = el("a", "", t("ads_open"));
+          a.href = row.ad_url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          line.appendChild(a);
+        }
+        if (line.firstChild) li.appendChild(line);
+        var inAd = priceNumber(row.price);
+        if (row.status !== "removed" && isFinite(cardPrice) && isFinite(inAd) && Math.abs(cardPrice - inAd) >= 0.005)
+          li.appendChild(el("p", "pr-ad-warn small", t("ads_price", { card: money(product.price, product.currency), ad: row.price })));
+        list.appendChild(li);
+      });
+      says.textContent = rows.length ? t("ads_how") : t("ads_none");
+      box.hidden = false;
+    }, function () { /* no ads table on this server yet, or offline: nothing to show */ });
   }
 
   // ---------- buttons that hand this card to the extension ----------

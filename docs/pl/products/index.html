@@ -151,6 +151,11 @@
             <div class="pr-fill-buttons" id="v-fill-buttons"></div>
             <p class="small" id="v-fill-store" hidden><a href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Listing Studio w Chrome Web Store</a></p>
           </div>
+          <div class="pr-ads" id="v-ads" hidden>
+            <h2>Ogłoszenia tego produktu</h2>
+            <ul class="pr-ads-list" id="v-ads-list"></ul>
+            <p class="muted small" id="v-ads-note"></p>
+          </div>
           <p class="pr-how">Jak zrobić ogłoszenie: na tej stronie kliknij ikonę Listing Studio na pasku Chrome, wybierz szablon i otwórz formularz serwisu. Tam naciśnij Fill form.</p>
           <p class="pr-view-actions"><a class="btn btn-solid" href="./" id="v-edit">Edytuj</a></p>
         </div>
@@ -193,6 +198,15 @@
     <span data-k="fill_access">Pozwól Listing Studio działać na tej stronie w małym oknie, które się otworzyło, i naciśnij przycisk jeszcze raz.</span>
     <span data-k="fill_gone">Tego szablonu nie ma już w Listing Studio.</span>
     <span data-k="fill_err">Listing Studio nie mógł zacząć: {error}</span>
+    <span data-k="ads_none">Brak ogłoszeń. Ogłoszenia utworzone przyciskami powyżej pojawią się tutaj (Listing Studio 0.34 lub nowszy, zalogowany do Twojego zespołu).</span>
+    <span data-k="ads_filled">Przygotowane</span>
+    <span data-k="ads_published">Opublikowane</span>
+    <span data-k="ads_removed">Usunięte</span>
+    <span data-k="ads_open">Otwórz ogłoszenie</span>
+    <span data-k="ads_price">Ta karta kosztuje teraz {card}, w ogłoszeniu jest {ad}. Zmień cenę w ogłoszeniu.</span>
+    <span data-k="ads_in_ad">Cena w ogłoszeniu: {price}</span>
+    <span data-k="ads_how">Listing Studio zapisuje tutaj, kiedy ogłoszenie jest przygotowane, opublikowane lub usunięte. Aby zmienić lub usunąć ogłoszenie, otwórz je w serwisie ogłoszeniowym.</span>
+    <span data-k="tile_ads">Opublikowane: {n}</span>
     <span data-k="photos_hint">Do {max} zdjęć (JPEG, PNG lub WebP). Pierwsze jest główne. Przed wysłaniem są zmniejszane.</span>
     <span data-k="count">Karty produktów: {cards} z {max}</span>
     <span data-k="full">Twój zespół ma już maksymalną liczbę kart produktów: {max}. Usuń jedną, aby dodać nową.</span>

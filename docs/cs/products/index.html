@@ -151,6 +151,11 @@
             <div class="pr-fill-buttons" id="v-fill-buttons"></div>
             <p class="small" id="v-fill-store" hidden><a href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Listing Studio v Chrome Web Store</a></p>
           </div>
+          <div class="pr-ads" id="v-ads" hidden>
+            <h2>Inzeráty tohoto produktu</h2>
+            <ul class="pr-ads-list" id="v-ads-list"></ul>
+            <p class="muted small" id="v-ads-note"></p>
+          </div>
           <p class="pr-how">Jak udělat inzerát: na této stránce klikněte na ikonu Listing Studio na liště Chrome, vyberte šablonu a otevřete formulář inzertního portálu. Tam stiskněte Fill form.</p>
           <p class="pr-view-actions"><a class="btn btn-solid" href="./" id="v-edit">Upravit</a></p>
         </div>
@@ -193,6 +198,15 @@
     <span data-k="fill_access">Povolte Listing Studio na tomto webu v malém okně, které se otevřelo, a stiskněte tlačítko znovu.</span>
     <span data-k="fill_gone">Tato šablona už v Listing Studio není.</span>
     <span data-k="fill_err">Listing Studio nemohl začít: {error}</span>
+    <span data-k="ads_none">Zatím žádné inzeráty. Inzeráty vytvořené tlačítky výše se zobrazí zde (Listing Studio 0.34 nebo novější, přihlášení do vašeho týmu).</span>
+    <span data-k="ads_filled">Připraveno</span>
+    <span data-k="ads_published">Zveřejněno</span>
+    <span data-k="ads_removed">Staženo</span>
+    <span data-k="ads_open">Otevřít inzerát</span>
+    <span data-k="ads_price">Karta teď stojí {card}, v inzerátu je {ad}. Změňte cenu v inzerátu.</span>
+    <span data-k="ads_in_ad">Cena v inzerátu: {price}</span>
+    <span data-k="ads_how">Listing Studio sem zapisuje, kdy je inzerát připraven, zveřejněn nebo stažen. Inzerát změníte nebo stáhnete přímo na inzertním webu.</span>
+    <span data-k="tile_ads">Zveřejněno: {n}</span>
     <span data-k="photos_hint">Až {max} fotek (JPEG, PNG nebo WebP). První je hlavní. Před nahráním se zmenší.</span>
     <span data-k="count">Karty produktů: {cards} z {max}</span>
     <span data-k="full">Váš tým už má nejvyšší počet karet produktů: {max}. Smažte jednu, abyste mohli přidat další.</span>

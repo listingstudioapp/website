@@ -1,4 +1,4 @@
-# A stand-in for the few Supabase calls of the product cards page, for a local look only.
+# A stand-in for the few Supabase calls of the product cards page (and the ads made from cards), for a local look only.
 # Keeps everything in memory; every request counts as the same signed-in member of one team.
 #   powershell -NoProfile -ExecutionPolicy Bypass -File mock-supabase.ps1
 #   powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1 -ApiUrl http://localhost:8791
@@ -12,6 +12,7 @@ $ErrorActionPreference = "Stop"
 $team = "11111111-2222-4333-8444-555555555555"
 $products = [System.Collections.ArrayList]::new()
 $files = @{}
+$ads = [ordered]@{}
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
 $listener = [System.Net.HttpListener]::new()
@@ -90,6 +91,26 @@ while ($listener.IsListening) {
           Send $context 204 $null
         }
       }
+    } elseif ($path -eq "/rest/v1/rpc/put_product_ads" -and $request.HttpMethod -eq "POST") {
+      # As the extension sends them (schema.sql put_product_ads); for a local look, call it from the console.
+      $out = @(foreach ($item in @($body.items)) {
+        $ads.Remove($item.id)
+        if (-not $item.deleted) {
+          $ads[$item.id] = [ordered]@{ id = $item.id; product_id = $item.product; marketplace = [string]$item.marketplace; template = [string]$item.template
+            title = [string]$item.title; status = $item.status; ad_url = [string]$item.ad_url; price = [string]$item.price
+            filled_at = $(if ($item.filled_at) { [DateTimeOffset]::FromUnixTimeMilliseconds([int64]$item.filled_at).ToString("o") } else { $null })
+            published_at = $(if ($item.published_at) { [DateTimeOffset]::FromUnixTimeMilliseconds([int64]$item.published_at).ToString("o") } else { $null })
+            removed_at = $(if ($item.removed_at) { [DateTimeOffset]::FromUnixTimeMilliseconds([int64]$item.removed_at).ToString("o") } else { $null })
+            updated_at = (Get-Date).ToString("o") }
+        }
+        @{ id = $item.id; ok = $true }
+      })
+      Send $context 200 (Json $out)
+    } elseif ($path -eq "/rest/v1/product_ads" -and $request.HttpMethod -eq "GET") {
+      $list = @($ads.Values)
+      if ($query -match "product_id=eq\.([0-9a-f-]{36})") { $wanted = $Matches[1]; $list = @($list | Where-Object { $_.product_id -eq $wanted }) }
+      if ($query -match "status=eq\.([a-z]+)") { $wanted = $Matches[1]; $list = @($list | Where-Object { $_.status -eq $wanted }) }
+      Send $context 200 (Rows $list)
     } elseif ($path -eq "/storage/v1/object/sign/product-photos" -and $request.HttpMethod -eq "POST") {
       $out = @($body.paths | ForEach-Object {
         if ($files.ContainsKey($_)) { @{ path = $_; signedURL = "/object/sign/product-photos/" + $_ + "?token=x"; error = $null } }
