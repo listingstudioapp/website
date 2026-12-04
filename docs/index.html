@@ -64,8 +64,10 @@
       <h1>Turn your shop's products into classified ads</h1>
       <p class="lead">Open a product in your online shop and choose a site such as Marktplaats or Kleinanzeigen. Listing Studio fills in the ad for you: title, price, description and photos. You check it and press Publish.</p>
       <div class="cta">
-        <a class="btn btn-solid btn-big" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Try 14 days free</a>
-        <span class="muted">No card needed · works in Google Chrome</span>
+        <a class="btn btn-solid btn-big desk" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Add to Chrome</a>
+        <span class="muted desk">14 days free · no card needed</span>
+        <button class="btn btn-solid btn-big phone copy-link" type="button" data-done="Link copied. Open it in Chrome on your computer to install Listing Studio.">Copy the link for your computer</button>
+        <span class="muted phone">Listing Studio works in Chrome on a computer. 14 days free · no card needed</span>
       </div>
     </div>
     <div class="visual" aria-hidden="true">
@@ -101,15 +103,15 @@
       <p>Write the ad text once as a template, with your own style, sizes and shipping terms. Listing Studio puts each product's details in and keeps the text within the site's limits.</p>
     </div>
     <div class="visual">
-      <div class="card tpl" id="try-template" data-name="Ski jacket Summit" data-sizes="S/M/L/XL" data-price="€ 149" data-condition="New">
+      <div class="card tpl" id="try-template" data-title="Ski jacket Summit" data-sizes="S/M/L/XL" data-price="€ 149" data-condition="New">
         <div class="tpl-head"><span class="tag">Your template</span><button class="tpl-reset" type="button" hidden>Reset</button></div>
         <div class="code-edit">
           <pre class="code mirror" aria-hidden="true"></pre>
-          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="Template text">{name} · size {sizes}
-New, with tags. Price {price}
+          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="Template text">&#123;&#123;title&#125;&#125; · size &#123;&#123;sizes&#125;&#125;
+New, with tags. Price &#123;&#123;price&#125;&#125;
 Shipping or pickup.</textarea>
         </div>
-        <div class="chips"><span>Fields:</span><button type="button" data-field="name">{name}</button><button type="button" data-field="sizes">{sizes}</button><button type="button" data-field="price">{price}</button><button type="button" data-field="condition">{condition}</button></div>
+        <div class="chips"><span>Fields:</span><button type="button" data-field="title">&#123;&#123;title&#125;&#125;</button><button type="button" data-field="sizes">&#123;&#123;sizes&#125;&#125;</button><button type="button" data-field="price">&#123;&#123;price&#125;&#125;</button><button type="button" data-field="condition">&#123;&#123;condition&#125;&#125;</button></div>
         <div class="down" aria-hidden="true">↓</div>
         <div class="result" aria-live="polite"><em aria-hidden="true"></em><div><strong class="r-title">Ski jacket Summit · size S/M/L/XL</strong><small class="r-body">New, with tags. Price € 149. Shipping or pickup.</small></div></div>
         <p class="tpl-try">Try it: change the text or add a field.</p>
@@ -125,15 +127,15 @@ Shipping or pickup.</textarea>
       <h2>12 sites in 26 countries</h2>
       <p>Categories, drop-down lists, multi-step forms and photo upload are already known. When a site changes its form, the rules update by themselves.</p>
     </div>
-    <div class="visual" aria-hidden="true">
-      <div class="markets">
-        <div>Marktplaats<small>NL</small></div><div>2dehands<small>BE</small></div>
-        <div>Kleinanzeigen<small>DE</small></div><div>Willhaben<small>AT</small></div>
-        <div>Tutti.ch<small>CH</small></div><div>Anibis.ch<small>CH</small></div>
-        <div>Bazoš<small>CZ · SK</small></div><div>Sbazar<small>CZ</small></div>
-        <div>Wallapop<small>ES</small></div><div>Leboncoin<small>FR</small></div>
-        <div>SS.lv<small>LV</small></div><div>Vinted<small>EU · UK</small></div>
-        <div class="more">Any other site: show the fields once</div>
+    <div class="visual">
+      <div class="markets" role="list" aria-label="12 sites in 26 countries">
+        <div role="listitem">Marktplaats<small>NL</small></div><div role="listitem">2dehands<small>BE</small></div>
+        <div role="listitem">Kleinanzeigen<small>DE</small></div><div role="listitem">Willhaben<small>AT</small></div>
+        <div role="listitem">Tutti.ch<small>CH</small></div><div role="listitem">Anibis.ch<small>CH</small></div>
+        <div role="listitem">Bazoš<small>CZ · SK</small></div><div role="listitem">Sbazar<small>CZ</small></div>
+        <div role="listitem">Wallapop<small>ES</small></div><div role="listitem">Leboncoin<small>FR</small></div>
+        <div role="listitem">SS.lv<small>LV</small></div><div role="listitem">Vinted<small>EU · UK</small><em class="next">next update</em></div>
+        <div class="more" role="listitem">Any other site: show the fields once</div>
       </div>
     </div>
   </div>
@@ -178,7 +180,7 @@ Shipping or pickup.</textarea>
       <div class="plan"><h3>Free trial</h3><div class="price">€ 0</div><p>14 days, every feature, up to 10 members.</p></div>
       <div class="plan soon"><h3>Plans for teams</h3><div class="price">Coming soon</div><p>Prices and payment methods are in development.</p></div>
     </div>
-    <div class="center plans-cta"><a class="btn btn-solid btn-big" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Try 14 days free</a></div>
+    <div class="center plans-cta"><a class="btn btn-solid btn-big desk" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Add to Chrome</a><button class="btn btn-solid btn-big phone copy-link" type="button" data-done="Link copied. Open it in Chrome on your computer to install Listing Studio.">Copy the link for your computer</button></div>
     <p class="center muted small">Nothing is charged now. Prices will appear here before any paid plan starts.</p>
   </div>
 </section>

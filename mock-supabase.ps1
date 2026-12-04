@@ -76,6 +76,8 @@ while ($listener.IsListening) {
         "PATCH" {
           $row = $products | Where-Object { $_.id -eq $id } | Select-Object -First 1
           if (-not $row) { Send $context 200 "[]"; break }
+          # Saved only when nobody saved it since (as PostgREST with an updated_at filter).
+          if ($query -match "updated_at=eq\.([^&]+)" -and [Uri]::UnescapeDataString($Matches[1]) -ne $row.updated_at) { Send $context 200 "[]"; break }
           foreach ($p in $body.PSObject.Properties) {
             if ($p.Name -eq "photos") {
               foreach ($f in @($p.Value)) { if ($f -notmatch ("^" + $team + "/" + $row.id + "/[A-Za-z0-9_-]{1,60}\.(jpg|png|webp)$")) { throw "Invalid photo." } }
@@ -123,9 +125,17 @@ while ($listener.IsListening) {
     } elseif ($path -like "/storage/v1/object/product-photos/*" -and $request.HttpMethod -eq "POST") {
       $name = $path.Substring("/storage/v1/object/product-photos/".Length)
       if ($name -notmatch ("^" + $team + "/[0-9a-f-]{36}/[A-Za-z0-9_-]{1,60}\.(jpg|png|webp)$")) { Send $context 403 (Json @{ message = "new row violates row-level security policy" }); continue }
-      $files[$name] = @{ bytes = $bytes; type = $request.ContentType }
+      $files[$name] = @{ bytes = $bytes; type = $request.ContentType; at = (Get-Date).ToUniversalTime().ToString("o") }
       Write-Host ("  stored " + $bytes.Length + " bytes, " + $request.ContentType)
       Send $context 200 (Json @{ Key = "product-photos/" + $name })
+    } elseif ($path -eq "/storage/v1/object/list/product-photos" -and $request.HttpMethod -eq "POST") {
+      $prefix = [string]$body.prefix
+      $out = @($files.Keys | Where-Object { $_.StartsWith($prefix) } | ForEach-Object { @{ name = $_.Substring($prefix.Length); id = $_; created_at = $files[$_].at } })
+      Send $context 200 (Json $out)
+    } elseif ($path -eq "/rest/v1/products/age" -and $request.HttpMethod -eq "POST") {
+      # For a local look: make every stored file two hours old (as a file left by an unfinished upload).
+      foreach ($k in @($files.Keys)) { $files[$k].at = (Get-Date).ToUniversalTime().AddHours(-2).ToString("o") }
+      Send $context 200 "[]"
     } elseif ($path -eq "/storage/v1/object/product-photos" -and $request.HttpMethod -eq "DELETE") {
       foreach ($name in @($body.prefixes)) { $files.Remove($name) }
       Send $context 200 "[]"

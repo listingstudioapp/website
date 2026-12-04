@@ -644,14 +644,83 @@
     });
   }
   // The files in a product's folder (paths); an empty list when the listing fails.
-  function folderFiles(product) {
+  // The files in a product's folder; with olderThan (ms) only those stored at least that long ago.
+  function folderFiles(product, olderThan) {
     var folder = product.team_id + "/" + product.id + "/";
     return api("storage/v1/object/list/" + BUCKET, { method: "POST", body: { prefix: folder, limit: 100 } })
       .then(function (list) {
         return (Array.isArray(list) ? list : [])
           .filter(function (f) { return f && typeof f.name === "string" && /^[A-Za-z0-9_.-]{1,80}$/.test(f.name) && f.id; })
+          .filter(function (f) { return !olderThan || Date.parse(f.created_at) < Date.now() - olderThan; })
           .map(function (f) { return folder + f.name; });
       }, function () { return []; });
+  }
+
+  // ---------- two people on one card ----------
+  // A save changes the card only if nobody saved it since it was opened (its updated_at). Else the
+  // fields only this person changed are saved on top of the colleague's version; a field both changed
+  // stops the save: the person's entries stay in the form, the message names the colleague's changes.
+  var HOUR = 3600 * 1000;
+  var CARD_FIELDS = ["title", "price", "currency", "brand", "condition", "sizes", "description"];
+  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function norm(field, value) {
+    if (field === "price") return value === null || value === undefined || value === "" ? null : Number(value);
+    if (field === "sizes" || field === "photos") return Array.isArray(value) ? value : [];
+    return value === null || value === undefined ? "" : String(value);
+  }
+  function differs(field, a, b) { return !same(norm(field, a[field]), norm(field, b[field])); }
+  function patchIf(id, stamp, body) {
+    return api("rest/v1/products?id=eq." + id + "&updated_at=eq." + encodeURIComponent(stamp) + "&select=" + FIELDS,
+      { method: "PATCH", body: body, prefer: "return=representation" })
+      .then(function (rows) { return Array.isArray(rows) && rows[0] ? rows[0] : null; });
+  }
+  function current(id) {
+    return api("rest/v1/products?id=eq." + id + "&select=" + FIELDS).then(function (rows) {
+      if (Array.isArray(rows) && rows[0]) return rows[0];
+      var error = new Error(t("err_notfound")); error.notFound = true; throw error;
+    });
+  }
+  function conflict(theirs, fields) {
+    editing = theirs;   // The next Save, after the person has seen the message, keeps their entries.
+    var shown = fields.map(function (field) {
+      var value = field === "price" ? money(theirs.price, theirs.currency)
+        : field === "condition" ? (theirs.condition ? t("cond_" + theirs.condition) : "")
+        : field === "sizes" ? (theirs.sizes || []).join(", ")
+        : field === "photos" || field === "description" ? "" : String(theirs[field] || "");
+      return t("f_" + field) + (value ? " (" + value.slice(0, 80) + ")" : "");
+    });
+    return new Error(t("err_conflict", { fields: shown.join(", ") }));
+  }
+  function saveChanges(base, row, photosMine, tries) {
+    return patchIf(base.id, base.updated_at, row).then(function (saved) {
+      if (saved) return saved;
+      return current(base.id).then(function (theirs) {
+        var mine = CARD_FIELDS.filter(function (f) { return differs(f, row, base); });
+        var both = mine.filter(function (f) { return differs(f, theirs, base) && differs(f, theirs, row); });
+        if (photosMine && differs("photos", theirs, base)) both.push("photos");
+        if (both.length || (tries || 0) >= 3) throw conflict(theirs, both.length ? both : mine);
+        var body = {};
+        mine.forEach(function (f) { body[f] = row[f]; });
+        if (!mine.length) return theirs;
+        return patchIf(theirs.id, theirs.updated_at, body).then(function (saved) {
+          return saved || saveChanges(theirs, Object.assign({}, theirs, body), photosMine, (tries || 0) + 1);
+        });
+      });
+    });
+  }
+  // The photo list after the uploads; the card may have been saved meanwhile (then only if its photos
+  // are still the ones this person started from).
+  function savePhotos(saved, paths, before) {
+    return patchIf(saved.id, saved.updated_at, { photos: paths }).then(function (product) {
+      if (product) return product;
+      return current(saved.id).then(function (theirs) {
+        if (differs("photos", theirs, { photos: before }) && !same(theirs.photos, paths)) throw conflict(theirs, ["photos"]);
+        return patchIf(theirs.id, theirs.updated_at, { photos: paths }).then(function (product) {
+          if (!product) throw conflict(theirs, ["photos"]);
+          return product;
+        });
+      });
+    });
   }
   function removeFiles(paths) {
     return paths.length ? api("storage/v1/object/" + BUCKET, { method: "DELETE", body: { prefixes: paths } }).catch(function () {}) : Promise.resolve();
@@ -690,7 +759,11 @@
       condition: checked ? checked.value : "", sizes: parseSizes($("f-sizes").value), description: $("f-desc").value.trim().slice(0, 10000)
     };
     write("ls.products.currency", currency.value);
-    var before = editing ? (editing.photos || []).slice() : [];
+    // The card as this person opened it: what a colleague changed since then is not overwritten.
+    var base = editing;
+    var before = base ? (base.photos || []).slice() : [];
+    var photosMine = !!base && (photos.some(function (p) { return !p.path; }) ||
+      !same(photos.map(function (p) { return p.path; }), before));
     var saveButton = $("save");
     var label = saveButton.textContent;
     var busy = function (on) {
@@ -699,11 +772,12 @@
     };
     busy(true);
     var saved;
-    var request = editing
-      ? api("rest/v1/products?id=eq." + editing.id + "&select=" + FIELDS, { method: "PATCH", body: row, prefer: "return=representation" })
-      : api("rest/v1/products?select=" + FIELDS, { method: "POST", body: row, prefer: "return=representation" });
-    request.then(function (rows) {
-      saved = Array.isArray(rows) ? rows[0] : null;
+    var request = base
+      ? saveChanges(base, row, photosMine)
+      : api("rest/v1/products?select=" + FIELDS, { method: "POST", body: row, prefer: "return=representation" })
+        .then(function (rows) { return Array.isArray(rows) ? rows[0] : null; });
+    request.then(function (row) {
+      saved = row;
       if (!saved) { var error = new Error(t("err_notfound")); error.notFound = true; throw error; }
       editing = saved;   // From here on a retry changes this product instead of adding another.
       $("delete").hidden = false;
@@ -727,18 +801,23 @@
       }, Promise.resolve());
     }).then(function () {
       var paths = photos.map(function (p) { return p.path; });
-      var same = paths.length === (saved.photos || []).length && paths.every(function (path, i) { return path === saved.photos[i]; });
-      return same ? saved : api("rest/v1/products?id=eq." + saved.id + "&select=" + FIELDS, { method: "PATCH", body: { photos: paths }, prefer: "return=representation" })
-        .then(function (rows) { return (rows && rows[0]) || saved; });
+      // Photos nobody here changed stay as the card has them (a colleague may have changed them).
+      if ((base && !photosMine) || same(paths, saved.photos || [])) return saved;
+      return savePhotos(saved, paths, before);
     }).then(function (product) {
       editing = product;
-      // Files the product no longer lists go (after the save): photos taken out, and any left by an
-      // upload whose save did not finish, which would otherwise use up the folder's room.
-      var keep = product.photos || [];
-      var cleanup = folderFiles(product).then(function (list) {
-        before.forEach(function (path) { if (list.indexOf(path) < 0) list.push(path); });
-        return removeFiles(list.filter(function (path) { return keep.indexOf(path) < 0; }));
-      });
+      // Files the product no longer lists go (after the save): photos taken out here, and files left by
+      // an upload whose save did not finish, once they are an hour old (a colleague's upload that is
+      // still on its way is younger). The card is read again just before, so a photo it lists stays.
+      var removedHere = before.filter(function (path) { return photos.every(function (p) { return p.path !== path; }); });
+      var cleanup = folderFiles(product, HOUR).then(function (old) {
+        var gone = removedHere.concat(old.filter(function (path) { return removedHere.indexOf(path) < 0; }));
+        if (!gone.length) return;
+        return api("rest/v1/products?id=eq." + product.id + "&select=photos").then(function (rows) {
+          var listed = (rows && rows[0] && rows[0].photos) || [];
+          return removeFiles(gone.filter(function (path) { return listed.indexOf(path) < 0; }));
+        });
+      }).catch(function () {});
       return cleanup.then(function () {
         busy(false);
         go("id=" + product.id + "&saved=1");

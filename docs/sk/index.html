@@ -64,8 +64,10 @@
       <h1>Produkty z vášho e-shopu ako hotové inzeráty</h1>
       <p class="lead">Otvorte produkt vo svojom e-shope a vyberte inzertný portál, napríklad Bazoš. Listing Studio za vás vyplní inzerát: nadpis, cenu, popis aj fotky. Vy ho skontrolujete a kliknete na Zverejniť.</p>
       <div class="cta">
-        <a class="btn btn-solid btn-big" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Vyskúšať 14 dní zadarmo</a>
-        <span class="muted">Bez platobnej karty · funguje v Google Chrome</span>
+        <a class="btn btn-solid btn-big desk" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Pridať do Chromu</a>
+        <span class="muted desk">14 dní zadarmo · bez platobnej karty</span>
+        <button class="btn btn-solid btn-big phone copy-link" type="button" data-done="Odkaz je skopírovaný. Otvorte ho v Chrome na počítači a nainštalujte Listing Studio.">Skopírovať odkaz pre počítač</button>
+        <span class="muted phone">Listing Studio funguje v Chrome na počítači. 14 dní zadarmo · bez platobnej karty</span>
       </div>
     </div>
     <div class="visual" aria-hidden="true">
@@ -101,15 +103,15 @@
       <p>Napíšte text inzerátu raz ako šablónu: vlastným štýlom, s veľkosťami a podmienkami dopravy. Listing Studio doplní údaje každého produktu a udrží text v limitoch portálu.</p>
     </div>
     <div class="visual">
-      <div class="card tpl" id="try-template" data-name="Lyžiarska bunda Summit" data-sizes="S/M/L/XL" data-price="€ 149" data-condition="Nové">
+      <div class="card tpl" id="try-template" data-title="Lyžiarska bunda Summit" data-sizes="S/M/L/XL" data-price="€ 149" data-condition="Nové">
         <div class="tpl-head"><span class="tag">Vaša šablóna</span><button class="tpl-reset" type="button" hidden>Obnoviť</button></div>
         <div class="code-edit">
           <pre class="code mirror" aria-hidden="true"></pre>
-          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="Text šablóny">{name} · veľkosť {sizes}
-Nová, s visačkou. Cena {price}
+          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="Text šablóny">&#123;&#123;title&#125;&#125; · veľkosť &#123;&#123;sizes&#125;&#125;
+Nová, s visačkou. Cena &#123;&#123;price&#125;&#125;
 Doprava alebo osobný odber.</textarea>
         </div>
-        <div class="chips"><span>Polia:</span><button type="button" data-field="name">{name}</button><button type="button" data-field="sizes">{sizes}</button><button type="button" data-field="price">{price}</button><button type="button" data-field="condition">{condition}</button></div>
+        <div class="chips"><span>Polia:</span><button type="button" data-field="title">&#123;&#123;title&#125;&#125;</button><button type="button" data-field="sizes">&#123;&#123;sizes&#125;&#125;</button><button type="button" data-field="price">&#123;&#123;price&#125;&#125;</button><button type="button" data-field="condition">&#123;&#123;condition&#125;&#125;</button></div>
         <div class="down" aria-hidden="true">↓</div>
         <div class="result" aria-live="polite"><em aria-hidden="true"></em><div><strong class="r-title">Lyžiarska bunda Summit · veľkosť S/M/L/XL</strong><small class="r-body">Nová, s visačkou. Cena € 149. Doprava alebo osobný odber.</small></div></div>
         <p class="tpl-try">Vyskúšajte si to: zmeňte text alebo pridajte pole.</p>
@@ -125,15 +127,15 @@ Doprava alebo osobný odber.</textarea>
       <h2>12 portálov v 26 krajinách</h2>
       <p>Kategórie, rozbaľovacie zoznamy, viackrokové formuláre aj nahrávanie fotiek už pozná. Keď portál zmení formulár, pravidlá sa aktualizujú samy.</p>
     </div>
-    <div class="visual" aria-hidden="true">
-      <div class="markets">
-        <div>Marktplaats<small>NL</small></div><div>2dehands<small>BE</small></div>
-        <div>Kleinanzeigen<small>DE</small></div><div>Willhaben<small>AT</small></div>
-        <div>Tutti.ch<small>CH</small></div><div>Anibis.ch<small>CH</small></div>
-        <div>Bazoš<small>CZ · SK</small></div><div>Sbazar<small>CZ</small></div>
-        <div>Wallapop<small>ES</small></div><div>Leboncoin<small>FR</small></div>
-        <div>SS.lv<small>LV</small></div><div>Vinted<small>EU · UK</small></div>
-        <div class="more">Akýkoľvek iný web: ukážte polia raz</div>
+    <div class="visual">
+      <div class="markets" role="list" aria-label="12 portálov v 26 krajinách">
+        <div role="listitem">Marktplaats<small>NL</small></div><div role="listitem">2dehands<small>BE</small></div>
+        <div role="listitem">Kleinanzeigen<small>DE</small></div><div role="listitem">Willhaben<small>AT</small></div>
+        <div role="listitem">Tutti.ch<small>CH</small></div><div role="listitem">Anibis.ch<small>CH</small></div>
+        <div role="listitem">Bazoš<small>CZ · SK</small></div><div role="listitem">Sbazar<small>CZ</small></div>
+        <div role="listitem">Wallapop<small>ES</small></div><div role="listitem">Leboncoin<small>FR</small></div>
+        <div role="listitem">SS.lv<small>LV</small></div><div role="listitem">Vinted<small>EU · UK</small><em class="next">v najbližšej aktualizácii</em></div>
+        <div class="more" role="listitem">Akýkoľvek iný web: ukážte polia raz</div>
       </div>
     </div>
   </div>
@@ -178,7 +180,7 @@ Doprava alebo osobný odber.</textarea>
       <div class="plan"><h3>Skúšobné obdobie</h3><div class="price">€ 0</div><p>14 dní, všetky funkcie, až 10 členov.</p></div>
       <div class="plan soon"><h3>Tarify pre tímy</h3><div class="price">Čoskoro</div><p>Ceny a spôsoby platby pripravujeme.</p></div>
     </div>
-    <div class="center plans-cta"><a class="btn btn-solid btn-big" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Vyskúšať 14 dní zadarmo</a></div>
+    <div class="center plans-cta"><a class="btn btn-solid btn-big desk" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Pridať do Chromu</a><button class="btn btn-solid btn-big phone copy-link" type="button" data-done="Odkaz je skopírovaný. Otvorte ho v Chrome na počítači a nainštalujte Listing Studio.">Skopírovať odkaz pre počítač</button></div>
     <p class="center muted small">Teraz sa nič neúčtuje. Ceny sa tu objavia skôr, než začne platiť akýkoľvek platený tarif.</p>
   </div>
 </section>

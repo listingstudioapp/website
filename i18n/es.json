@@ -17,8 +17,12 @@
 
   "hero_title": "Los productos de tu tienda, convertidos en anuncios",
   "hero_text": "Abre un producto en tu tienda online y elige una web de anuncios como Wallapop. Listing Studio rellena el anuncio por ti: título, precio, descripción y fotos. Tú lo revisas y pulsas Publicar.",
-  "hero_cta": "Prueba 14 días gratis",
-  "hero_note": "Sin tarjeta · funciona en Google Chrome",
+  "hero_cta": "Añadir a Chrome",
+  "hero_note": "14 días gratis · sin tarjeta",
+  "v_next": "en la próxima actualización",
+  "m_note": "Listing Studio funciona en Chrome en un ordenador.",
+  "m_copied": "Enlace copiado. Ábrelo en Chrome en tu ordenador para instalar Listing Studio.",
+  "m_copy": "Copiar el enlace para tu ordenador",
 
   "v_shop": "Tu tienda",
   "v_market": "Web de anuncios · nuevo anuncio",
@@ -336,5 +340,6 @@
   "pr_count": "{cards} de {max} fichas de producto",
   "pr_full": "Tu equipo tiene {max} fichas de producto, el máximo por ahora. Borra una para añadir otra.",
   "pr_err_room": "Ahora no hay sitio para más fotos. Escríbenos a support@listing-studio.app.",
+  "pr_err_conflict": "Un compañero guardó esta ficha mientras la editabas y cambió: {fields}. Tus cambios siguen en el formulario: pulsa «Guardar» para quedarte con los tuyos o «Cancelar» para ver la versión de tu compañero.",
   "acc_products": "Fichas de producto"
 }

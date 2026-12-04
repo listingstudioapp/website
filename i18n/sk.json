@@ -17,8 +17,12 @@
 
   "hero_title": "Produkty z vášho e-shopu ako hotové inzeráty",
   "hero_text": "Otvorte produkt vo svojom e-shope a vyberte inzertný portál, napríklad Bazoš. Listing Studio za vás vyplní inzerát: nadpis, cenu, popis aj fotky. Vy ho skontrolujete a kliknete na Zverejniť.",
-  "hero_cta": "Vyskúšať 14 dní zadarmo",
-  "hero_note": "Bez platobnej karty · funguje v Google Chrome",
+  "hero_cta": "Pridať do Chromu",
+  "hero_note": "14 dní zadarmo · bez platobnej karty",
+  "v_next": "v najbližšej aktualizácii",
+  "m_note": "Listing Studio funguje v Chrome na počítači.",
+  "m_copied": "Odkaz je skopírovaný. Otvorte ho v Chrome na počítači a nainštalujte Listing Studio.",
+  "m_copy": "Skopírovať odkaz pre počítač",
 
   "v_shop": "Váš e-shop",
   "v_market": "Inzertný portál · nový inzerát",
@@ -336,5 +340,6 @@
   "pr_count": "Karty produktov: {cards} z {max}",
   "pr_full": "Váš tím už má najvyšší počet kariet produktov: {max}. Zmažte jednu, aby ste mohli pridať ďalšiu.",
   "pr_err_room": "Teraz nie je miesto na ďalšie fotky. Napíšte prosím na support@listing-studio.app.",
+  "pr_err_conflict": "Kolega túto kartu uložil, kým ste ju upravovali, a zmenil: {fields}. Vaše úpravy zostali vo formulári: kliknite na „Uložiť“, ak si chcete nechať svoje, alebo na „Zrušiť“, ak chcete vidieť verziu kolegu.",
   "acc_products": "Karty produktov"
 }
