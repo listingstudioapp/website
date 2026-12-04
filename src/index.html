@@ -18,8 +18,10 @@
       <h1>{{hero_title}}</h1>
       <p class="lead">{{hero_text}}</p>
       <div class="cta">
-        <a class="btn btn-solid btn-big" href="{{store_url}}">{{hero_cta}}</a>
-        <span class="muted">{{hero_note}}</span>
+        <a class="btn btn-solid btn-big desk" href="{{store_url}}">{{hero_cta}}</a>
+        <span class="muted desk">{{hero_note}}</span>
+        <button class="btn btn-solid btn-big phone copy-link" type="button" data-done="{{m_copied}}">{{m_copy}}</button>
+        <span class="muted phone">{{m_note}} {{hero_note}}</span>
       </div>
     </div>
     <div class="visual" aria-hidden="true">
@@ -55,15 +57,15 @@
       <p>{{s1_text}}</p>
     </div>
     <div class="visual">
-      <div class="card tpl" id="try-template" data-name="{{v_product}}" data-sizes="S/M/L/XL" data-price="{{v_price_short}}" data-condition="{{v_new}}">
+      <div class="card tpl" id="try-template" data-title="{{v_product}}" data-sizes="S/M/L/XL" data-price="{{v_price_short}}" data-condition="{{v_new}}">
         <div class="tpl-head"><span class="tag">{{v_template}}</span><button class="tpl-reset" type="button" hidden>{{v_tpl_reset}}</button></div>
         <div class="code-edit">
           <pre class="code mirror" aria-hidden="true"></pre>
-          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="{{v_tpl_label}}">{name} · {{v_size}} {sizes}
-{{v_tpl_line}} {price}
+          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="{{v_tpl_label}}">&#123;&#123;title&#125;&#125; · {{v_size}} &#123;&#123;sizes&#125;&#125;
+{{v_tpl_line}} &#123;&#123;price&#125;&#125;
 {{v_tpl_ship}}</textarea>
         </div>
-        <div class="chips"><span>{{v_tpl_insert}}</span><button type="button" data-field="name">{name}</button><button type="button" data-field="sizes">{sizes}</button><button type="button" data-field="price">{price}</button><button type="button" data-field="condition">{condition}</button></div>
+        <div class="chips"><span>{{v_tpl_insert}}</span><button type="button" data-field="title">&#123;&#123;title&#125;&#125;</button><button type="button" data-field="sizes">&#123;&#123;sizes&#125;&#125;</button><button type="button" data-field="price">&#123;&#123;price&#125;&#125;</button><button type="button" data-field="condition">&#123;&#123;condition&#125;&#125;</button></div>
         <div class="down" aria-hidden="true">↓</div>
         <div class="result" aria-live="polite"><em aria-hidden="true"></em><div><strong class="r-title">{{v_product}} · {{v_size}} S/M/L/XL</strong><small class="r-body">{{v_tpl_result}}</small></div></div>
         <p class="tpl-try">{{v_tpl_try}}</p>
@@ -79,15 +81,15 @@
       <h2>{{s2_title}}</h2>
       <p>{{s2_text}}</p>
     </div>
-    <div class="visual" aria-hidden="true">
-      <div class="markets">
-        <div>Marktplaats<small>NL</small></div><div>2dehands<small>BE</small></div>
-        <div>Kleinanzeigen<small>DE</small></div><div>Willhaben<small>AT</small></div>
-        <div>Tutti.ch<small>CH</small></div><div>Anibis.ch<small>CH</small></div>
-        <div>Bazoš<small>CZ · SK</small></div><div>Sbazar<small>CZ</small></div>
-        <div>Wallapop<small>ES</small></div><div>Leboncoin<small>FR</small></div>
-        <div>SS.lv<small>LV</small></div><div>Vinted<small>EU · UK</small></div>
-        <div class="more">{{v_more}}</div>
+    <div class="visual">
+      <div class="markets" role="list" aria-label="{{s2_title}}">
+        <div role="listitem">Marktplaats<small>NL</small></div><div role="listitem">2dehands<small>BE</small></div>
+        <div role="listitem">Kleinanzeigen<small>DE</small></div><div role="listitem">Willhaben<small>AT</small></div>
+        <div role="listitem">Tutti.ch<small>CH</small></div><div role="listitem">Anibis.ch<small>CH</small></div>
+        <div role="listitem">Bazoš<small>CZ · SK</small></div><div role="listitem">Sbazar<small>CZ</small></div>
+        <div role="listitem">Wallapop<small>ES</small></div><div role="listitem">Leboncoin<small>FR</small></div>
+        <div role="listitem">SS.lv<small>LV</small></div><div role="listitem">Vinted<small>EU · UK</small><em class="next">{{v_next}}</em></div>
+        <div class="more" role="listitem">{{v_more}}</div>
       </div>
     </div>
   </div>
@@ -132,7 +134,7 @@
       <div class="plan"><h3>{{p_trial}}</h3><div class="price">€ 0</div><p>{{p_trial_d}}</p></div>
       <div class="plan soon"><h3>{{p_soon}}</h3><div class="price">{{p_soon_price}}</div><p>{{p_soon_d}}</p></div>
     </div>
-    <div class="center plans-cta"><a class="btn btn-solid btn-big" href="{{store_url}}">{{hero_cta}}</a></div>
+    <div class="center plans-cta"><a class="btn btn-solid btn-big desk" href="{{store_url}}">{{hero_cta}}</a><button class="btn btn-solid btn-big phone copy-link" type="button" data-done="{{m_copied}}">{{m_copy}}</button></div>
     <p class="center muted small">{{prices_note}}</p>
   </div>
 </section>

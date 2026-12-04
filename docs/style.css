@@ -350,3 +350,15 @@ footer { border-top: 1px solid var(--line-soft); padding: 28px 0; font-size: 14p
   .pr-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .pr-tile { padding: 8px; }
 }
+
+/* Vinted on the home page until the store version has it ("next update"). */
+.markets div { flex-wrap: wrap; }
+.markets .next { flex-basis: 100%; font-style: normal; font-size: 12px; font-weight: 400; color: var(--muted); }
+/* Phones and tablets cannot install a Chrome extension: their button copies the link for a computer. */
+.phone { display: none; }
+.copied { flex-basis: 100%; margin: 0; font-size: 14px; }
+@media (hover: none) and (pointer: coarse) {
+  .desk { display: none; }
+  .btn.phone { display: inline-block; white-space: normal; }
+  span.phone { display: inline; }
+}

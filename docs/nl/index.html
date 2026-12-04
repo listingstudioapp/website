@@ -64,8 +64,10 @@
       <h1>Producten uit je webshop als kant-en-klare advertenties</h1>
       <p class="lead">Open een product in je webshop en kies een advertentiesite zoals Marktplaats of 2dehands. Listing Studio vult de advertentie voor je in: titel, prijs, beschrijving en foto's. Jij controleert en klikt op Plaatsen.</p>
       <div class="cta">
-        <a class="btn btn-solid btn-big" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">14 dagen gratis proberen</a>
-        <span class="muted">Geen creditcard nodig · werkt in Google Chrome</span>
+        <a class="btn btn-solid btn-big desk" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Toevoegen aan Chrome</a>
+        <span class="muted desk">14 dagen gratis · geen creditcard nodig</span>
+        <button class="btn btn-solid btn-big phone copy-link" type="button" data-done="Link gekopieerd. Open hem in Chrome op je computer om Listing Studio te installeren.">Kopieer de link voor je computer</button>
+        <span class="muted phone">Listing Studio werkt in Chrome op een computer. 14 dagen gratis · geen creditcard nodig</span>
       </div>
     </div>
     <div class="visual" aria-hidden="true">
@@ -101,15 +103,15 @@
       <p>Schrijf de advertentietekst één keer als sjabloon: in je eigen stijl, met maten en verzendvoorwaarden. Listing Studio vult de gegevens van elk product in en houdt de tekst binnen de grenzen van de site.</p>
     </div>
     <div class="visual">
-      <div class="card tpl" id="try-template" data-name="Ski-jas Summit" data-sizes="S/M/L/XL" data-price="€ 149" data-condition="Nieuw">
+      <div class="card tpl" id="try-template" data-title="Ski-jas Summit" data-sizes="S/M/L/XL" data-price="€ 149" data-condition="Nieuw">
         <div class="tpl-head"><span class="tag">Je sjabloon</span><button class="tpl-reset" type="button" hidden>Herstellen</button></div>
         <div class="code-edit">
           <pre class="code mirror" aria-hidden="true"></pre>
-          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="Sjabloontekst">{name} · maat {sizes}
-Nieuw, met label. Prijs {price}
+          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="Sjabloontekst">&#123;&#123;title&#125;&#125; · maat &#123;&#123;sizes&#125;&#125;
+Nieuw, met label. Prijs &#123;&#123;price&#125;&#125;
 Verzenden of ophalen.</textarea>
         </div>
-        <div class="chips"><span>Velden:</span><button type="button" data-field="name">{name}</button><button type="button" data-field="sizes">{sizes}</button><button type="button" data-field="price">{price}</button><button type="button" data-field="condition">{condition}</button></div>
+        <div class="chips"><span>Velden:</span><button type="button" data-field="title">&#123;&#123;title&#125;&#125;</button><button type="button" data-field="sizes">&#123;&#123;sizes&#125;&#125;</button><button type="button" data-field="price">&#123;&#123;price&#125;&#125;</button><button type="button" data-field="condition">&#123;&#123;condition&#125;&#125;</button></div>
         <div class="down" aria-hidden="true">↓</div>
         <div class="result" aria-live="polite"><em aria-hidden="true"></em><div><strong class="r-title">Ski-jas Summit · maat S/M/L/XL</strong><small class="r-body">Nieuw, met label. Prijs € 149. Verzenden of ophalen.</small></div></div>
         <p class="tpl-try">Probeer het: verander de tekst of voeg een veld toe.</p>
@@ -125,15 +127,15 @@ Verzenden of ophalen.</textarea>
       <h2>12 sites in 26 landen</h2>
       <p>Categorieën, keuzelijsten, formulieren met meerdere stappen en het uploaden van foto's zijn al bekend. Verandert een site zijn formulier, dan werken de regels zichzelf bij.</p>
     </div>
-    <div class="visual" aria-hidden="true">
-      <div class="markets">
-        <div>Marktplaats<small>NL</small></div><div>2dehands<small>BE</small></div>
-        <div>Kleinanzeigen<small>DE</small></div><div>Willhaben<small>AT</small></div>
-        <div>Tutti.ch<small>CH</small></div><div>Anibis.ch<small>CH</small></div>
-        <div>Bazoš<small>CZ · SK</small></div><div>Sbazar<small>CZ</small></div>
-        <div>Wallapop<small>ES</small></div><div>Leboncoin<small>FR</small></div>
-        <div>SS.lv<small>LV</small></div><div>Vinted<small>EU · UK</small></div>
-        <div class="more">Elke andere site: wijs de velden één keer aan</div>
+    <div class="visual">
+      <div class="markets" role="list" aria-label="12 sites in 26 landen">
+        <div role="listitem">Marktplaats<small>NL</small></div><div role="listitem">2dehands<small>BE</small></div>
+        <div role="listitem">Kleinanzeigen<small>DE</small></div><div role="listitem">Willhaben<small>AT</small></div>
+        <div role="listitem">Tutti.ch<small>CH</small></div><div role="listitem">Anibis.ch<small>CH</small></div>
+        <div role="listitem">Bazoš<small>CZ · SK</small></div><div role="listitem">Sbazar<small>CZ</small></div>
+        <div role="listitem">Wallapop<small>ES</small></div><div role="listitem">Leboncoin<small>FR</small></div>
+        <div role="listitem">SS.lv<small>LV</small></div><div role="listitem">Vinted<small>EU · UK</small><em class="next">in de volgende update</em></div>
+        <div class="more" role="listitem">Elke andere site: wijs de velden één keer aan</div>
       </div>
     </div>
   </div>
@@ -178,7 +180,7 @@ Verzenden of ophalen.</textarea>
       <div class="plan"><h3>Gratis proefperiode</h3><div class="price">€ 0</div><p>14 dagen, alle functies, tot 10 leden.</p></div>
       <div class="plan soon"><h3>Abonnementen voor teams</h3><div class="price">Binnenkort</div><p>Prijzen en betaalmethoden zijn in ontwikkeling.</p></div>
     </div>
-    <div class="center plans-cta"><a class="btn btn-solid btn-big" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">14 dagen gratis proberen</a></div>
+    <div class="center plans-cta"><a class="btn btn-solid btn-big desk" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Toevoegen aan Chrome</a><button class="btn btn-solid btn-big phone copy-link" type="button" data-done="Link gekopieerd. Open hem in Chrome op je computer om Listing Studio te installeren.">Kopieer de link voor je computer</button></div>
     <p class="center muted small">Er wordt nu niets in rekening gebracht. De prijzen verschijnen hier voordat een betaald abonnement ingaat.</p>
   </div>
 </section>

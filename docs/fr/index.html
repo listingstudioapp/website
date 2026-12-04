@@ -64,8 +64,10 @@
       <h1>Les produits de votre boutique en petites annonces</h1>
       <p class="lead">Ouvrez un produit dans votre boutique en ligne et choisissez un site comme Leboncoin ou Anibis. Listing Studio remplit l’annonce pour vous : titre, prix, description et photos. Vous vérifiez et cliquez sur Publier.</p>
       <div class="cta">
-        <a class="btn btn-solid btn-big" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Essai gratuit de 14 jours</a>
-        <span class="muted">Sans carte bancaire · fonctionne dans Google Chrome</span>
+        <a class="btn btn-solid btn-big desk" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Ajouter à Chrome</a>
+        <span class="muted desk">14 jours gratuits · sans carte bancaire</span>
+        <button class="btn btn-solid btn-big phone copy-link" type="button" data-done="Lien copié. Ouvrez-le dans Chrome sur votre ordinateur pour installer Listing Studio.">Copier le lien pour votre ordinateur</button>
+        <span class="muted phone">Listing Studio fonctionne dans Chrome sur ordinateur. 14 jours gratuits · sans carte bancaire</span>
       </div>
     </div>
     <div class="visual" aria-hidden="true">
@@ -101,15 +103,15 @@
       <p>Écrivez le texte de l'annonce une fois, comme modèle : à votre façon, avec les tailles et les conditions d'envoi. Listing Studio y place les données de chaque produit et respecte les limites du site.</p>
     </div>
     <div class="visual">
-      <div class="card tpl" id="try-template" data-name="Veste de ski Summit" data-sizes="S/M/L/XL" data-price="149 €" data-condition="Neuf">
+      <div class="card tpl" id="try-template" data-title="Veste de ski Summit" data-sizes="S/M/L/XL" data-price="149 €" data-condition="Neuf">
         <div class="tpl-head"><span class="tag">Votre modèle</span><button class="tpl-reset" type="button" hidden>Réinitialiser</button></div>
         <div class="code-edit">
           <pre class="code mirror" aria-hidden="true"></pre>
-          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="Texte du modèle">{name} · taille {sizes}
-Neuve, avec étiquette. Prix {price}
+          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="Texte du modèle">&#123;&#123;title&#125;&#125; · taille &#123;&#123;sizes&#125;&#125;
+Neuve, avec étiquette. Prix &#123;&#123;price&#125;&#125;
 Envoi ou remise en main propre.</textarea>
         </div>
-        <div class="chips"><span>Champs :</span><button type="button" data-field="name">{name}</button><button type="button" data-field="sizes">{sizes}</button><button type="button" data-field="price">{price}</button><button type="button" data-field="condition">{condition}</button></div>
+        <div class="chips"><span>Champs :</span><button type="button" data-field="title">&#123;&#123;title&#125;&#125;</button><button type="button" data-field="sizes">&#123;&#123;sizes&#125;&#125;</button><button type="button" data-field="price">&#123;&#123;price&#125;&#125;</button><button type="button" data-field="condition">&#123;&#123;condition&#125;&#125;</button></div>
         <div class="down" aria-hidden="true">↓</div>
         <div class="result" aria-live="polite"><em aria-hidden="true"></em><div><strong class="r-title">Veste de ski Summit · taille S/M/L/XL</strong><small class="r-body">Neuve, avec étiquette. Prix 149 €. Envoi ou remise en main propre.</small></div></div>
         <p class="tpl-try">Essayez : modifiez le texte ou ajoutez un champ.</p>
@@ -125,15 +127,15 @@ Envoi ou remise en main propre.</textarea>
       <h2>12 sites dans 26 pays</h2>
       <p>Catégories, listes déroulantes, formulaires en plusieurs étapes et envoi de photos sont déjà connus. Quand un site change son formulaire, les règles se mettent à jour toutes seules.</p>
     </div>
-    <div class="visual" aria-hidden="true">
-      <div class="markets">
-        <div>Marktplaats<small>NL</small></div><div>2dehands<small>BE</small></div>
-        <div>Kleinanzeigen<small>DE</small></div><div>Willhaben<small>AT</small></div>
-        <div>Tutti.ch<small>CH</small></div><div>Anibis.ch<small>CH</small></div>
-        <div>Bazoš<small>CZ · SK</small></div><div>Sbazar<small>CZ</small></div>
-        <div>Wallapop<small>ES</small></div><div>Leboncoin<small>FR</small></div>
-        <div>SS.lv<small>LV</small></div><div>Vinted<small>EU · UK</small></div>
-        <div class="more">Tout autre site : montrez les champs une fois</div>
+    <div class="visual">
+      <div class="markets" role="list" aria-label="12 sites dans 26 pays">
+        <div role="listitem">Marktplaats<small>NL</small></div><div role="listitem">2dehands<small>BE</small></div>
+        <div role="listitem">Kleinanzeigen<small>DE</small></div><div role="listitem">Willhaben<small>AT</small></div>
+        <div role="listitem">Tutti.ch<small>CH</small></div><div role="listitem">Anibis.ch<small>CH</small></div>
+        <div role="listitem">Bazoš<small>CZ · SK</small></div><div role="listitem">Sbazar<small>CZ</small></div>
+        <div role="listitem">Wallapop<small>ES</small></div><div role="listitem">Leboncoin<small>FR</small></div>
+        <div role="listitem">SS.lv<small>LV</small></div><div role="listitem">Vinted<small>EU · UK</small><em class="next">dans la prochaine mise à jour</em></div>
+        <div class="more" role="listitem">Tout autre site : montrez les champs une fois</div>
       </div>
     </div>
   </div>
@@ -178,7 +180,7 @@ Envoi ou remise en main propre.</textarea>
       <div class="plan"><h3>Essai gratuit</h3><div class="price">€ 0</div><p>14 jours, toutes les fonctions, jusqu'à 10 membres.</p></div>
       <div class="plan soon"><h3>Formules pour les équipes</h3><div class="price">Bientôt</div><p>Les prix et les moyens de paiement sont en préparation.</p></div>
     </div>
-    <div class="center plans-cta"><a class="btn btn-solid btn-big" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Essai gratuit de 14 jours</a></div>
+    <div class="center plans-cta"><a class="btn btn-solid btn-big desk" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Ajouter à Chrome</a><button class="btn btn-solid btn-big phone copy-link" type="button" data-done="Lien copié. Ouvrez-le dans Chrome sur votre ordinateur pour installer Listing Studio.">Copier le lien pour votre ordinateur</button></div>
     <p class="center muted small">Rien n’est facturé pour le moment. Les prix apparaîtront ici avant le début de toute formule payante.</p>
   </div>
 </section>

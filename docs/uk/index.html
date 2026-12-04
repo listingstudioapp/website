@@ -64,8 +64,10 @@
       <h1>Готові оголошення з товарів вашого магазину</h1>
       <p class="lead">Відкрийте товар у своєму інтернет-магазині та виберіть сайт оголошень, наприклад Marktplaats або Kleinanzeigen. Listing Studio сам заповнить оголошення: заголовок, ціну, опис і фото. Ви перевіряєте й натискаєте «Опублікувати».</p>
       <div class="cta">
-        <a class="btn btn-solid btn-big" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">14 днів безкоштовно</a>
-        <span class="muted">Картка не потрібна · працює в Google Chrome</span>
+        <a class="btn btn-solid btn-big desk" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Встановити в Chrome</a>
+        <span class="muted desk">14 днів безкоштовно · картка не потрібна</span>
+        <button class="btn btn-solid btn-big phone copy-link" type="button" data-done="Посилання скопійовано. Відкрийте його в Chrome на комп'ютері, щоб встановити Listing Studio.">Скопіювати посилання для комп'ютера</button>
+        <span class="muted phone">Listing Studio працює в Chrome на комп'ютері. 14 днів безкоштовно · картка не потрібна</span>
       </div>
     </div>
     <div class="visual" aria-hidden="true">
@@ -101,15 +103,15 @@
       <p>Напишіть текст оголошення один раз як шаблон: у своєму стилі, з розмірами й умовами доставки. Listing Studio підставить дані кожного товару й укладе текст в обмеження сайту.</p>
     </div>
     <div class="visual">
-      <div class="card tpl" id="try-template" data-name="Гірськолижна куртка Summit" data-sizes="S/M/L/XL" data-price="€ 149" data-condition="Новий">
+      <div class="card tpl" id="try-template" data-title="Гірськолижна куртка Summit" data-sizes="S/M/L/XL" data-price="€ 149" data-condition="Новий">
         <div class="tpl-head"><span class="tag">Ваш шаблон</span><button class="tpl-reset" type="button" hidden>Скинути</button></div>
         <div class="code-edit">
           <pre class="code mirror" aria-hidden="true"></pre>
-          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="Текст шаблону">{name} · розмір {sizes}
-Нова, з бирками. Ціна {price}
+          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="Текст шаблону">&#123;&#123;title&#125;&#125; · розмір &#123;&#123;sizes&#125;&#125;
+Нова, з бирками. Ціна &#123;&#123;price&#125;&#125;
 Доставка або самовивіз.</textarea>
         </div>
-        <div class="chips"><span>Поля:</span><button type="button" data-field="name">{name}</button><button type="button" data-field="sizes">{sizes}</button><button type="button" data-field="price">{price}</button><button type="button" data-field="condition">{condition}</button></div>
+        <div class="chips"><span>Поля:</span><button type="button" data-field="title">&#123;&#123;title&#125;&#125;</button><button type="button" data-field="sizes">&#123;&#123;sizes&#125;&#125;</button><button type="button" data-field="price">&#123;&#123;price&#125;&#125;</button><button type="button" data-field="condition">&#123;&#123;condition&#125;&#125;</button></div>
         <div class="down" aria-hidden="true">↓</div>
         <div class="result" aria-live="polite"><em aria-hidden="true"></em><div><strong class="r-title">Гірськолижна куртка Summit · розмір S/M/L/XL</strong><small class="r-body">Нова, з бирками. Ціна € 149. Доставка або самовивіз.</small></div></div>
         <p class="tpl-try">Спробуйте: змініть текст або додайте поле.</p>
@@ -125,15 +127,15 @@
       <h2>12 сайтів у 26 країнах</h2>
       <p>Категорії, випадні списки, форми з кількох кроків і завантаження фото вже знайомі. Коли сайт змінює форму, правила оновлюються самі.</p>
     </div>
-    <div class="visual" aria-hidden="true">
-      <div class="markets">
-        <div>Marktplaats<small>NL</small></div><div>2dehands<small>BE</small></div>
-        <div>Kleinanzeigen<small>DE</small></div><div>Willhaben<small>AT</small></div>
-        <div>Tutti.ch<small>CH</small></div><div>Anibis.ch<small>CH</small></div>
-        <div>Bazoš<small>CZ · SK</small></div><div>Sbazar<small>CZ</small></div>
-        <div>Wallapop<small>ES</small></div><div>Leboncoin<small>FR</small></div>
-        <div>SS.lv<small>LV</small></div><div>Vinted<small>EU · UK</small></div>
-        <div class="more">Будь-який інший сайт: покажіть поля один раз</div>
+    <div class="visual">
+      <div class="markets" role="list" aria-label="12 сайтів у 26 країнах">
+        <div role="listitem">Marktplaats<small>NL</small></div><div role="listitem">2dehands<small>BE</small></div>
+        <div role="listitem">Kleinanzeigen<small>DE</small></div><div role="listitem">Willhaben<small>AT</small></div>
+        <div role="listitem">Tutti.ch<small>CH</small></div><div role="listitem">Anibis.ch<small>CH</small></div>
+        <div role="listitem">Bazoš<small>CZ · SK</small></div><div role="listitem">Sbazar<small>CZ</small></div>
+        <div role="listitem">Wallapop<small>ES</small></div><div role="listitem">Leboncoin<small>FR</small></div>
+        <div role="listitem">SS.lv<small>LV</small></div><div role="listitem">Vinted<small>EU · UK</small><em class="next">у наступному оновленні</em></div>
+        <div class="more" role="listitem">Будь-який інший сайт: покажіть поля один раз</div>
       </div>
     </div>
   </div>
@@ -178,7 +180,7 @@
       <div class="plan"><h3>Пробний період</h3><div class="price">€ 0</div><p>14 днів, усі можливості, до 10 учасників.</p></div>
       <div class="plan soon"><h3>Тарифи для команд</h3><div class="price">Незабаром</div><p>Ціни та способи оплати зараз у розробці.</p></div>
     </div>
-    <div class="center plans-cta"><a class="btn btn-solid btn-big" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">14 днів безкоштовно</a></div>
+    <div class="center plans-cta"><a class="btn btn-solid btn-big desk" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Встановити в Chrome</a><button class="btn btn-solid btn-big phone copy-link" type="button" data-done="Посилання скопійовано. Відкрийте його в Chrome на комп'ютері, щоб встановити Listing Studio.">Скопіювати посилання для комп'ютера</button></div>
     <p class="center muted small">Зараз нічого не списується. Ціни з'являться тут до того, як почне діяти будь-який платний тариф.</p>
   </div>
 </section>

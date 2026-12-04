@@ -17,8 +17,12 @@
 
   "hero_title": "Produkty z Twojego sklepu jako gotowe ogłoszenia",
   "hero_text": "Otwórz produkt w swoim sklepie internetowym i wybierz serwis ogłoszeniowy, np. Kleinanzeigen albo Marktplaats. Listing Studio wypełni ogłoszenie za Ciebie: tytuł, cenę, opis i zdjęcia. Ty sprawdzasz i klikasz Opublikuj.",
-  "hero_cta": "Wypróbuj 14 dni za darmo",
-  "hero_note": "Bez karty płatniczej · działa w Google Chrome",
+  "hero_cta": "Dodaj do Chrome",
+  "hero_note": "14 dni za darmo · bez karty płatniczej",
+  "v_next": "w następnej aktualizacji",
+  "m_note": "Listing Studio działa w Chrome na komputerze.",
+  "m_copied": "Link skopiowany. Otwórz go w Chrome na komputerze, aby zainstalować Listing Studio.",
+  "m_copy": "Skopiuj link na komputer",
 
   "v_shop": "Twój sklep",
   "v_market": "Serwis · nowe ogłoszenie",
@@ -336,5 +340,6 @@
   "pr_count": "Karty produktów: {cards} z {max}",
   "pr_full": "Twój zespół ma już maksymalną liczbę kart produktów: {max}. Usuń jedną, aby dodać nową.",
   "pr_err_room": "Teraz nie ma miejsca na kolejne zdjęcia. Napisz, proszę, na support@listing-studio.app.",
+  "pr_err_conflict": "Współpracownik zapisał tę kartę, gdy ją edytowałeś, i zmienił: {fields}. Twoje zmiany są nadal w formularzu: kliknij „Zapisz”, aby zachować swoje, albo „Anuluj”, aby zobaczyć wersję współpracownika.",
   "acc_products": "Karty produktów"
 }

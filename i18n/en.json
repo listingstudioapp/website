@@ -17,8 +17,12 @@
 
   "hero_title": "Turn your shop's products into classified ads",
   "hero_text": "Open a product in your online shop and choose a site such as Marktplaats or Kleinanzeigen. Listing Studio fills in the ad for you: title, price, description and photos. You check it and press Publish.",
-  "hero_cta": "Try 14 days free",
-  "hero_note": "No card needed · works in Google Chrome",
+  "hero_cta": "Add to Chrome",
+  "hero_note": "14 days free · no card needed",
+  "v_next": "next update",
+  "m_note": "Listing Studio works in Chrome on a computer.",
+  "m_copied": "Link copied. Open it in Chrome on your computer to install Listing Studio.",
+  "m_copy": "Copy the link for your computer",
 
   "v_shop": "Your shop",
   "v_market": "Marketplace · new ad",
@@ -336,5 +340,6 @@
   "pr_count": "{cards} of {max} product cards",
   "pr_full": "Your team has {max} product cards, the most for now. Delete one to add another.",
   "pr_err_room": "There is no room for more photos right now. Please write to support@listing-studio.app.",
+  "pr_err_conflict": "A colleague saved this card while you were editing it and changed: {fields}. Your entries are still in the form: press Save to keep yours, or Cancel to see the colleague's version.",
   "acc_products": "Product cards"
 }

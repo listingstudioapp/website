@@ -17,8 +17,12 @@
 
   "hero_title": "Producten uit je webshop als kant-en-klare advertenties",
   "hero_text": "Open een product in je webshop en kies een advertentiesite zoals Marktplaats of 2dehands. Listing Studio vult de advertentie voor je in: titel, prijs, beschrijving en foto's. Jij controleert en klikt op Plaatsen.",
-  "hero_cta": "14 dagen gratis proberen",
-  "hero_note": "Geen creditcard nodig · werkt in Google Chrome",
+  "hero_cta": "Toevoegen aan Chrome",
+  "hero_note": "14 dagen gratis · geen creditcard nodig",
+  "v_next": "in de volgende update",
+  "m_note": "Listing Studio werkt in Chrome op een computer.",
+  "m_copied": "Link gekopieerd. Open hem in Chrome op je computer om Listing Studio te installeren.",
+  "m_copy": "Kopieer de link voor je computer",
 
   "v_shop": "Je webshop",
   "v_market": "Advertentiesite · nieuwe advertentie",
@@ -336,5 +340,6 @@
   "pr_count": "{cards} van {max} productkaarten",
   "pr_full": "Je team heeft {max} productkaarten, voorlopig het maximum. Verwijder er een om een nieuwe toe te voegen.",
   "pr_err_room": "Er is nu geen ruimte voor meer foto's. Schrijf ons op support@listing-studio.app.",
+  "pr_err_conflict": "Een collega heeft deze kaart opgeslagen terwijl je hem bewerkte en heeft gewijzigd: {fields}. Je invoer staat nog in het formulier: klik op „Opslaan” om de jouwe te houden, of op „Annuleren” om de versie van je collega te zien.",
   "acc_products": "Productkaarten"
 }

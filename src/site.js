@@ -51,8 +51,9 @@
     var body = tpl.querySelector(".r-body");
     var reset = tpl.querySelector(".tpl-reset");
     var initial = area.value;
-    var values = { name: tpl.dataset.name, sizes: tpl.dataset.sizes, price: tpl.dataset.price, condition: tpl.dataset.condition };
-    var field = /\{([a-z]+)\}/g;
+    // The same syntax as the extension's templates ({{title}}), so the example can be copied there.
+    var values = { title: tpl.dataset.title, sizes: tpl.dataset.sizes, price: tpl.dataset.price, condition: tpl.dataset.condition };
+    var field = /\{\{([a-z]+)\}\}/g;
     var known = function (name) { return Object.prototype.hasOwnProperty.call(values, name); };
     var draw = function () {
       mirror.textContent = "";
@@ -80,7 +81,7 @@
     tpl.querySelectorAll(".chips button").forEach(function (button) {
       button.addEventListener("click", function () {
         area.focus();
-        area.setRangeText("{" + button.dataset.field + "}", area.selectionStart, area.selectionEnd, "end");
+        area.setRangeText("{{" + button.dataset.field + "}}", area.selectionStart, area.selectionEnd, "end");
         draw();
       });
     });
@@ -89,6 +90,30 @@
     draw();
   }
 
+  // On a phone the extension cannot be installed: the button copies this page's link for a computer
+  // (or opens the phone's share sheet when copying is not allowed, or else shows the link itself).
+  document.querySelectorAll(".copy-link").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var url = location.origin + location.pathname;
+      var say = function (text) {
+        var note = button.parentNode.querySelector(".copied");
+        if (!note) {
+          note = document.createElement("p");
+          note.className = "copied muted";
+          note.setAttribute("role", "status");
+          button.parentNode.appendChild(note);
+        }
+        note.textContent = text;
+      };
+      var share = function () {
+        if (navigator.share) navigator.share({ url: url }).catch(function () { say(url); });
+        else say(url);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { say(button.dataset.done || ""); }, share);
+      else share();
+    });
+  });
+
   var languages = ["en", "ru", "uk", "de", "cs", "pl", "nl", "sk", "fr", "es"];
   var page = document.body.dataset.lang;
   var chosen = null;
@@ -96,6 +121,8 @@
   document.querySelectorAll(".lang-menu a").forEach(function (link) {
     link.addEventListener("click", function () {
       try { localStorage.setItem("lang", link.getAttribute("hreflang")); } catch (e) {}
+      // The address's query goes along: a link to one product card (?id=…) stays on that card.
+      if (location.search) link.href = link.href.split(/[?#]/)[0] + location.search;
     });
   });
   if (page === "en" && !chosen) {
@@ -104,8 +131,8 @@
       if (wanted[i] === "en") break;
       if (languages.indexOf(wanted[i]) > 0) {
         try { localStorage.setItem("lang", wanted[i]); } catch (e) {}
-        // The #fragment goes along: a sign-in link from the email carries the sign-in there.
-        location.replace(document.body.dataset.root + wanted[i] + "/" + (document.body.dataset.page || "") + location.hash);
+        // The query and #fragment go along: a link to one product card (?id=…) and a sign-in link from the email.
+        location.replace(document.body.dataset.root + wanted[i] + "/" + (document.body.dataset.page || "") + location.search + location.hash);
         return;
       }
     }

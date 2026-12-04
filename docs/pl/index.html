@@ -64,8 +64,10 @@
       <h1>Produkty z Twojego sklepu jako gotowe ogłoszenia</h1>
       <p class="lead">Otwórz produkt w swoim sklepie internetowym i wybierz serwis ogłoszeniowy, np. Kleinanzeigen albo Marktplaats. Listing Studio wypełni ogłoszenie za Ciebie: tytuł, cenę, opis i zdjęcia. Ty sprawdzasz i klikasz Opublikuj.</p>
       <div class="cta">
-        <a class="btn btn-solid btn-big" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Wypróbuj 14 dni za darmo</a>
-        <span class="muted">Bez karty płatniczej · działa w Google Chrome</span>
+        <a class="btn btn-solid btn-big desk" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Dodaj do Chrome</a>
+        <span class="muted desk">14 dni za darmo · bez karty płatniczej</span>
+        <button class="btn btn-solid btn-big phone copy-link" type="button" data-done="Link skopiowany. Otwórz go w Chrome na komputerze, aby zainstalować Listing Studio.">Skopiuj link na komputer</button>
+        <span class="muted phone">Listing Studio działa w Chrome na komputerze. 14 dni za darmo · bez karty płatniczej</span>
       </div>
     </div>
     <div class="visual" aria-hidden="true">
@@ -101,15 +103,15 @@
       <p>Napisz tekst ogłoszenia raz jako szablon: swoim stylem, z rozmiarami i warunkami wysyłki. Listing Studio wstawi dane każdego produktu i zmieści tekst w limitach serwisu.</p>
     </div>
     <div class="visual">
-      <div class="card tpl" id="try-template" data-name="Kurtka narciarska Summit" data-sizes="S/M/L/XL" data-price="€ 149" data-condition="Nowy">
+      <div class="card tpl" id="try-template" data-title="Kurtka narciarska Summit" data-sizes="S/M/L/XL" data-price="€ 149" data-condition="Nowy">
         <div class="tpl-head"><span class="tag">Twój szablon</span><button class="tpl-reset" type="button" hidden>Przywróć</button></div>
         <div class="code-edit">
           <pre class="code mirror" aria-hidden="true"></pre>
-          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="Tekst szablonu">{name} · rozmiar {sizes}
-Nowa, z metką. Cena {price}
+          <textarea class="code" rows="3" spellcheck="false" autocomplete="off" aria-label="Tekst szablonu">&#123;&#123;title&#125;&#125; · rozmiar &#123;&#123;sizes&#125;&#125;
+Nowa, z metką. Cena &#123;&#123;price&#125;&#125;
 Wysyłka lub odbiór osobisty.</textarea>
         </div>
-        <div class="chips"><span>Pola:</span><button type="button" data-field="name">{name}</button><button type="button" data-field="sizes">{sizes}</button><button type="button" data-field="price">{price}</button><button type="button" data-field="condition">{condition}</button></div>
+        <div class="chips"><span>Pola:</span><button type="button" data-field="title">&#123;&#123;title&#125;&#125;</button><button type="button" data-field="sizes">&#123;&#123;sizes&#125;&#125;</button><button type="button" data-field="price">&#123;&#123;price&#125;&#125;</button><button type="button" data-field="condition">&#123;&#123;condition&#125;&#125;</button></div>
         <div class="down" aria-hidden="true">↓</div>
         <div class="result" aria-live="polite"><em aria-hidden="true"></em><div><strong class="r-title">Kurtka narciarska Summit · rozmiar S/M/L/XL</strong><small class="r-body">Nowa, z metką. Cena € 149. Wysyłka lub odbiór osobisty.</small></div></div>
         <p class="tpl-try">Wypróbuj: zmień tekst albo dodaj pole.</p>
@@ -125,15 +127,15 @@ Wysyłka lub odbiór osobisty.</textarea>
       <h2>12 serwisów w 26 krajach</h2>
       <p>Kategorie, listy rozwijane, formularze wieloetapowe i dodawanie zdjęć są już znane. Gdy serwis zmieni formularz, reguły aktualizują się same.</p>
     </div>
-    <div class="visual" aria-hidden="true">
-      <div class="markets">
-        <div>Marktplaats<small>NL</small></div><div>2dehands<small>BE</small></div>
-        <div>Kleinanzeigen<small>DE</small></div><div>Willhaben<small>AT</small></div>
-        <div>Tutti.ch<small>CH</small></div><div>Anibis.ch<small>CH</small></div>
-        <div>Bazoš<small>CZ · SK</small></div><div>Sbazar<small>CZ</small></div>
-        <div>Wallapop<small>ES</small></div><div>Leboncoin<small>FR</small></div>
-        <div>SS.lv<small>LV</small></div><div>Vinted<small>EU · UK</small></div>
-        <div class="more">Każda inna strona: pokaż pola raz</div>
+    <div class="visual">
+      <div class="markets" role="list" aria-label="12 serwisów w 26 krajach">
+        <div role="listitem">Marktplaats<small>NL</small></div><div role="listitem">2dehands<small>BE</small></div>
+        <div role="listitem">Kleinanzeigen<small>DE</small></div><div role="listitem">Willhaben<small>AT</small></div>
+        <div role="listitem">Tutti.ch<small>CH</small></div><div role="listitem">Anibis.ch<small>CH</small></div>
+        <div role="listitem">Bazoš<small>CZ · SK</small></div><div role="listitem">Sbazar<small>CZ</small></div>
+        <div role="listitem">Wallapop<small>ES</small></div><div role="listitem">Leboncoin<small>FR</small></div>
+        <div role="listitem">SS.lv<small>LV</small></div><div role="listitem">Vinted<small>EU · UK</small><em class="next">w następnej aktualizacji</em></div>
+        <div class="more" role="listitem">Każda inna strona: pokaż pola raz</div>
       </div>
     </div>
   </div>
@@ -178,7 +180,7 @@ Wysyłka lub odbiór osobisty.</textarea>
       <div class="plan"><h3>Okres próbny</h3><div class="price">€ 0</div><p>14 dni, wszystkie funkcje, do 10 osób.</p></div>
       <div class="plan soon"><h3>Plany dla zespołów</h3><div class="price">Wkrótce</div><p>Ceny i metody płatności są w przygotowaniu.</p></div>
     </div>
-    <div class="center plans-cta"><a class="btn btn-solid btn-big" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Wypróbuj 14 dni za darmo</a></div>
+    <div class="center plans-cta"><a class="btn btn-solid btn-big desk" href="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">Dodaj do Chrome</a><button class="btn btn-solid btn-big phone copy-link" type="button" data-done="Link skopiowany. Otwórz go w Chrome na komputerze, aby zainstalować Listing Studio.">Skopiuj link na komputer</button></div>
     <p class="center muted small">Teraz nic nie jest pobierane. Ceny pojawią się tutaj, zanim zacznie obowiązywać jakikolwiek płatny plan.</p>
   </div>
 </section>
