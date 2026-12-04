@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+{{> head}}
+<title>{{rf_title}} · Listing Studio</title>
+<meta property="og:title" content="{{rf_title}} · Listing Studio">
+<meta property="og:description" content="{{rf_intro}}">
+<meta name="description" content="{{rf_intro}}">
+</head>
+<body data-lang="{{lang}}" data-root="{{root}}" data-page="{{page}}">
+{{> header}}
+
+<main class="doc">
+  <div class="wrap narrow-doc">
+    <h1>{{rf_title}}</h1>
+    <p class="muted small">{{rf_updated}} · {{doc_lang_note}}</p>
+    <p>{{rf_intro}}</p>
+
+    <h2>{{rf_30_h}}</h2>
+    <p>{{rf_30_p}}</p>
+
+    <h2>{{rf_how_h}}</h2>
+    <p>{{rf_how_p}}</p>
+
+    <h2>{{rf_cancel_h}}</h2>
+    <p>{{rf_cancel_p}}</p>
+
+    <h2>{{rf_after_h}}</h2>
+    <p>{{rf_after_p}}</p>
+
+    <p>{{rf_paddle_p}}</p>
+
+    <h2>{{tm_contact_h}}</h2>
+    <p><a href="mailto:support@listing-studio.app">support@listing-studio.app</a> · <a href="{{root}}{{langpath}}terms/">{{tm_title}}</a></p>
+  </div>
+</main>
+
+{{> footer}}
+</body>
+</html>

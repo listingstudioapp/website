@@ -130,12 +130,15 @@
   <div class="wrap">
     <h2 class="center">{{prices_title}}</h2>
     <p class="center muted">{{prices_text}}</p>
-    <div class="plans two">
+    <!-- The same prices as the plans table (monthly_eur) and the Paddle catalog: change all three together. -->
+    <div class="plans">
       <div class="plan"><h3>{{p_trial}}</h3><div class="price">€ 0</div><p>{{p_trial_d}}</p></div>
-      <div class="plan soon"><h3>{{p_soon}}</h3><div class="price">{{p_soon_price}}</div><p>{{p_soon_d}}</p></div>
+      <div class="plan"><h3>{{p_5}}</h3><div class="price">€ 10<small>{{per_month}}</small></div><p>{{p_5_d}}</p></div>
+      <div class="plan"><h3>{{p_10}}</h3><div class="price">€ 15<small>{{per_month}}</small></div><p>{{p_10_d}}</p></div>
+      <div class="plan"><h3>{{p_more}}</h3><div class="price">€ 20<small>{{per_month}}</small></div><p>{{p_more_d}}</p></div>
     </div>
     <div class="center plans-cta"><a class="btn btn-solid btn-big desk" href="{{store_url}}">{{hero_cta}}</a><button class="btn btn-solid btn-big phone copy-link" type="button" data-done="{{m_copied}}">{{m_copy}}</button></div>
-    <p class="center muted small">{{prices_note}}</p>
+    <p class="center muted small">{{prices_note}} <a href="{{root}}{{langpath}}refunds/">{{f_refunds}}</a></p>
   </div>
 </section>
 </main>

@@ -38,6 +38,9 @@ if ($clientToken -like "test_*") { $paddlePortal = "https://sandbox-customer-por
 if ($clientToken -and $clientToken -notmatch "^(test|live)_[A-Za-z0-9]{10,80}$") { throw "The Paddle token looks wrong." }
 if ($paddlePortal -and $paddlePortal -notmatch "^https://[a-z0-9.-]*paddle\.com/[A-Za-z0-9_/-]{1,120}$") { throw "The Paddle portal link looks wrong." }
 $paddleEnv = if ($clientToken -like "live_*") { "production" } else { "sandbox" }
+# The seller named in the Terms (Paddle's review asks for it): the sole proprietor's legal name, in
+# Latin letters as registered (FOP). Empty until the FOP exists; the build then warns.
+$sellerName = ""
 
 function Read-Texts([string]$lang) {
   $data = [System.IO.File]::ReadAllText((Join-Path $root "i18n/$lang.json"), $utf8) | ConvertFrom-Json
@@ -98,6 +101,7 @@ foreach ($template in Get-ChildItem $srcRoot -Filter *.html -Recurse | Where-Obj
       alternates = $alternates; langmenu = $menu; store_url = $storeUrl
       supabase_url = $supabaseUrl; supabase_key = $supabaseKey; stats_token = $statsToken
       paddle_env = $paddleEnv; paddle_token = $clientToken; paddle_portal = $paddlePortal
+      seller_name = $(if ($sellerName) { ConvertTo-Html $sellerName } else { "[seller name]" })
     }
     $result = [regex]::Replace($html, "\{\{([a-z0-9_]+)\}\}", {
       param($m)
@@ -125,4 +129,5 @@ foreach ($lang in $languages) {
   foreach ($key in $all[$lang].Keys) { if (-not $english.ContainsKey($key)) { $problems += "$lang/${key}: not in en.json" } }
 }
 $problems | Sort-Object -Unique | ForEach-Object { Write-Warning $_ }
+if (-not $sellerName) { Write-Warning 'The Terms show [seller name]: fill $sellerName in build.ps1 before publishing.' }
 Write-Output ("Built " + $languages.Count + " languages into " + $out)
