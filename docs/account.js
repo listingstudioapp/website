@@ -1,5 +1,8 @@
-/* The account page: sign-in with a code sent by email, then the team, its plan and its members.
- * Prices are not shown while they are being worked out (the plans table is not read).
+/* The account page: sign-in with a code sent by email, then the team, its plan and its members,
+ * and payment. Payment is Paddle's checkout (an overlay from cdn.paddle.com); it shows only when
+ * the build has a Paddle client-side token, and then only plans with a Paddle price. The team
+ * owner pays; Paddle reports the subscription to the server (server/functions/paddle-webhook),
+ * which sets the team's plan. Card numbers never reach this page or our server.
  *
  * It talks to the same Supabase project as the extension, with the public key only; row-level
  * security limits every answer to the person's own team. Only people who already have an
@@ -21,6 +24,12 @@
   var PENDING_KEY = "ls.pending.v1";
   var HOUR = 3600000;
   var EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@.]{2,63}$/;
+  var PADDLE_LINK = /^https:\/\/[a-z0-9.-]*paddle\.com\/\S{1,2000}$/;
+  var paddle = {
+    token: /^(test|live)_[A-Za-z0-9]{10,80}$/.test(main.dataset.paddleToken || "") ? main.dataset.paddleToken : "",
+    env: main.dataset.paddleEnv === "production" ? "production" : "sandbox",
+    portal: PADDLE_LINK.test(main.dataset.paddlePortal || "") ? main.dataset.paddlePortal : ""
+  };
 
   var texts = {};
   document.querySelectorAll("#texts [data-k]").forEach(function (el) { texts[el.dataset.k] = el.textContent; });
@@ -202,17 +211,22 @@
   function load() {
     return token().then(function (access) {
       var get = function (path) { return call(path, { token: access }); };
+      // Payment details are extra: without them the cabinet still shows.
+      var soft = function (promise) { return promise.catch(function () { return null; }); };
       return Promise.all([
         get("rest/v1/members?select=user_id,role,email,joined_at&order=joined_at"),
         get("rest/v1/teams?select=id,name,invite_code,plan,paid_until"),
         call("rest/v1/rpc/team_access", { method: "POST", body: {}, token: access }),
-        call("auth/v1/user", { token: access })
+        call("auth/v1/user", { token: access }),
+        paddle.token ? soft(call("rest/v1/rpc/team_billing", { method: "POST", body: {}, token: access })) : null,
+        paddle.token ? soft(get("rest/v1/plans?select=id,name,seats,monthly_eur,paddle_price&paddle_price=not.is.null&order=sort")) : null
       ]);
     }).then(function (answers) {
       var members = answers[0] || [], team = (answers[1] || [])[0], access = answers[2], user = answers[3] || {};
       var me = members.filter(function (m) { return m.user_id === user.id; })[0];
       if (!team || !me) { show("step-noteam"); return; }
       drawTeam(team, me, members, access || {});
+      drawPay(team, me, members, answers[4], answers[5]);
       show("step-team");
     }, function (error) {
       problem(error.message || t("err_server"));
@@ -254,6 +268,133 @@
       li.appendChild(role);
       list.appendChild(li);
     });
+  }
+
+  // ---------- 4. payment (Paddle) ----------
+  var paying = false;   // the subscription Paddle reported is on (active, trialing or past_due)
+  function drawPay(team, me, members, billing, plans) {
+    var on = !!paddle.token;
+    $("pay").hidden = !on;
+    $("pay-note").hidden = on;
+    if (!on) return;
+    $("pay-test").hidden = paddle.env !== "sandbox";
+    var owner = me.role === "owner";
+    var sub = billing && billing.subscription;
+    paying = !!(sub && ["active", "trialing", "past_due"].indexOf(sub.status) >= 0);
+    $("pay-member").hidden = owner;
+    $("pay-current").hidden = !(owner && sub);
+    $("pay-choose").hidden = !(owner && !paying);
+    if (owner && sub) drawSubscription(sub);
+    if (owner && !paying) drawPlans(team, members.length, Array.isArray(plans) ? plans : []);
+  }
+  function link(id, url) {
+    var ok = !!url && PADDLE_LINK.test(url);
+    $(id).hidden = !ok;
+    $(id).href = ok ? url : "#";
+  }
+  function drawSubscription(sub) {
+    var text, bad = false;
+    if (sub.status === "past_due") { text = t("pay_failed"); bad = true; }
+    else if (!paying) text = t("pay_ended");
+    else if (sub.cancel_at) text = t("pay_cancels", { date: date(sub.cancel_at) });
+    else text = t("pay_next", { date: date(sub.period_end) });
+    // A date that ends with a dot ("19 декабря 2026 г.") before the sentence's own dot.
+    $("pay-state").textContent = text.replace(/\.\.$/, ".");
+    $("pay-state").className = bad ? "bad-text" : "";
+    link("pay-card", paying && !sub.cancel_at && sub.card_url);
+    link("pay-cancel", paying && !sub.cancel_at && sub.cancel_url);
+    link("pay-portal", paddle.portal);
+  }
+  function money(value) {
+    var n = Number(value);
+    try { return n.toLocaleString(lang, { minimumFractionDigits: 0, maximumFractionDigits: 2 }); } catch (e) { return String(n); }
+  }
+  function drawPlans(team, count, plans) {
+    var list = $("pay-plans");
+    list.textContent = "";
+    plans.forEach(function (p) {
+      if (!p || !/^pri_[a-z0-9]{10,64}$/.test(p.paddle_price || "") || p.monthly_eur === null || isNaN(Number(p.monthly_eur))) return;
+      var fits = p.seats === null || p.seats === undefined || p.seats >= count;
+      var li = document.createElement("li");
+      var info = document.createElement("div");
+      var name = document.createElement("strong");
+      name.textContent = planName(p.id, p.name);
+      var price = document.createElement("span");
+      price.className = "muted";
+      price.textContent = t("pay_month", { price: money(p.monthly_eur) });
+      info.appendChild(name);
+      info.appendChild(document.createTextNode(" "));
+      info.appendChild(price);
+      if (!fits) {
+        var small = document.createElement("small");
+        small.className = "muted";
+        small.textContent = t("pay_small", { n: count, max: p.seats });
+        info.appendChild(small);
+      }
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn btn-solid";
+      button.textContent = t("pay_btn");
+      button.disabled = !fits;
+      button.addEventListener("click", function () { checkout(p.paddle_price, team.id); });
+      li.appendChild(info);
+      li.appendChild(button);
+      list.appendChild(li);
+    });
+  }
+
+  var paddleReady = null;
+  function loadPaddle() {
+    if (paddleReady) return paddleReady;
+    paddleReady = new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+      script.onload = function () {
+        try {
+          if (paddle.env === "sandbox") window.Paddle.Environment.set("sandbox");
+          window.Paddle.Initialize({ token: paddle.token, eventCallback: paddleEvent });
+          resolve(window.Paddle);
+        } catch (e) { reject(e); }
+      };
+      script.onerror = function () { reject(new Error("")); };
+      document.head.appendChild(script);
+    });
+    paddleReady.catch(function () { paddleReady = null; });
+    return paddleReady;
+  }
+  function dark() {
+    var theme = document.documentElement.dataset.theme;
+    if (theme) return theme === "dark";
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  // Languages Paddle's checkout surely has; for the others Paddle follows the browser.
+  var PADDLE_LOCALES = ["en", "de", "fr", "es", "nl", "pl", "ru"];
+  function checkout(price, teamId) {
+    problem("");
+    var session = read(SESSION_KEY) || {};
+    var settings = { displayMode: "overlay", theme: dark() ? "dark" : "light" };
+    if (PADDLE_LOCALES.indexOf(lang) >= 0) settings.locale = lang;
+    var options = { items: [{ priceId: price, quantity: 1 }], customData: { team_id: teamId }, settings: settings };
+    if (session.email && EMAIL.test(session.email)) options.customer = { email: session.email };
+    loadPaddle().then(function (P) { P.Checkout.open(options); }).catch(function () { problem(t("pay_err")); });
+  }
+  function paddleEvent(event) {
+    if (!event) return;
+    if (event.name === "checkout.error") problem(t("pay_err"));
+    if (event.name !== "checkout.completed") return;
+    $("pay-done").textContent = t("pay_done");
+    $("pay-done").hidden = false;
+    waitForPlan(15);
+  }
+  // Paddle tells the server a few seconds after the payment: look again until the plan is there.
+  function waitForPlan(tries) {
+    setTimeout(function () {
+      load().then(function () {
+        if (paying) { $("pay-done").hidden = true; return; }
+        if (tries > 1) waitForPlan(tries - 1);
+        else $("pay-done").textContent = t("pay_slow");
+      });
+    }, 4000);
   }
 
   $("signout").addEventListener("click", function () {

@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://uxztcprkgroaruyinere.supabase.co; base-uri 'none'; form-action 'none'">
+<!-- Paddle's checkout (payments): its script from cdn.paddle.com, the checkout in a frame of buy.paddle.com / sandbox-buy.paddle.com. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.paddle.com https://sandbox-cdn.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; img-src 'self' data: https://*.paddle.com; connect-src https://uxztcprkgroaruyinere.supabase.co https://*.paddle.com; frame-src https://*.paddle.com; worker-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
@@ -29,14 +30,14 @@
 <link rel="alternate" hreflang="es" href="https://listing-studio.app/es/account/">
 <link rel="alternate" hreflang="x-default" href="https://listing-studio.app/account/">
 <link rel="icon" href="../../icon-128.png">
-<link rel="stylesheet" href="../../style.css?v=d53de00bd6">
+<link rel="stylesheet" href="../../style.css?v=784cd9b720">
 <script src="../../theme.js?v=0576774910"></script>
 <meta name="ls-stats" content="42e2f99a7d22424eaf8072f43cd9884c">
 <script src="../../site.js?v=45fa9e4359" defer></script>
 <title>Connexion · Listing Studio</title>
 <meta property="og:title" content="Connexion · Listing Studio">
 <meta property="og:description" content="Une extension Chrome qui lit un produit de votre boutique en ligne et remplit le formulaire de nouvelle annonce sur les sites de petites annonces. Vous vérifiez l'annonce et la publiez.">
-<script src="../../account.js?v=3988ad7c57" defer></script>
+<script src="../../account.js?v=226bf79732" defer></script>
 </head>
 <body data-lang="fr" data-root="../../" data-page="account/">
 <header class="top">
@@ -59,7 +60,8 @@
   </div>
 </header>
 
-<main class="acc" id="account" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt" data-store="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">
+<main class="acc" id="account" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt" data-store="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk"
+  data-paddle-token="" data-paddle-env="sandbox" data-paddle-portal="">
   <div class="wrap narrow">
     <p class="acc-error" id="error" role="alert" hidden></p>
 
@@ -108,8 +110,22 @@
         <dt>Membres</dt><dd id="team-count"></dd>
       </dl>
       <p class="acc-warn" id="team-over" hidden>L’équipe compte plus de membres que sa formule ne le permet. Le remplissage des formulaires attend que le propriétaire retire quelqu’un ou que l’équipe passe à une formule plus grande.</p>
-      <p class="muted small">Les prix et les moyens de paiement sont en préparation. Si votre équipe a besoin de plus de temps, écrivez à support@listing-studio.app.</p>
+      <p class="muted small" id="pay-note">Les prix et les moyens de paiement sont en préparation. Si votre équipe a besoin de plus de temps, écrivez à support@listing-studio.app.</p>
       <p><a class="btn btn-solid" href="../../fr/products/">Fiches produits</a></p>
+      <div id="pay" hidden>
+        <h2>Paiement</h2>
+        <p class="acc-warn" id="pay-test" hidden>Mode test : payez avec la carte 4242 4242 4242 4242, une date future quelconque et un CVC quelconque. Aucun argent n’est prélevé.</p>
+        <p class="ok-text" id="pay-done" role="status" hidden></p>
+        <div id="pay-current" hidden>
+          <p id="pay-state"></p>
+          <p class="acc-links"><a class="btn" id="pay-card" href="#" target="_blank" rel="noopener" hidden>Changer de carte</a><a class="btn" id="pay-cancel" href="#" target="_blank" rel="noopener" hidden>Résilier l’abonnement</a><a class="btn" id="pay-portal" href="#" target="_blank" rel="noopener" hidden>Reçus et paiement</a></p>
+        </div>
+        <div id="pay-choose" hidden>
+          <p class="muted">Choisissez une formule pour toute l’équipe. Vous payez sur la page sécurisée de Paddle, notre revendeur : il gère la TVA et envoie les reçus. Résiliable à tout moment.</p>
+          <ul class="pay-plans" id="pay-plans"></ul>
+        </div>
+        <p class="muted" id="pay-member" hidden>Seul le propriétaire de l’équipe paie. La formule vaut pour toute l’équipe.</p>
+      </div>
       <div id="invite" hidden>
         <h2>Code d’invitation</h2>
         <p class="invite-code" id="invite-code"></p>
@@ -150,6 +166,16 @@
     <span data-k="err_noaccount">Aucun compte Listing Studio n’existe encore avec cette adresse. Les comptes se créent dans l’extension : installez-la et connectez-vous sur sa page Account.</span>
     <span data-k="err_signedout">Vous avez été déconnecté. Reconnectez-vous.</span>
     <span data-k="err_link">Ce lien de connexion n’a pas été demandé dans ce navigateur ou a expiré. Demandez un nouveau code ici.</span>
+    <span data-k="pay_month">{price} € par mois</span>
+    <span data-k="pay_btn">Payer</span>
+    <span data-k="pay_small">Votre équipe compte {n} membres, cette formule en permet {max}.</span>
+    <span data-k="pay_next">L’abonnement est actif. Prochain paiement le {date}.</span>
+    <span data-k="pay_cancels">L’abonnement est résilié. La formule reste active jusqu’au {date}.</span>
+    <span data-k="pay_failed">Le dernier paiement n’est pas passé. Changez de carte pour garder la formule.</span>
+    <span data-k="pay_ended">L’abonnement est terminé. Choisissez une formule pour continuer.</span>
+    <span data-k="pay_done">Paiement reçu. Mise à jour de votre formule…</span>
+    <span data-k="pay_slow">Le paiement est passé. La formule se met à jour en quelques minutes : rechargez cette page plus tard.</span>
+    <span data-k="pay_err">La page de paiement ne s’est pas ouverte. Réessayez ou écrivez à support@listing-studio.app.</span>
   </div>
 </main>
 

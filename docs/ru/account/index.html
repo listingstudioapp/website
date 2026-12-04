@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://uxztcprkgroaruyinere.supabase.co; base-uri 'none'; form-action 'none'">
+<!-- Paddle's checkout (payments): its script from cdn.paddle.com, the checkout in a frame of buy.paddle.com / sandbox-buy.paddle.com. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.paddle.com https://sandbox-cdn.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; img-src 'self' data: https://*.paddle.com; connect-src https://uxztcprkgroaruyinere.supabase.co https://*.paddle.com; frame-src https://*.paddle.com; worker-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
@@ -29,14 +30,14 @@
 <link rel="alternate" hreflang="es" href="https://listing-studio.app/es/account/">
 <link rel="alternate" hreflang="x-default" href="https://listing-studio.app/account/">
 <link rel="icon" href="../../icon-128.png">
-<link rel="stylesheet" href="../../style.css?v=d53de00bd6">
+<link rel="stylesheet" href="../../style.css?v=784cd9b720">
 <script src="../../theme.js?v=0576774910"></script>
 <meta name="ls-stats" content="42e2f99a7d22424eaf8072f43cd9884c">
 <script src="../../site.js?v=45fa9e4359" defer></script>
 <title>Вход · Listing Studio</title>
 <meta property="og:title" content="Вход · Listing Studio">
 <meta property="og:description" content="Расширение для Chrome: берёт товар из вашего интернет-магазина и заполняет форму нового объявления на сайтах объявлений. Вы проверяете и публикуете.">
-<script src="../../account.js?v=3988ad7c57" defer></script>
+<script src="../../account.js?v=226bf79732" defer></script>
 </head>
 <body data-lang="ru" data-root="../../" data-page="account/">
 <header class="top">
@@ -59,7 +60,8 @@
   </div>
 </header>
 
-<main class="acc" id="account" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt" data-store="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">
+<main class="acc" id="account" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt" data-store="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk"
+  data-paddle-token="" data-paddle-env="sandbox" data-paddle-portal="">
   <div class="wrap narrow">
     <p class="acc-error" id="error" role="alert" hidden></p>
 
@@ -108,8 +110,22 @@
         <dt>Участники</dt><dd id="team-count"></dd>
       </dl>
       <p class="acc-warn" id="team-over" hidden>В команде больше участников, чем позволяет тариф. Заполнение форм ждёт, пока владелец не удалит лишних или команда не перейдёт на тариф побольше.</p>
-      <p class="muted small">Цены и способы оплаты сейчас в разработке. Если вашей команде нужно больше времени, напишите на support@listing-studio.app.</p>
+      <p class="muted small" id="pay-note">Цены и способы оплаты сейчас в разработке. Если вашей команде нужно больше времени, напишите на support@listing-studio.app.</p>
       <p><a class="btn btn-solid" href="../../ru/products/">Карточки товаров</a></p>
+      <div id="pay" hidden>
+        <h2>Оплата</h2>
+        <p class="acc-warn" id="pay-test" hidden>Тестовый режим: платите картой 4242 4242 4242 4242, любой будущей датой и любым CVC. Деньги не списываются.</p>
+        <p class="ok-text" id="pay-done" role="status" hidden></p>
+        <div id="pay-current" hidden>
+          <p id="pay-state"></p>
+          <p class="acc-links"><a class="btn" id="pay-card" href="#" target="_blank" rel="noopener" hidden>Сменить карту</a><a class="btn" id="pay-cancel" href="#" target="_blank" rel="noopener" hidden>Отменить подписку</a><a class="btn" id="pay-portal" href="#" target="_blank" rel="noopener" hidden>Чеки и оплата</a></p>
+        </div>
+        <div id="pay-choose" hidden>
+          <p class="muted">Выберите тариф для всей команды. Оплата проходит на защищённой странице Paddle, нашего продавца-посредника: он считает НДС и присылает чеки. Отменить можно в любой момент.</p>
+          <ul class="pay-plans" id="pay-plans"></ul>
+        </div>
+        <p class="muted" id="pay-member" hidden>Платит только владелец команды. Тариф действует для всей команды.</p>
+      </div>
       <div id="invite" hidden>
         <h2>Код приглашения</h2>
         <p class="invite-code" id="invite-code"></p>
@@ -150,6 +166,16 @@
     <span data-k="err_noaccount">С этой почтой ещё нет аккаунта Listing Studio. Аккаунт создаётся в расширении: установите его и войдите на странице Account.</span>
     <span data-k="err_signedout">Вход истёк. Войдите снова.</span>
     <span data-k="err_link">Эта ссылка для входа запрошена не в этом браузере или устарела. Запросите новый код здесь.</span>
+    <span data-k="pay_month">{price} € в месяц</span>
+    <span data-k="pay_btn">Оплатить</span>
+    <span data-k="pay_small">Участников в команде: {n}, а этот тариф допускает до {max}.</span>
+    <span data-k="pay_next">Подписка действует. Следующий платёж {date}.</span>
+    <span data-k="pay_cancels">Подписка отменена. Тариф действует до {date}.</span>
+    <span data-k="pay_failed">Последний платёж не прошёл. Смените карту, чтобы сохранить тариф.</span>
+    <span data-k="pay_ended">Подписка закончилась. Выберите тариф, чтобы продолжить.</span>
+    <span data-k="pay_done">Оплата получена. Обновляем тариф…</span>
+    <span data-k="pay_slow">Оплата прошла. Тариф обновится в течение нескольких минут: обновите страницу чуть позже.</span>
+    <span data-k="pay_err">Страница оплаты не открылась. Попробуйте ещё раз или напишите на support@listing-studio.app.</span>
   </div>
 </main>
 

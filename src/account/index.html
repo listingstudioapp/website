@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="{{lang}}">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src {{supabase_url}}; base-uri 'none'; form-action 'none'">
+<!-- Paddle's checkout (payments): its script from cdn.paddle.com, the checkout in a frame of buy.paddle.com / sandbox-buy.paddle.com. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.paddle.com https://sandbox-cdn.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; img-src 'self' data: https://*.paddle.com; connect-src {{supabase_url}} https://*.paddle.com; frame-src https://*.paddle.com; worker-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 {{> head}}
@@ -13,7 +14,8 @@
 <body data-lang="{{lang}}" data-root="{{root}}" data-page="{{page}}">
 {{> header}}
 
-<main class="acc" id="account" data-url="{{supabase_url}}" data-key="{{supabase_key}}" data-store="{{store_url}}">
+<main class="acc" id="account" data-url="{{supabase_url}}" data-key="{{supabase_key}}" data-store="{{store_url}}"
+  data-paddle-token="{{paddle_token}}" data-paddle-env="{{paddle_env}}" data-paddle-portal="{{paddle_portal}}">
   <div class="wrap narrow">
     <p class="acc-error" id="error" role="alert" hidden></p>
 
@@ -62,8 +64,22 @@
         <dt>{{acc_members}}</dt><dd id="team-count"></dd>
       </dl>
       <p class="acc-warn" id="team-over" hidden>{{acc_over}}</p>
-      <p class="muted small">{{acc_pay_note}}</p>
+      <p class="muted small" id="pay-note">{{acc_pay_note}}</p>
       <p><a class="btn btn-solid" href="{{root}}{{langpath}}products/">{{acc_products}}</a></p>
+      <div id="pay" hidden>
+        <h2>{{pay_title}}</h2>
+        <p class="acc-warn" id="pay-test" hidden>{{pay_test}}</p>
+        <p class="ok-text" id="pay-done" role="status" hidden></p>
+        <div id="pay-current" hidden>
+          <p id="pay-state"></p>
+          <p class="acc-links"><a class="btn" id="pay-card" href="#" target="_blank" rel="noopener" hidden>{{pay_card}}</a><a class="btn" id="pay-cancel" href="#" target="_blank" rel="noopener" hidden>{{pay_cancel}}</a><a class="btn" id="pay-portal" href="#" target="_blank" rel="noopener" hidden>{{pay_manage}}</a></p>
+        </div>
+        <div id="pay-choose" hidden>
+          <p class="muted">{{pay_intro}}</p>
+          <ul class="pay-plans" id="pay-plans"></ul>
+        </div>
+        <p class="muted" id="pay-member" hidden>{{pay_owner_only}}</p>
+      </div>
       <div id="invite" hidden>
         <h2>{{acc_invite}}</h2>
         <p class="invite-code" id="invite-code"></p>
@@ -104,6 +120,16 @@
     <span data-k="err_noaccount">{{acc_err_noaccount}}</span>
     <span data-k="err_signedout">{{acc_err_signedout}}</span>
     <span data-k="err_link">{{acc_err_link}}</span>
+    <span data-k="pay_month">{{pay_month}}</span>
+    <span data-k="pay_btn">{{pay_btn}}</span>
+    <span data-k="pay_small">{{pay_small}}</span>
+    <span data-k="pay_next">{{pay_next}}</span>
+    <span data-k="pay_cancels">{{pay_cancels}}</span>
+    <span data-k="pay_failed">{{pay_failed}}</span>
+    <span data-k="pay_ended">{{pay_ended}}</span>
+    <span data-k="pay_done">{{pay_done}}</span>
+    <span data-k="pay_slow">{{pay_slow}}</span>
+    <span data-k="pay_err">{{pay_err}}</span>
   </div>
 </main>
 

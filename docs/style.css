@@ -204,6 +204,12 @@ button.btn:disabled { opacity: .6; cursor: default; }
 .people li, .mini-plans li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
 .people span { overflow-wrap: anywhere; }
 .people small { color: var(--muted); font-size: 13px; }
+.pay-plans { list-style: none; padding: 0; margin: 12px 0 0; border-top: 1px solid var(--line-soft); }
+.pay-plans li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+.pay-plans small { display: block; margin-top: 2px; font-size: 13px; }
+.pay-plans .btn[disabled] { opacity: .5; cursor: not-allowed; }
+#pay p { margin-top: 12px; }
+#pay .acc-links { gap: 12px; }
 .panel p.small { margin-top: 10px; }
 
 /* Prices: the free trial and "coming" side by side */

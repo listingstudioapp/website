@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="nl">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://uxztcprkgroaruyinere.supabase.co; base-uri 'none'; form-action 'none'">
+<!-- Paddle's checkout (payments): its script from cdn.paddle.com, the checkout in a frame of buy.paddle.com / sandbox-buy.paddle.com. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.paddle.com https://sandbox-cdn.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; img-src 'self' data: https://*.paddle.com; connect-src https://uxztcprkgroaruyinere.supabase.co https://*.paddle.com; frame-src https://*.paddle.com; worker-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
@@ -29,14 +30,14 @@
 <link rel="alternate" hreflang="es" href="https://listing-studio.app/es/account/">
 <link rel="alternate" hreflang="x-default" href="https://listing-studio.app/account/">
 <link rel="icon" href="../../icon-128.png">
-<link rel="stylesheet" href="../../style.css?v=d53de00bd6">
+<link rel="stylesheet" href="../../style.css?v=784cd9b720">
 <script src="../../theme.js?v=0576774910"></script>
 <meta name="ls-stats" content="42e2f99a7d22424eaf8072f43cd9884c">
 <script src="../../site.js?v=45fa9e4359" defer></script>
 <title>Inloggen · Listing Studio</title>
 <meta property="og:title" content="Inloggen · Listing Studio">
 <meta property="og:description" content="Een Chrome-extensie die een product uit je webshop leest en het formulier voor een nieuwe advertentie op advertentiesites invult. Jij controleert de advertentie en plaatst hem.">
-<script src="../../account.js?v=3988ad7c57" defer></script>
+<script src="../../account.js?v=226bf79732" defer></script>
 </head>
 <body data-lang="nl" data-root="../../" data-page="account/">
 <header class="top">
@@ -59,7 +60,8 @@
   </div>
 </header>
 
-<main class="acc" id="account" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt" data-store="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk">
+<main class="acc" id="account" data-url="https://uxztcprkgroaruyinere.supabase.co" data-key="sb_publishable_rbJpVIiT32SIjtP6O11eRw_rfqOKGnt" data-store="https://chromewebstore.google.com/detail/fepbplahmbmpnibjffdmapmmfhcnbipk"
+  data-paddle-token="" data-paddle-env="sandbox" data-paddle-portal="">
   <div class="wrap narrow">
     <p class="acc-error" id="error" role="alert" hidden></p>
 
@@ -108,8 +110,22 @@
         <dt>Leden</dt><dd id="team-count"></dd>
       </dl>
       <p class="acc-warn" id="team-over" hidden>Het team heeft meer leden dan het abonnement toestaat. Formulieren invullen wacht tot de eigenaar iemand verwijdert of het team een groter abonnement kiest.</p>
-      <p class="muted small">Prijzen en betaalmethoden zijn in ontwikkeling. Heeft je team meer tijd nodig, mail dan support@listing-studio.app.</p>
+      <p class="muted small" id="pay-note">Prijzen en betaalmethoden zijn in ontwikkeling. Heeft je team meer tijd nodig, mail dan support@listing-studio.app.</p>
       <p><a class="btn btn-solid" href="../../nl/products/">Productkaarten</a></p>
+      <div id="pay" hidden>
+        <h2>Betaling</h2>
+        <p class="acc-warn" id="pay-test" hidden>Testmodus: betaal met de kaart 4242 4242 4242 4242, een willekeurige datum in de toekomst en een willekeurige CVC. Er wordt geen geld afgeschreven.</p>
+        <p class="ok-text" id="pay-done" role="status" hidden></p>
+        <div id="pay-current" hidden>
+          <p id="pay-state"></p>
+          <p class="acc-links"><a class="btn" id="pay-card" href="#" target="_blank" rel="noopener" hidden>Kaart wijzigen</a><a class="btn" id="pay-cancel" href="#" target="_blank" rel="noopener" hidden>Abonnement opzeggen</a><a class="btn" id="pay-portal" href="#" target="_blank" rel="noopener" hidden>Bonnen en betaling</a></p>
+        </div>
+        <div id="pay-choose" hidden>
+          <p class="muted">Kies een abonnement voor het hele team. Je betaalt op de beveiligde pagina van Paddle, onze wederverkoper: Paddle regelt de btw en stuurt de bonnen. Altijd opzegbaar.</p>
+          <ul class="pay-plans" id="pay-plans"></ul>
+        </div>
+        <p class="muted" id="pay-member" hidden>Alleen de eigenaar van het team betaalt. Het abonnement geldt voor het hele team.</p>
+      </div>
       <div id="invite" hidden>
         <h2>Uitnodigingscode</h2>
         <p class="invite-code" id="invite-code"></p>
@@ -150,6 +166,16 @@
     <span data-k="err_noaccount">Er is nog geen Listing Studio-account met dit e-mailadres. Accounts maak je in de extensie: installeer die en log in op de pagina Account.</span>
     <span data-k="err_signedout">Je bent uitgelogd. Log opnieuw in.</span>
     <span data-k="err_link">Deze inloglink is niet in deze browser aangevraagd of is verlopen. Vraag hier een nieuwe code aan.</span>
+    <span data-k="pay_month">{price} € per maand</span>
+    <span data-k="pay_btn">Betalen</span>
+    <span data-k="pay_small">Je team heeft {n} leden, dit abonnement staat er {max} toe.</span>
+    <span data-k="pay_next">Het abonnement loopt. Volgende betaling op {date}.</span>
+    <span data-k="pay_cancels">Het abonnement is opgezegd. Het blijft geldig tot {date}.</span>
+    <span data-k="pay_failed">De laatste betaling is mislukt. Wijzig de kaart om het abonnement te houden.</span>
+    <span data-k="pay_ended">Het abonnement is afgelopen. Kies een abonnement om verder te gaan.</span>
+    <span data-k="pay_done">Betaling ontvangen. Je abonnement wordt bijgewerkt…</span>
+    <span data-k="pay_slow">De betaling is gelukt. Het abonnement wordt binnen een paar minuten bijgewerkt: laad deze pagina later opnieuw.</span>
+    <span data-k="pay_err">De betaalpagina ging niet open. Probeer het opnieuw of mail support@listing-studio.app.</span>
   </div>
 </main>
 
