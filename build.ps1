@@ -46,6 +46,10 @@ foreach ($file in Get-ChildItem (Join-Path $root "src") -File) {
   if ($file.Extension -ne ".html") { Copy-Item $file.FullName (Join-Path $out $file.Name) }
 }
 
+$versions = @{}
+foreach ($file in Get-ChildItem (Join-Path $root "src") -File | Where-Object { $_.Extension -in ".js", ".css" }) {
+  $versions[$file.Name] = (Get-FileHash $file.FullName -Algorithm SHA256).Hash.Substring(0, 10).ToLower()
+}
 $problems = @()
 $srcRoot = (Resolve-Path (Join-Path $root "src")).Path
 $partsDir = Join-Path $srcRoot "_parts"
@@ -85,6 +89,14 @@ foreach ($template in Get-ChildItem $srcRoot -Filter *.html -Recurse | Where-Obj
       if ($texts.ContainsKey($key)) { return ConvertTo-Html $texts[$key] }
       if ($english.ContainsKey($key)) { $script:problems += "$lang/${key}: missing, English used"; return ConvertTo-Html $english[$key] }
       $script:problems += "${key}: no text in any language"; return ""
+    })
+    # Our own scripts and styles carry a mark of their content (?v=...): GitHub Pages lets browsers keep
+    # them 10 minutes, and a page must not run an older script than the one it was built with.
+    $result = [regex]::Replace($result, '(src|href)="((?:\.\./)*)([a-z0-9_-]+\.(?:js|css))"', {
+      param($m)
+      $name = $m.Groups[3].Value
+      if (-not $versions.ContainsKey($name)) { return $m.Value }
+      $m.Groups[1].Value + '="' + $m.Groups[2].Value + $name + '?v=' + $versions[$name] + '"'
     })
     $dir = Join-Path $out ($langPath + $folder)
     New-Item -ItemType Directory -Force $dir | Out-Null
