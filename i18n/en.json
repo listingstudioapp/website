@@ -342,6 +342,6 @@
   "pr_count": "{cards} of {max} product cards",
   "pr_full": "Your team has {max} product cards, the most for now. Delete one to add another.",
   "pr_err_room": "There is no room for more photos right now. Please write to support@listing-studio.app.",
-  "pr_err_conflict": "A colleague saved this card while you were editing it and changed: {fields}. Your entries are still in the form: press Save to keep yours, or Cancel to see the colleague's version.",
+  "pr_err_conflict": "A colleague saved this card while you were editing it and changed: {fields}. The form now shows their version with your own changes: press Save to keep yours, or Cancel to see the colleague's version.",
   "acc_products": "Product cards"
 }

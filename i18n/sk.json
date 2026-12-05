@@ -342,6 +342,6 @@
   "pr_count": "Karty produktov: {cards} z {max}",
   "pr_full": "Váš tím už má najvyšší počet kariet produktov: {max}. Zmažte jednu, aby ste mohli pridať ďalšiu.",
   "pr_err_room": "Teraz nie je miesto na ďalšie fotky. Napíšte prosím na support@listing-studio.app.",
-  "pr_err_conflict": "Kolega túto kartu uložil, kým ste ju upravovali, a zmenil: {fields}. Vaše úpravy zostali vo formulári: kliknite na „Uložiť“, ak si chcete nechať svoje, alebo na „Zrušiť“, ak chcete vidieť verziu kolegu.",
+  "pr_err_conflict": "Kolega túto kartu uložil, kým ste ju upravovali, a zmenil: {fields}. Formulár teraz ukazuje verziu kolegu s vašimi úpravami: kliknite na „Uložiť“, ak si chcete nechať svoje, alebo na „Zrušiť“, ak chcete vidieť verziu kolegu.",
   "acc_products": "Karty produktov"
 }

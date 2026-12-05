@@ -342,6 +342,6 @@
   "pr_count": "{cards} fiches produit sur {max}",
   "pr_full": "Votre équipe a {max} fiches produit, le maximum pour l'instant. Supprimez-en une pour en ajouter une autre.",
   "pr_err_room": "Il n'y a plus de place pour d'autres photos pour le moment. Écrivez-nous à support@listing-studio.app.",
-  "pr_err_conflict": "Un collègue a enregistré cette fiche pendant que vous la modifiiez et a changé : {fields}. Vos saisies sont toujours dans le formulaire : cliquez sur « Enregistrer » pour garder les vôtres, ou sur « Annuler » pour voir la version de votre collègue.",
+  "pr_err_conflict": "Un collègue a enregistré cette fiche pendant que vous la modifiiez et a changé : {fields}. Le formulaire montre maintenant sa version avec vos modifications : cliquez sur « Enregistrer » pour garder les vôtres, ou sur « Annuler » pour voir la version de votre collègue.",
   "acc_products": "Fiches produits"
 }
