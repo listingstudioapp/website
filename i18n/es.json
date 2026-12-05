@@ -342,6 +342,6 @@
   "pr_count": "{cards} de {max} fichas de producto",
   "pr_full": "Tu equipo tiene {max} fichas de producto, el máximo por ahora. Borra una para añadir otra.",
   "pr_err_room": "Ahora no hay sitio para más fotos. Escríbenos a support@listing-studio.app.",
-  "pr_err_conflict": "Un compañero guardó esta ficha mientras la editabas y cambió: {fields}. Tus cambios siguen en el formulario: pulsa «Guardar» para quedarte con los tuyos o «Cancelar» para ver la versión de tu compañero.",
+  "pr_err_conflict": "Un compañero guardó esta ficha mientras la editabas y cambió: {fields}. El formulario muestra ahora su versión con tus cambios: pulsa «Guardar» para quedarte con los tuyos o «Cancelar» para ver la versión de tu compañero.",
   "acc_products": "Fichas de producto"
 }

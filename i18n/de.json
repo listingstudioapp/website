@@ -342,6 +342,6 @@
   "pr_count": "{cards} von {max} Produktkarten",
   "pr_full": "Ihr Team hat {max} Produktkarten, das ist vorerst das Maximum. Löschen Sie eine, um eine neue anzulegen.",
   "pr_err_room": "Gerade ist kein Platz für weitere Fotos. Bitte schreiben Sie an support@listing-studio.app.",
-  "pr_err_conflict": "Ein Kollege hat diese Karte gespeichert, während Sie sie bearbeitet haben, und geändert: {fields}. Ihre Eingaben stehen noch im Formular: Klicken Sie auf „Speichern“, um Ihre zu behalten, oder auf „Abbrechen“, um die Version des Kollegen zu sehen.",
+  "pr_err_conflict": "Ein Kollege hat diese Karte gespeichert, während Sie sie bearbeitet haben, und geändert: {fields}. Das Formular zeigt jetzt seine Version mit Ihren Änderungen: Klicken Sie auf „Speichern“, um Ihre zu behalten, oder auf „Abbrechen“, um die Version des Kollegen zu sehen.",
   "acc_products": "Produktkarten"
 }

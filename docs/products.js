@@ -659,16 +659,22 @@
   // ---------- two people on one card ----------
   // A save changes the card only if nobody saved it since it was opened (its updated_at). Else the
   // fields only this person changed are saved on top of the colleague's version; a field both changed
-  // stops the save: the person's entries stay in the form, the message names the colleague's changes.
+  // stops the save. Then the form shows the colleague's version with this person's own changes on top
+  // (a second Save keeps theirs and brings back nothing old: audit 2026-12-05, item 4), and the
+  // message names what the colleague changed. Price and currency are one field.
   var HOUR = 3600 * 1000;
-  var CARD_FIELDS = ["title", "price", "currency", "brand", "condition", "sizes", "description"];
+  var CARD_FIELDS = ["title", "price", "brand", "condition", "sizes", "description"];
   function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
   function norm(field, value) {
     if (field === "price") return value === null || value === undefined || value === "" ? null : Number(value);
     if (field === "sizes" || field === "photos") return Array.isArray(value) ? value : [];
     return value === null || value === undefined ? "" : String(value);
   }
-  function differs(field, a, b) { return !same(norm(field, a[field]), norm(field, b[field])); }
+  function valueOf(field, card) {
+    return field === "price" ? [norm("price", card.price), card.price === null || card.price === undefined || card.price === "" ? "" : String(card.currency || "")]
+      : norm(field, card[field]);
+  }
+  function differs(field, a, b) { return !same(valueOf(field, a), valueOf(field, b)); }
   function patchIf(id, stamp, body) {
     return api("rest/v1/products?id=eq." + id + "&updated_at=eq." + encodeURIComponent(stamp) + "&select=" + FIELDS,
       { method: "PATCH", body: body, prefer: "return=representation" })
@@ -680,8 +686,27 @@
       var error = new Error(t("err_notfound")); error.notFound = true; throw error;
     });
   }
-  function conflict(theirs, fields) {
+  // The form after a conflict: the colleague's card, with the fields in `mine` as this person entered them.
+  function refill(theirs, mine) {
+    var keep = function (field) { return mine.indexOf(field) >= 0; };
+    if (!keep("title")) $("f-title").value = theirs.title || "";
+    if (!keep("price")) {
+      $("f-price").value = theirs.price !== null && theirs.price !== undefined ? String(theirs.price) : "";
+      if (CURRENCIES.indexOf(theirs.currency) >= 0) currency.value = theirs.currency;
+    }
+    if (!keep("brand")) $("f-brand").value = theirs.brand || "";
+    if (!keep("condition")) form.querySelectorAll('input[name="condition"]').forEach(function (r) { r.checked = r.value === (theirs.condition || ""); });
+    if (!keep("sizes")) $("f-sizes").value = (theirs.sizes || []).join(", ");
+    if (!keep("description")) $("f-desc").value = theirs.description || "";
+    if (!keep("photos")) {
+      clearChosen();
+      photos = (theirs.photos || []).map(function (path) { return { path: path }; });
+      drawPhotos(links(photos.map(function (p) { return p.path; })));
+    }
+  }
+  function conflict(theirs, fields, mine) {
     editing = theirs;   // The next Save, after the person has seen the message, keeps their entries.
+    refill(theirs, mine);
     var shown = fields.map(function (field) {
       var value = field === "price" ? money(theirs.price, theirs.currency)
         : field === "condition" ? (theirs.condition ? t("cond_" + theirs.condition) : "")
@@ -698,9 +723,9 @@
         var mine = CARD_FIELDS.filter(function (f) { return differs(f, row, base); });
         var both = mine.filter(function (f) { return differs(f, theirs, base) && differs(f, theirs, row); });
         if (photosMine && differs("photos", theirs, base)) both.push("photos");
-        if (both.length || (tries || 0) >= 3) throw conflict(theirs, both.length ? both : mine);
+        if (both.length || (tries || 0) >= 3) throw conflict(theirs, both.length ? both : mine, mine.concat(photosMine ? ["photos"] : []));
         var body = {};
-        mine.forEach(function (f) { body[f] = row[f]; });
+        mine.forEach(function (f) { body[f] = row[f]; if (f === "price") body.currency = row.currency; });
         if (!mine.length) return theirs;
         return patchIf(theirs.id, theirs.updated_at, body).then(function (saved) {
           return saved || saveChanges(theirs, Object.assign({}, theirs, body), photosMine, (tries || 0) + 1);
@@ -714,9 +739,9 @@
     return patchIf(saved.id, saved.updated_at, { photos: paths }).then(function (product) {
       if (product) return product;
       return current(saved.id).then(function (theirs) {
-        if (differs("photos", theirs, { photos: before }) && !same(theirs.photos, paths)) throw conflict(theirs, ["photos"]);
+        if (differs("photos", theirs, { photos: before }) && !same(theirs.photos, paths)) throw conflict(theirs, ["photos"], ["photos"]);
         return patchIf(theirs.id, theirs.updated_at, { photos: paths }).then(function (product) {
-          if (!product) throw conflict(theirs, ["photos"]);
+          if (!product) throw conflict(theirs, ["photos"], ["photos"]);
           return product;
         });
       });
